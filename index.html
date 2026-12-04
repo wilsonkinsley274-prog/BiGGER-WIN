@@ -702,7 +702,13 @@ const supabaseClient = window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
-
+supabaseClient.auth.getSession()
+  .then(({ data, error }) => {
+    console.log("Supabase test:", error || "Connection successful");
+  })
+  .catch(error => {
+    console.log("Connection failed:", error);
+  });
 const $ = id => document.getElementById(id);
 
 const authArea = $("authArea");

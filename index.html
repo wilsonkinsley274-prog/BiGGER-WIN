@@ -689,35 +689,6 @@ placeholder="🔍 Search games..."
 
 </div>
 
-// BIGGER WIN CRYPTO HUB BUTTON
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const cryptoButton = document.getElementById("openCryptoHub");
-
-  if (cryptoButton) {
-    cryptoButton.addEventListener("click", function () {
-
-      const dashboard = document.getElementById("dashboard");
-      const cryptoArea = document.getElementById("cryptoHubArea");
-
-      if (!dashboard || !cryptoArea) {
-        alert("Crypto Hub page section not found!");
-        return;
-      }
-
-      dashboard.classList.add("hidden");
-      cryptoArea.classList.remove("hidden");
-
-      if (typeof displayCoins === "function") {
-        displayCoins();
-      }
-
-    });
-  }
-
-});
-  
 <script>
 /* SUPABASE CONNECTION */
 
@@ -1312,6 +1283,35 @@ notify(error.message);
 displayGames();
 restoreSession();
 
+// BIGGER WIN CRYPTO HUB BUTTON
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const cryptoButton = document.getElementById("openCryptoHub");
+
+  if (cryptoButton) {
+    cryptoButton.addEventListener("click", function () {
+
+      const dashboard = document.getElementById("dashboard");
+      const cryptoArea = document.getElementById("cryptoHubArea");
+
+      if (!dashboard || !cryptoArea) {
+        alert("Crypto Hub page section not found!");
+        return;
+      }
+
+      dashboard.classList.add("hidden");
+      cryptoArea.classList.remove("hidden");
+
+      if (typeof displayCoins === "function") {
+        displayCoins();
+      }
+
+    });
+  }
+
+});
+  
 </script>
 </body>
   </html>

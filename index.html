@@ -655,6 +655,216 @@ margin:25px 0 10px;
 #cryptoHubArea button:active {
   transform: scale(0.97);
   }
+
+/* BIGGER WIN GLOBAL DASHBOARD COLOUR UPGRADE */
+
+body {
+  background: linear-gradient(
+    135deg,
+    #e4fff0,
+    #e5f2ff,
+    #fff0f7,
+    #fff8df
+  );
+  color: #46528b;
+}
+
+/* DASHBOARD BACKGROUND */
+
+#dashboard {
+  background: linear-gradient(
+    135deg,
+    #e7fff1,
+    #edf5ff,
+    #f7edff,
+    #fff4e8
+  );
+  color: #46528b;
+  padding: 15px;
+  border-radius: 20px;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+  background: linear-gradient(
+    110deg,
+    #08a879,
+    #258fd5,
+    #8055d6
+  );
+  border-radius: 18px;
+  padding: 15px;
+  color: #ffffff;
+  box-shadow: 0 5px 16px #b9c9ef;
+}
+
+.brand {
+  color: #ffffff;
+  font-weight: 900;
+}
+
+/* DASHBOARD HEADINGS */
+
+#dashboard h1,
+#dashboard h2 {
+  color: #7046c5;
+  font-weight: 900;
+}
+
+#dashboard h3 {
+  color: #078b70;
+  font-weight: 800;
+}
+
+#dashboard p {
+  color: #53628f;
+  line-height: 1.7;
+}
+
+/* DASHBOARD HERO */
+
+.hero {
+  background: linear-gradient(
+    120deg,
+    #c8ffe4,
+    #cceaff,
+    #f0d9ff,
+    #ffe2ed
+  );
+  border: 2px solid #c4b5ff;
+  border-radius: 24px;
+  padding: 25px;
+  color: #58439a;
+  box-shadow: 0 8px 20px #d6dff5;
+}
+
+/* GAME ICON STRIP */
+
+.game-strip {
+  background: linear-gradient(
+    90deg,
+    #fff0bd,
+    #d9fff0,
+    #e4e0ff,
+    #ffe2ef
+  );
+  border-radius: 18px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(145px, 1fr)
+  );
+  gap: 16px;
+}
+
+/* DASHBOARD TILES */
+
+#dashboard .tile {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #e9f9ff,
+    #f4ebff
+  );
+  border: 2px solid #c9baff;
+  border-radius: 22px;
+  padding: 19px;
+  box-shadow: 0 7px 18px #d7dff1;
+  transition: transform 0.2s ease;
+}
+
+#dashboard .tile:hover {
+  transform: translateY(-4px);
+  border-color: #16b88b;
+}
+
+/* COLOURFUL BUTTONS */
+
+#dashboard button {
+  background: linear-gradient(
+    110deg,
+    #08a879,
+    #1caac5,
+    #7654d5
+  );
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 17px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #c6c9ef;
+}
+
+#dashboard button:hover {
+  background: linear-gradient(
+    110deg,
+    #e6a700,
+    #ef79a9,
+    #8758df
+  );
+}
+
+/* DASHBOARD INPUTS */
+
+#dashboard input,
+#dashboard select {
+  background: #ffffff;
+  color: #46528b;
+  border: 2px solid #b9c7f5;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* DASHBOARD FOOTER */
+
+footer {
+  background: linear-gradient(
+    110deg,
+    #d8fff0,
+    #e5eaff,
+    #ffe8f2
+  );
+  color: #62509a;
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+/* MOBILE SCREEN SUPPORT */
+
+@media (max-width: 600px) {
+
+  #dashboard {
+    padding: 10px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #dashboard .tile {
+    padding: 13px;
+  }
+
+  #dashboard button {
+    width: 100%;
+    padding: 12px 8px;
+  }
+
+  .hero {
+    padding: 18px;
+  }
+  }
   
 </style>
 </head>

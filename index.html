@@ -716,18 +716,6 @@ placeholder="🔍 Search games..."
 </div>
 
 </div>
-document.getElementById("backToDashboard")
-.addEventListener("click", function () {
-
-  document.getElementById("cryptoHubArea")
-  .classList.add("hidden");
-
-  document.getElementById("dashboard")
-  .classList.remove("hidden");
-
-  window.scrollTo(0, 0);
-
-});
 <script>
 /* SUPABASE CONNECTION */
 
@@ -1350,7 +1338,18 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
-  
+document.getElementById("backToDashboard")
+.addEventListener("click", function () {
+
+  document.getElementById("cryptoHubArea")
+  .classList.add("hidden");
+
+  document.getElementById("dashboard")
+  .classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+
+});
 </script>
 </body>
   </html>

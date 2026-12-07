@@ -669,6 +669,34 @@ placeholder="🔍 Search games..."
 
 <div class="games-grid" id="gamesGrid"></div>
 
+<section id="cryptoHubArea" class="hidden">
+
+  <h2>₿ BiGGER WIN Crypto Hub</h2>
+
+  <p>Explore cryptocurrency and practise trading.</p>
+
+  <div class="tile">
+    <h3>₿ Bitcoin (BTC)</h3>
+    <p>Learn about Bitcoin and cryptocurrency markets.</p>
+  </div>
+
+  <div class="tile">
+    <h3>Ξ Ethereum (ETH)</h3>
+    <p>Explore Ethereum and blockchain technology.</p>
+  </div>
+
+  <div class="tile">
+    <h3>◎ Solana (SOL)</h3>
+    <p>Discover Solana cryptocurrency.</p>
+  </div>
+
+  <button id="backToDashboard" type="button">
+    ← BACK TO DASHBOARD
+  </button>
+
+  </section>
+  
+  
 <div id="gamePlayArea" class="hidden"></div>
 
 <div class="money">
@@ -688,7 +716,18 @@ placeholder="🔍 Search games..."
 </div>
 
 </div>
+document.getElementById("backToDashboard")
+.addEventListener("click", function () {
 
+  document.getElementById("cryptoHubArea")
+  .classList.add("hidden");
+
+  document.getElementById("dashboard")
+  .classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+
+});
 <script>
 /* SUPABASE CONNECTION */
 

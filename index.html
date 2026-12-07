@@ -1311,14 +1311,37 @@ $("password").type = visible ? "text" : "password";
 this.textContent = visible ? "Hide" : "Show";
 });
 
-/* SHOW DASHBOARD */
+
+/* SHOW DASHBOARD AND RESTORE LAST PAGE */
 
 function showDashboard(user){
+
 authArea.classList.add("hidden");
 dashboard.classList.remove("hidden");
+
 $("userEmail").textContent = user.email || "";
-$("gamesHubArea").classList.add("hidden");
+
+const lastPage = localStorage.getItem("bwLastPage");
+
+const pageIds = [
+  "gamesHubArea",
+  "cryptoHubArea"
+];
+
+pageIds.forEach(function(id){
+  const page = $(id);
+  if(page) page.classList.add("hidden");
+});
+
+if(lastPage && pageIds.includes(lastPage) && $(lastPage)){
+  dashboard.classList.add("hidden");
+  $(lastPage).classList.remove("hidden");
+} else {
+  localStorage.setItem("bwLastPage","dashboard");
 }
+
+}
+  
 
 /* AUTHENTICATION */
 

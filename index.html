@@ -1161,18 +1161,94 @@ placeholder="🔍 Search games..."
 
 <script>
 async function loadCryptoPrices() {
-  const status = document.getElementById("cryptoStatus");
-  const output = document.getElementById("cryptoPrices");
+  
+const CRYPTO_API_BASE = "https://bigger-win-crypto.manf4211.workers.dev";
 
-  status.textContent = "Updating live prices...";
+let cryptoMarketCoins = [];
+
+function getSelectedCryptoCurrency() {
+  return document.getElementById("cryptoCurrency")?.value || "usd";
+}
+
+function formatCryptoValue(value, currency) {
+  if (value === null || value === undefined || isNaN(Number(value))) {
+    return "N/A";
+  }
+
+  return currency.toUpperCase() + " " +
+    Number(value).toLocaleString(undefined, {
+      maximumFractionDigits: 6
+    });
+}
+
+// LOAD ALL SUPPORTED CURRENCIES
+async function loadCryptoCurrencies() {
+  const select = document.getElementById("cryptoCurrency");
+  const status = document.getElementById("cryptoStatus");
+
+  try {
+    const response = await fetch(CRYPTO_API_BASE + "/currencies");
+
+    if (!response.ok) {
+      throw new Error("Currency API error: " + response.status);
+    }
+
+    const currencies = await response.json();
+
+    if (!Array.isArray(currencies)) {
+      throw new Error("Invalid currency list");
+    }
+
+    const popular = ["usd", "eur", "gbp", "ngn", "ghs", "xof"];
+
+    currencies.sort((a, b) => {
+      const ai = popular.indexOf(a);
+      const bi = popular.indexOf(b);
+
+      if (ai !== -1 || bi !== -1) {
+        return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+      }
+
+      return a.localeCompare(b);
+    });
+
+    select.innerHTML = "";
+
+    currencies.forEach(code => {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = code.toUpperCase();
+      select.appendChild(option);
+    });
+
+    select.value = currencies.includes("usd") ? "usd" : currencies[0];
+
+    status.textContent =
+      currencies.length + " supported currencies loaded successfully!";
+
+  } catch (error) {
+    status.textContent = "Currency list error: " + error.message;
+  }
+}
+
+// LOAD CRYPTOCURRENCY MARKET PRICES
+async function loadCryptoPrices() {
+  const status = document.getElementById("cryptoStatus");
+  const output = document.getElementById("cryptoMarketList");
+  const currency = getSelectedCryptoCurrency();
+
+  status.textContent = "Loading live cryptocurrency prices...";
+  output.innerHTML =
+    '<tr><td colspan="5">Loading market data...</td></tr>';
 
   try {
     const response = await fetch(
-      "https://bigger-win-crypto.manf4211.workers.dev/prices"
+      CRYPTO_API_BASE + "/prices?currency=" +
+      encodeURIComponent(currency)
     );
 
     if (!response.ok) {
-      throw new Error("API error: " + response.status);
+      throw new Error("Market API error: " + response.status);
     }
 
     const coins = await response.json();
@@ -1181,44 +1257,85 @@ async function loadCryptoPrices() {
       throw new Error(coins.error || "Invalid market data");
     }
 
-    output.innerHTML = coins.map(coin => `
-      <div style="
-        background:#ffffff;
-        border:1px solid #d9e8df;
-        border-radius:14px;
-        padding:14px;
-        margin:10px 0;
-        color:#174b32;
-        display:flex;
-        align-items:center;
-        gap:12px;
-      ">
-        <img src="${coin.image}" width="38" height="38"
-             style="border-radius:50%">
-        <div style="flex:1">
-          <strong>${coin.name}</strong>
-          <br>
-          <small>${coin.symbol.toUpperCase()}</small>
-        </div>
-        <div style="text-align:right">
-          <strong>$${Number(coin.current_price).toLocaleString()}</strong>
-          <br>
-          <small style="color:${
-            coin.price_change_percentage_24h >= 0
-              ? 'green' : 'red'
-          }">
-            ${Number(coin.price_change_percentage_24h || 0).toFixed(2)}%
-          </small>
-        </div>
-      </div>
-    `).join("");
+    cryptoMarketCoins = coins;
+    displayCryptoCoins(coins);
 
-    status.textContent = "Market data updated successfully!";
+    status.textContent =
+      "Market updated successfully! Showing prices in " +
+      currency.toUpperCase() + ".";
 
   } catch (error) {
     status.textContent = "Unable to load prices: " + error.message;
+    output.innerHTML =
+      '<tr><td colspan="5">Unable to load market data.</td></tr>';
   }
 }
+
+// DISPLAY MARKET TABLE
+function displayCryptoCoins(coins) {
+  const output = document.getElementById("cryptoMarketList");
+  const currency = getSelectedCryptoCurrency();
+
+  if (!coins.length) {
+    output.innerHTML =
+      '<tr><td colspan="5">No coins found.</td></tr>';
+    return;
+  }
+
+  output.innerHTML = coins.map(coin => {
+    const change = Number(coin.price_change_percentage_24h || 0);
+    const changeText = change.toFixed(2) + "%";
+
+    return `
+      <tr>
+        <td>
+          <strong>${coin.name || "Unknown"}</strong><br>
+          <small>${(coin.symbol || "").toUpperCase()}</small>
+        </td>
+        <td>${formatCryptoValue(coin.current_price, currency)}</td>
+        <td>${changeText}</td>
+        <td>${formatCryptoValue(coin.market_cap, currency)}</td>
+        <td>Live</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+// SEARCH COINS
+function searchCryptoCoins() {
+  const search = document
+    .getElementById("cryptoSearch")
+    .value.toLowerCase();
+
+  const filtered = cryptoMarketCoins.filter(coin =>
+    (coin.name || "").toLowerCase().includes(search) ||
+    (coin.symbol || "").toLowerCase().includes(search)
+  );
+
+  displayCryptoCoins(filtered);
+}
+
+// CONNECT THE BUTTONS
+document.addEventListener("DOMContentLoaded", async function () {
+  await loadCryptoCurrencies();
+  await loadCryptoPrices();
+
+  document.getElementById("cryptoCurrency")
+    .addEventListener("change", loadCryptoPrices);
+
+  document.getElementById("refreshCrypto")
+    .addEventListener("click", loadCryptoPrices);
+
+  document.getElementById("cryptoSearch")
+    .addEventListener("input", searchCryptoCoins);
+
+  document.getElementById("showAllCoins")
+    .addEventListener("click", function () {
+      document.getElementById("cryptoSearch").value = "";
+      displayCryptoCoins(cryptoMarketCoins);
+    });
+});
+  
 </script>
   
   <h2>🌍 BiGGER WIN Global Crypto Hub</h2>

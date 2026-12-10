@@ -2015,41 +2015,36 @@ restoreSession();
   // 4. API CONNECTION
   // =====================================
 
-  async function fetchCoins(page, vsCurrency) {
-    const params = new URLSearchParams({
-      vs_currency: vsCurrency,
-      order: "market_cap_desc",
-      per_page: "250",
-      page: String(page),
-      sparkline: "false",
-      price_change_percentage: "24h"
-    });
+  
+async function fetchCoins(page, vsCurrency) {
+  const params = new URLSearchParams({
+    vs_currency: vsCurrency,
+    order: "market_cap_desc",
+    per_page: "250",
+    page: String(page),
+    sparkline: "false",
+    price_change_percentage: "24h"
+  });
 
-    const response = await fetch(
-      API_URL + "?" + params.toString()
-    );
+  const response = await fetch(
+    API_URL + "?" + params.toString()
+  );
 
-    if (!response.ok) {
-      throw new Error("Crypto API error: " + response.status);
-    }
-
-    const result = await response.json();
-
-    if (result.error) {
-      throw new Error(result.error);
-    }
-
-    const data = Array.isArray(result)
-      ? result
-      : result.data || result.coins || result.prices;
-
-    if (!Array.isArray(data)) {
-      throw new Error("Unexpected market API response.");
-    }
-
-    return data;
+  if (!response.ok) {
+    throw new Error("Crypto API error: " + response.status);
   }
 
+  const data = await response.json();
+
+  if (!Array.isArray(data)) {
+    throw new Error(
+      data.error || data.message || "Invalid cryptocurrency data."
+    );
+  }
+
+  return data;
+}
+  
   async function refreshMarket(reset = true) {
     if (loading) return;
 

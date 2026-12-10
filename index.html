@@ -1160,45 +1160,17 @@ placeholder="🔍 Search games..."
 </div>
 
 <script>
-async function initializeCryptoHub() {
-  const currencySelect = document.getElementById("cryptoCurrency");
-  const refreshButton = document.getElementById("refreshCrypto");
-  const searchInput = document.getElementById("cryptoSearch");
-  const allCoinsButton = document.getElementById("showAllCoins");
-
-  if (!currencySelect || !refreshButton || !searchInput || !allCoinsButton) {
-    console.error("Crypto Hub elements not found.");
-    return;
-  }
-
-  await loadCryptoCurrencies();
-  await loadCryptoPrices();
-
-  currencySelect.addEventListener("change", loadCryptoPrices);
-  refreshButton.addEventListener("click", loadCryptoPrices);
-  searchInput.addEventListener("input", searchCryptoCoins);
-
-  allCoinsButton.addEventListener("click", function () {
-    searchInput.value = "";
-    displayCryptoCoins(cryptoMarketCoins);
-  });
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeCryptoHub);
-} else {
-  initializeCryptoHub();
-}
-async function loadCryptoPrices() {
-  
-const CRYPTO_API_BASE = "https://bigger-win-crypto.manf4211.workers.dev";
+const CRYPTO_API_BASE =
+  "https://bigger-win-crypto.manf4211.workers.dev";
 
 let cryptoMarketCoins = [];
 
+// GET SELECTED CURRENCY
 function getSelectedCryptoCurrency() {
   return document.getElementById("cryptoCurrency")?.value || "usd";
 }
 
+// FORMAT MARKET VALUES
 function formatCryptoValue(value, currency) {
   if (value === null || value === undefined || isNaN(Number(value))) {
     return "N/A";
@@ -1210,22 +1182,26 @@ function formatCryptoValue(value, currency) {
     });
 }
 
-// LOAD ALL SUPPORTED CURRENCIES
+// LOAD ALL GLOBAL CURRENCIES
 async function loadCryptoCurrencies() {
   const select = document.getElementById("cryptoCurrency");
   const status = document.getElementById("cryptoStatus");
+
+  if (!select || !status) return;
+
+  status.textContent = "Loading global currencies...";
 
   try {
     const response = await fetch(CRYPTO_API_BASE + "/currencies");
 
     if (!response.ok) {
-      throw new Error("Currency API error: " + response.status);
+      throw new Error("API error: " + response.status);
     }
 
     const currencies = await response.json();
 
-    if (!Array.isArray(currencies)) {
-      throw new Error("Invalid currency list");
+    if (!Array.isArray(currencies) || currencies.length === 0) {
+      throw new Error("No currencies were returned.");
     }
 
     const popular = ["usd", "eur", "gbp", "ngn", "ghs", "xof"];
@@ -1235,7 +1211,8 @@ async function loadCryptoCurrencies() {
       const bi = popular.indexOf(b);
 
       if (ai !== -1 || bi !== -1) {
-        return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+        return (ai === -1 ? 999 : ai) -
+               (bi === -1 ? 999 : bi);
       }
 
       return a.localeCompare(b);
@@ -1250,23 +1227,32 @@ async function loadCryptoCurrencies() {
       select.appendChild(option);
     });
 
-    select.value = currencies.includes("usd") ? "usd" : currencies[0];
+    select.value = currencies.includes("usd")
+      ? "usd"
+      : currencies[0];
 
     status.textContent =
-      currencies.length + " supported currencies loaded successfully!";
+      currencies.length + " global currencies loaded successfully!";
 
   } catch (error) {
-    status.textContent = "Currency list error: " + error.message;
+    status.textContent =
+      "Currency loading error: " + error.message;
+
+    console.error("Currency loading error:", error);
   }
 }
 
-// LOAD CRYPTOCURRENCY MARKET PRICES
+// LOAD CRYPTO MARKET PRICES
 async function loadCryptoPrices() {
   const status = document.getElementById("cryptoStatus");
   const output = document.getElementById("cryptoMarketList");
+
+  if (!status || !output) return;
+
   const currency = getSelectedCryptoCurrency();
 
-  status.textContent = "Loading live cryptocurrency prices...";
+  status.textContent = "Loading live market prices...";
+
   output.innerHTML =
     '<tr><td colspan="5">Loading market data...</td></tr>';
 
@@ -1290,20 +1276,26 @@ async function loadCryptoPrices() {
     displayCryptoCoins(coins);
 
     status.textContent =
-      "Market updated successfully! Showing prices in " +
-      currency.toUpperCase() + ".";
+      "Market updated successfully in " +
+      currency.toUpperCase() + "!";
 
   } catch (error) {
-    status.textContent = "Unable to load prices: " + error.message;
+    status.textContent =
+      "Unable to load prices: " + error.message;
+
     output.innerHTML =
       '<tr><td colspan="5">Unable to load market data.</td></tr>';
+
+    console.error("Market loading error:", error);
   }
 }
 
-// DISPLAY MARKET TABLE
+// DISPLAY COINS
 function displayCryptoCoins(coins) {
   const output = document.getElementById("cryptoMarketList");
   const currency = getSelectedCryptoCurrency();
+
+  if (!output) return;
 
   if (!coins.length) {
     output.innerHTML =
@@ -1312,8 +1304,8 @@ function displayCryptoCoins(coins) {
   }
 
   output.innerHTML = coins.map(coin => {
-    const change = Number(coin.price_change_percentage_24h || 0);
-    const changeText = change.toFixed(2) + "%";
+    const change =
+      Number(coin.price_change_percentage_24h || 0);
 
     return `
       <tr>
@@ -1322,7 +1314,7 @@ function displayCryptoCoins(coins) {
           <small>${(coin.symbol || "").toUpperCase()}</small>
         </td>
         <td>${formatCryptoValue(coin.current_price, currency)}</td>
-        <td>${changeText}</td>
+        <td>${change.toFixed(2)}%</td>
         <td>${formatCryptoValue(coin.market_cap, currency)}</td>
         <td>Live</td>
       </tr>
@@ -1332,9 +1324,11 @@ function displayCryptoCoins(coins) {
 
 // SEARCH COINS
 function searchCryptoCoins() {
-  const search = document
-    .getElementById("cryptoSearch")
-    .value.toLowerCase();
+  const searchInput = document.getElementById("cryptoSearch");
+
+  if (!searchInput) return;
+
+  const search = searchInput.value.toLowerCase();
 
   const filtered = cryptoMarketCoins.filter(coin =>
     (coin.name || "").toLowerCase().includes(search) ||
@@ -1344,15 +1338,22 @@ function searchCryptoCoins() {
   displayCryptoCoins(filtered);
 }
 
-
-// CONNECT THE BUTTONS
+// START CRYPTO HUB
 async function initializeCryptoHub() {
-  const currencySelect = document.getElementById("cryptoCurrency");
-  const refreshButton = document.getElementById("refreshCrypto");
-  const searchInput = document.getElementById("cryptoSearch");
-  const allCoinsButton = document.getElementById("showAllCoins");
+  const currencySelect =
+    document.getElementById("cryptoCurrency");
 
-  if (!currencySelect || !refreshButton || !searchInput || !allCoinsButton) {
+  const refreshButton =
+    document.getElementById("refreshCrypto");
+
+  const searchInput =
+    document.getElementById("cryptoSearch");
+
+  const allCoinsButton =
+    document.getElementById("showAllCoins");
+
+  if (!currencySelect || !refreshButton ||
+      !searchInput || !allCoinsButton) {
     console.error("Crypto Hub elements not found.");
     return;
   }
@@ -1371,11 +1372,14 @@ async function initializeCryptoHub() {
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeCryptoHub);
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeCryptoHub
+  );
 } else {
   initializeCryptoHub();
-  }
-  
+}
+      </script>
   
 </script>
   

@@ -1159,7 +1159,36 @@ placeholder="🔍 Search games..."
 
 </div>
 
-<script>
+<script
+async function initializeCryptoHub() {
+  const currencySelect = document.getElementById("cryptoCurrency");
+  const refreshButton = document.getElementById("refreshCrypto");
+  const searchInput = document.getElementById("cryptoSearch");
+  const allCoinsButton = document.getElementById("showAllCoins");
+
+  if (!currencySelect || !refreshButton || !searchInput || !allCoinsButton) {
+    console.error("Crypto Hub elements not found.");
+    return;
+  }
+
+  await loadCryptoCurrencies();
+  await loadCryptoPrices();
+
+  currencySelect.addEventListener("change", loadCryptoPrices);
+  refreshButton.addEventListener("click", loadCryptoPrices);
+  searchInput.addEventListener("input", searchCryptoCoins);
+
+  allCoinsButton.addEventListener("click", function () {
+    searchInput.value = "";
+    displayCryptoCoins(cryptoMarketCoins);
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeCryptoHub);
+} else {
+  initializeCryptoHub();
+}
 async function loadCryptoPrices() {
   
 const CRYPTO_API_BASE =
@@ -1316,26 +1345,38 @@ function searchCryptoCoins() {
   displayCryptoCoins(filtered);
 }
 
+
 // CONNECT THE BUTTONS
-document.addEventListener("DOMContentLoaded", async function () {
+async function initializeCryptoHub() {
+  const currencySelect = document.getElementById("cryptoCurrency");
+  const refreshButton = document.getElementById("refreshCrypto");
+  const searchInput = document.getElementById("cryptoSearch");
+  const allCoinsButton = document.getElementById("showAllCoins");
+
+  if (!currencySelect || !refreshButton || !searchInput || !allCoinsButton) {
+    console.error("Crypto Hub elements not found.");
+    return;
+  }
+
   await loadCryptoCurrencies();
   await loadCryptoPrices();
 
-  document.getElementById("cryptoCurrency")
-    .addEventListener("change", loadCryptoPrices);
+  currencySelect.addEventListener("change", loadCryptoPrices);
+  refreshButton.addEventListener("click", loadCryptoPrices);
+  searchInput.addEventListener("input", searchCryptoCoins);
 
-  document.getElementById("refreshCrypto")
-    .addEventListener("click", loadCryptoPrices);
+  allCoinsButton.addEventListener("click", function () {
+    searchInput.value = "";
+    displayCryptoCoins(cryptoMarketCoins);
+  });
+}
 
-  document.getElementById("cryptoSearch")
-    .addEventListener("input", searchCryptoCoins);
-
-  document.getElementById("showAllCoins")
-    .addEventListener("click", function () {
-      document.getElementById("cryptoSearch").value = "";
-      displayCryptoCoins(cryptoMarketCoins);
-    });
-});
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeCryptoHub);
+} else {
+  initializeCryptoHub();
+  }
+  
   
 </script>
   

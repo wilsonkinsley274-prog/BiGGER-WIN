@@ -1381,8 +1381,10 @@ if (document.readyState === "loading") {
 } else {
   initializeCryptoHub();
 }
-      </script>
   
+.hidden {
+  display:none!important;
+}
 </script>
   
   <h2>🌍 BiGGER WIN Global Crypto Hub</h2>
@@ -2079,7 +2081,10 @@ setMode("login");
 notify("You have logged out successfully.");
 
 });
-
+.hidden {
+  display: none !important;
+  }
+  
 /* RESTORE EXISTING LOGIN */
 
 async function restoreSession(){
@@ -2158,13 +2163,6 @@ let demoAccount = JSON.parse(
   localStorage.getItem("bwCryptoDemo") ||
   '{"balance":10000,"holdings":{}}'
 );
-
-const cryptoSymbols = {
-  usd: "$",
-  eur: "€",
-  gbp: "£",
-  ngn: "₦"
-};
 
 function cryptoMoney(value) {
   return cryptoSymbols[cryptoCurrency] +

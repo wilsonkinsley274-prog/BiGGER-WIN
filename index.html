@@ -1768,11 +1768,9 @@ notify(error.message);
 
 displayGames();
 restoreSession();
-
-<!-- ============================= -->
-<!-- BIGGER WIN CRYPTO HUB -->
-<!-- ============================= -->
-
+ 
+</script>
+  
 <section id="cryptoHubArea" class="hidden">
 
   <div class="crypto-header">
@@ -1875,8 +1873,6 @@ restoreSession();
 
 </section>
   
-</script>
-
 <!-- BIGGER WIN CRYPTO HUB SCRIPT -->
 <script>
 (() => {
@@ -2513,12 +2509,24 @@ restoreSession();
 
   console.log("BiGGER WIN Crypto Hub initialized.");
 
+  
   // Load data when this section is opened.
   if (!$("cryptoHubArea")?.classList.contains("hidden")) {
     refreshMarket(true);
   }
 
+  // OPEN CRYPTO HUB
+  $("openCryptoHub")?.addEventListener("click", function() {
+    $("dashboard")?.classList.add("hidden");
+    $("cryptoHubArea")?.classList.remove("hidden");
+
+    window.initializeCryptoHub();
+
+    localStorage.setItem("bwLastPage", "cryptoHubArea");
+  });
+
 })();
+  
 </script>
 <!-- END BIGGER WIN CRYPTO HUB SCRIPT -->
   

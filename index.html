@@ -1162,7 +1162,8 @@ placeholder="🔍 Search games..."
 <script>
 async function loadCryptoPrices() {
   
-const CRYPTO_API_BASE = "https://bigger-win-crypto.manf4211.workers.dev";
+const CRYPTO_API_BASE =
+"https://bigger-win-crypto.manf4211.workers.dev";
 
 let cryptoMarketCoins = [];
 
@@ -1345,13 +1346,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     <h3>🌐 Global Market Centre</h3>
     <p id="cryptoStatus">Preparing cryptocurrency market data...</p>
 
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <select id="cryptoCurrency">
-        <option value="usd">USD ($)</option>
-        <option value="eur">EUR (€)</option>
-        <option value="gbp">GBP (£)</option>
-        <option value="ngn">NGN (₦)</option>
-      </select>
+    <select id="cryptoCurrency" style="padding:12px;width:100%;max-width:250px;">
+  <option value="usd">Loading currencies...</option>
+    </select>
 
       <button id="refreshCrypto" type="button">↻ REFRESH</button>
     </div>

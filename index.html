@@ -2120,6 +2120,758 @@ document.getElementById("cryptoMarketList")?.addEventListener(
 );
 
   
+<!-- ============================= -->
+<!-- BIGGER WIN CRYPTO HUB -->
+<!-- ============================= -->
+
+<section id="cryptoHubArea" class="hidden">
+
+  <div class="crypto-header">
+    <h1>₿ BiGGER WIN Crypto Hub</h1>
+    <p>Explore global cryptocurrency markets, track prices and practise trading.</p>
+    <button type="button" id="backCryptoDashboard">
+      ← BACK TO DASHBOARD
+    </button>
+  </div>
+
+  <!-- MARKET SUMMARY -->
+  <div class="crypto-card">
+    <h2>🌍 Global Crypto Market</h2>
+
+    <select id="cryptoCurrency">
+      <option value="usd">USD ($)</option>
+      <option value="eur">EUR (€)</option>
+      <option value="gbp">GBP (£)</option>
+      <option value="ngn">NGN (₦)</option>
+      <option value="ghs">GHS (₵)</option>
+      <option value="xof">XOF (CFA)</option>
+      <option value="jpy">JPY (¥)</option>
+      <option value="cad">CAD ($)</option>
+      <option value="aud">AUD ($)</option>
+      <option value="inr">INR (₹)</option>
+    </select>
+
+    <button id="refreshCrypto" type="button">
+      🔄 REFRESH MARKET
+    </button>
+
+    <input
+      id="cryptoSearch"
+      type="search"
+      placeholder="Search Bitcoin, Ethereum, Solana..."
+    />
+
+    <button id="showAllCoins" type="button">
+      ALL COINS
+    </button>
+
+    <p id="cryptoStatus">Loading cryptocurrency market...</p>
+
+    <div id="cryptoMarketList"></div>
+  </div>
+
+  <!-- FAVOURITES -->
+  <div class="crypto-card">
+    <h2>⭐ My Favourite Coins</h2>
+    <p>Save coins you want to follow.</p>
+    <div id="cryptoFavorites">
+      No favourites selected yet.
+    </div>
+  </div>
+
+  <!-- DEMO TRADING -->
+  <div class="crypto-card">
+    <h2>💰 Demo Trading Centre</h2>
+    <p>Practise trading without depositing real money.</p>
+
+    <h3>Demo Starting Balance</h3>
+    <h2 id="demoBalance">$10,000.00</h2>
+
+    <h3>Portfolio Value</h3>
+    <h2 id="demoPortfolio">$10,000.00</h2>
+
+    <h3>Profit / Loss</h3>
+    <h2 id="demoProfit">$0.00</h2>
+
+    <label for="tradeCoin">Select Cryptocurrency</label>
+    <select id="tradeCoin">
+      <option value="">Select a coin</option>
+    </select>
+
+    <label for="tradeAmount">Amount in selected currency</label>
+    <input
+      id="tradeAmount"
+      type="number"
+      min="0.01"
+      step="any"
+      placeholder="Enter amount"
+    />
+
+    <button id="buyCrypto" type="button">
+      🟢 BUY
+    </button>
+
+    <button id="sellCrypto" type="button">
+      🔴 SELL
+    </button>
+
+    <p id="tradeMessage"></p>
+
+    <h3>📊 My Crypto Holdings</h3>
+    <div id="cryptoHoldings"></div>
+
+    <h3>📜 Transaction History</h3>
+    <div id="cryptoTransactions"></div>
+  </div>
+
+</section>
+  
 </script>
+
+<!-- BIGGER WIN CRYPTO HUB SCRIPT -->
+<script>
+(() => {
+  "use strict";
+
+  // =====================================
+  // 1. API CONFIGURATION
+  // =====================================
+
+  const API_URL =
+    "https://bigger-win-crypto.manf4211.workers.dev/prices";
+
+  const STORAGE_KEY = "biggerWinCryptoDemoV1";
+  const FAV_KEY = "biggerWinCryptoFavoritesV1";
+
+  const CURRENCIES = {
+    usd: "$",
+    eur: "€",
+    gbp: "£",
+    ngn: "₦",
+    ghs: "₵",
+    xof: "CFA ",
+    jpy: "¥",
+    cad: "CA$",
+    aud: "A$",
+    inr: "₹"
+  };
+
+  let coins = [];
+  let usdCoins = [];
+  let currentPage = 1;
+  let searchTerm = "";
+  let currency = "usd";
+  let loading = false;
+
+  // =====================================
+  // 2. DEMO ACCOUNT
+  // =====================================
+
+  function loadDemo() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+        cash: 10000,
+        holdings: {},
+        transactions: []
+      };
+    } catch {
+      return {
+        cash: 10000,
+        holdings: {},
+        transactions: []
+      };
+    }
+  }
+
+  let demo = loadDemo();
+
+  function saveDemo() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(demo));
+  }
+
+  function loadFavorites() {
+    try {
+      return JSON.parse(localStorage.getItem(FAV_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  let favorites = loadFavorites();
+
+  function saveFavorites() {
+    localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+  }
+
+  // =====================================
+  // 3. HELPER FUNCTIONS
+  // =====================================
+
+  const $ = id => document.getElementById(id);
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  function money(value, code = currency) {
+    const symbol = CURRENCIES[code] || code.toUpperCase() + " ";
+
+    return symbol + Number(value || 0).toLocaleString(
+      "en-US",
+      {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }
+    );
+  }
+
+  function findCoin(id) {
+    return coins.find(coin => coin.id === id);
+  }
+
+  function findUSDCoin(id) {
+    return usdCoins.find(coin => coin.id === id);
+  }
+
+  function getExchangeRate() {
+    const bitcoinUSD = findUSDCoin("bitcoin");
+    const bitcoinLocal = findCoin("bitcoin");
+
+    if (!bitcoinUSD || !bitcoinLocal ||
+        !bitcoinUSD.current_price ||
+        !bitcoinLocal.current_price) {
+      return 1;
+    }
+
+    return bitcoinLocal.current_price /
+           bitcoinUSD.current_price;
+  }
+
+  function getPortfolioUSD() {
+    let total = demo.cash;
+
+    Object.entries(demo.holdings).forEach(([id, holding]) => {
+      const coin = findUSDCoin(id);
+
+      if (coin) {
+        total += holding.quantity * coin.current_price;
+      }
+    });
+
+    return total;
+  }
+
+  // =====================================
+  // 4. API CONNECTION
+  // =====================================
+
+  async function fetchCoins(page, vsCurrency) {
+    const params = new URLSearchParams({
+      vs_currency: vsCurrency,
+      order: "market_cap_desc",
+      per_page: "250",
+      page: String(page),
+      sparkline: "false",
+      price_change_percentage: "24h"
+    });
+
+    const response = await fetch(
+      API_URL + "?" + params.toString()
+    );
+
+    if (!response.ok) {
+      throw new Error("Crypto API error: " + response.status);
+    }
+
+    const result = await response.json();
+
+    if (result.error) {
+      throw new Error(result.error);
+    }
+
+    const data = Array.isArray(result)
+      ? result
+      : result.data || result.coins || result.prices;
+
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected market API response.");
+    }
+
+    return data;
+  }
+
+  async function refreshMarket(reset = true) {
+    if (loading) return;
+
+    loading = true;
+
+    const status = $("cryptoStatus");
+
+    if (status) {
+      status.textContent = "Connecting to global crypto market...";
+    }
+
+    try {
+      if (reset) {
+        currentPage = 1;
+
+        const [localData, usdData] = await Promise.all([
+          fetchCoins(1, currency),
+          currency === "usd"
+            ? fetchCoins(1, "usd")
+            : fetchCoins(1, "usd")
+        ]);
+
+        coins = localData;
+        usdCoins = usdData;
+      } else {
+        const nextPage = currentPage + 1;
+
+        const [localData, usdData] = await Promise.all([
+          fetchCoins(nextPage, currency),
+          fetchCoins(nextPage, "usd")
+        ]);
+
+        coins = coins.concat(localData);
+        usdCoins = usdCoins.concat(usdData);
+
+        currentPage = nextPage;
+      }
+
+      renderMarket();
+      renderFavorites();
+      renderTradeCoins();
+      renderDemo();
+
+      if (status) {
+        status.textContent =
+          "Market updated successfully. " +
+          coins.length + " cryptocurrencies loaded.";
+      }
+
+    } catch (error) {
+      console.error("Crypto Hub:", error);
+
+      if (status) {
+        status.textContent =
+          "Unable to load market: " + error.message;
+      }
+    } finally {
+      loading = false;
+    }
+  }
+
+  // =====================================
+  // 5. MARKET DISPLAY
+  // =====================================
+
+  function renderMarket() {
+    const container = $("cryptoMarketList");
+    if (!container) return;
+
+    const filtered = coins.filter(coin => {
+      const term = searchTerm.toLowerCase();
+
+      return (
+        (coin.name || "").toLowerCase().includes(term) ||
+        (coin.symbol || "").toLowerCase().includes(term)
+      );
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = "<p>No matching cryptocurrencies found.</p>";
+      return;
+    }
+
+    container.innerHTML = filtered.map(coin => {
+      const change = Number(
+        coin.price_change_percentage_24h || 0
+      );
+
+      const positive = change >= 0;
+
+      return `
+        <div class="crypto-market-item"
+          style="padding:14px;margin:10px 0;
+          border:1px solid #ddd;border-radius:12px;
+          background:white;color:#222;">
+
+          <div style="display:flex;align-items:center;gap:10px;">
+
+            <img src="${escapeHTML(coin.image)}"
+              alt=""
+              loading="lazy"
+              width="35"
+              height="35"
+              style="border-radius:50%;">
+
+            <div style="flex:1;min-width:0;">
+              <strong>${escapeHTML(coin.name)}</strong>
+              <small style="display:block;">
+                ${escapeHTML((coin.symbol || "").toUpperCase())}
+              </small>
+            </div>
+
+            <div style="text-align:right;">
+              <strong>
+                ${money(coin.current_price)}
+              </strong>
+
+              <small style="display:block;color:${positive ? "green" : "red"};">
+                ${positive ? "+" : ""}${change.toFixed(2)}%
+              </small>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+
+            <button type="button"
+              data-favorite="${escapeHTML(coin.id)}">
+              ${favorites.includes(coin.id) ? "★ SAVED" : "☆ FAVOURITE"}
+            </button>
+
+            <button type="button"
+              data-trade="${escapeHTML(coin.id)}">
+              TRADE
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // =====================================
+  // 6. FAVOURITES
+  // =====================================
+
+  function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+      favorites = favorites.filter(item => item !== id);
+    } else {
+      favorites.push(id);
+    }
+
+    saveFavorites();
+    renderMarket();
+    renderFavorites();
+  }
+
+  function renderFavorites() {
+    const container = $("cryptoFavorites");
+    if (!container) return;
+
+    const selected = favorites
+      .map(id => findCoin(id))
+      .filter(Boolean);
+
+    if (!selected.length) {
+      container.textContent = "No favourites selected yet.";
+      return;
+    }
+
+    container.innerHTML = selected.map(coin => `
+      <div style="padding:10px;border-bottom:1px solid #ddd;">
+        <strong>${escapeHTML(coin.name)}</strong>
+        <span>${money(coin.current_price)}</span>
+
+        <button type="button"
+          data-favorite="${escapeHTML(coin.id)}">
+          REMOVE
+        </button>
+      </div>
+    `).join("");
+  }
+
+  // =====================================
+  // 7. TRADE COIN SELECTOR
+  // =====================================
+
+  function renderTradeCoins() {
+    const select = $("tradeCoin");
+    if (!select) return;
+
+    const previous = select.value;
+
+    select.innerHTML =
+      '<option value="">Select a cryptocurrency</option>' +
+      coins.map(coin => `
+        <option value="${escapeHTML(coin.id)}">
+          ${escapeHTML(coin.name)}
+          (${escapeHTML((coin.symbol || "").toUpperCase())})
+        </option>
+      `).join("");
+
+    if (coins.some(coin => coin.id === previous)) {
+      select.value = previous;
+    }
+  }
+
+  // =====================================
+  // 8. BUY CRYPTO
+  // =====================================
+
+  function trade(type) {
+    const id = $("tradeCoin")?.value;
+    const amount = Number($("tradeAmount")?.value);
+
+    const message = $("tradeMessage");
+
+    if (!id || !Number.isFinite(amount) || amount <= 0) {
+      message.textContent = "Select a coin and enter a valid amount.";
+      return;
+    }
+
+    const coin = findCoin(id);
+    const usdCoin = findUSDCoin(id);
+
+    if (!coin || !usdCoin || !coin.current_price ||
+        !usdCoin.current_price) {
+      message.textContent = "Coin price is unavailable. Refresh the market.";
+      return;
+    }
+
+    const rate = getExchangeRate();
+    const price = Number(coin.current_price);
+    const amountUSD = amount / rate;
+
+    if (type === "buy") {
+      if (amountUSD > demo.cash) {
+        message.textContent = "Insufficient demo balance.";
+        return;
+      }
+
+      const quantity = amount / price;
+
+      demo.cash -= amountUSD;
+
+      if (!demo.holdings[id]) {
+        demo.holdings[id] = { quantity: 0 };
+      }
+
+      demo.holdings[id].quantity += quantity;
+
+      demo.transactions.unshift({
+        type: "BUY",
+        coin: coin.name,
+        symbol: coin.symbol,
+        quantity,
+        price,
+        amount,
+        date: new Date().toISOString()
+      });
+
+    } else {
+      const holding = demo.holdings[id];
+
+      if (!holding || holding.quantity <= 0) {
+        message.textContent = "You do not own this cryptocurrency.";
+        return;
+      }
+
+      const quantity = amount / price;
+
+      if (quantity > holding.quantity) {
+        message.textContent = "You do not have enough coins to sell.";
+        return;
+      }
+
+      holding.quantity -= quantity;
+      demo.cash += amountUSD;
+
+      if (holding.quantity < 0.0000000001) {
+        delete demo.holdings[id];
+      }
+
+      demo.transactions.unshift({
+        type: "SELL",
+        coin: coin.name,
+        symbol: coin.symbol,
+        quantity,
+        price,
+        amount,
+        date: new Date().toISOString()
+      });
+    }
+
+    saveDemo();
+
+    $("tradeAmount").value = "";
+
+    message.textContent =
+      type.toUpperCase() + " order completed successfully in DEMO mode.";
+
+    renderDemo();
+  }
+
+  // =====================================
+  // 9. PORTFOLIO
+  // =====================================
+
+  function renderDemo() {
+    const rate = getExchangeRate();
+    const cash = demo.cash * rate;
+    const portfolio = getPortfolioUSD() * rate;
+    const profit = portfolio - (10000 * rate);
+
+    if ($("demoBalance")) {
+      $("demoBalance").textContent = money(cash);
+    }
+
+    if ($("demoPortfolio")) {
+      $("demoPortfolio").textContent = money(portfolio);
+    }
+
+    if ($("demoProfit")) {
+      $("demoProfit").textContent =
+        (profit >= 0 ? "+" : "") + money(profit);
+
+      $("demoProfit").style.color =
+        profit >= 0 ? "green" : "red";
+    }
+
+    renderHoldings();
+    renderTransactions();
+  }
+
+  function renderHoldings() {
+    const container = $("cryptoHoldings");
+    if (!container) return;
+
+    const holdings = Object.entries(demo.holdings);
+
+    if (!holdings.length) {
+      container.textContent = "No cryptocurrency holdings yet.";
+      return;
+    }
+
+    container.innerHTML = holdings.map(([id, holding]) => {
+      const coin = findCoin(id);
+      const usdCoin = findUSDCoin(id);
+
+      if (!coin || !usdCoin) {
+        return `<p>${escapeHTML(id)} — Refresh market to update.</p>`;
+      }
+
+      const value = holding.quantity * coin.current_price;
+
+      return `
+        <div style="padding:10px;border-bottom:1px solid #ddd;">
+          <strong>${escapeHTML(coin.name)}</strong>
+          <p>Quantity: ${holding.quantity.toFixed(8)}</p>
+          <p>Value: ${money(value)}</p>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderTransactions() {
+    const container = $("cryptoTransactions");
+    if (!container) return;
+
+    if (!demo.transactions.length) {
+      container.textContent = "No transactions yet.";
+      return;
+    }
+
+    container.innerHTML = demo.transactions.slice(0, 100).map(tx => `
+      <div style="padding:10px;border-bottom:1px solid #ddd;">
+        <strong>${escapeHTML(tx.type)} ${escapeHTML(tx.coin)}</strong>
+        <p>Quantity: ${Number(tx.quantity).toFixed(8)}</p>
+        <p>Amount: ${money(tx.amount)}</p>
+        <small>${escapeHTML(new Date(tx.date).toLocaleString())}</small>
+      </div>
+    `).join("");
+  }
+
+  // =====================================
+  // 10. BUTTON EVENTS
+  // =====================================
+
+  $("refreshCrypto")?.addEventListener("click", () => {
+    refreshMarket(true);
+  });
+
+  $("showAllCoins")?.addEventListener("click", () => {
+    refreshMarket(false);
+  });
+
+  $("cryptoCurrency")?.addEventListener("change", event => {
+    currency = event.target.value;
+    refreshMarket(true);
+  });
+
+  $("cryptoSearch")?.addEventListener("input", event => {
+    searchTerm = event.target.value;
+    renderMarket();
+  });
+
+  $("buyCrypto")?.addEventListener("click", () => {
+    trade("buy");
+  });
+
+  $("sellCrypto")?.addEventListener("click", () => {
+    trade("sell");
+  });
+
+  $("cryptoMarketList")?.addEventListener("click", event => {
+    const favorite = event.target.closest("[data-favorite]");
+    const tradeButton = event.target.closest("[data-trade]");
+
+    if (favorite) {
+      toggleFavorite(favorite.dataset.favorite);
+    }
+
+    if (tradeButton) {
+      $("tradeCoin").value = tradeButton.dataset.trade;
+
+      $("tradeCoin").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+  });
+
+  $("cryptoFavorites")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-favorite]");
+
+    if (button) {
+      toggleFavorite(button.dataset.favorite);
+    }
+  });
+
+  // =====================================
+  // 11. DASHBOARD NAVIGATION
+  // =====================================
+
+  $("backCryptoDashboard")?.addEventListener("click", () => {
+    $("cryptoHubArea")?.classList.add("hidden");
+    $("dashboard")?.classList.remove("hidden");
+  });
+
+  // =====================================
+  // 12. START CRYPTO HUB
+  // =====================================
+
+  window.initializeCryptoHub = function() {
+    refreshMarket(true);
+  };
+
+  console.log("BiGGER WIN Crypto Hub initialized.");
+
+  // Load data when this section is opened.
+  if (!$("cryptoHubArea")?.classList.contains("hidden")) {
+    refreshMarket(true);
+  }
+
+})();
+</script>
+<!-- END BIGGER WIN CRYPTO HUB SCRIPT -->
+  
 </body>
   </html>

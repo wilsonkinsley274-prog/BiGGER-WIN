@@ -1218,7 +1218,17 @@ this.textContent = visible ? "Hide" : "Show";
 /* SHOW DASHBOARD AND RESTORE LAST PAGE */
 
 function showDashboard(user){
+// RESTORE LAST OPENED SECTION
+const lastPage = localStorage.getItem("bwLastPage");
 
+if (lastPage === "cryptoHubArea") {
+  $("dashboard")?.classList.add("hidden");
+  $("cryptoHubArea")?.classList.remove("hidden");
+
+  if (typeof window.initializeCryptoHub === "function") {
+    window.initializeCryptoHub();
+  }
+  }
 authArea.classList.add("hidden");
 dashboard.classList.remove("hidden");
 

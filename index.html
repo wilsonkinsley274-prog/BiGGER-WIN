@@ -443,8 +443,6 @@ const SUPABASE_KEY =
   "sb_publishable_kY88vqNjvyYXQ6XjTRU9Bg_VVoOyqMq";
 
 // Separate dashboard address
-const DASHBOARD_URL =
-  "https://wilsonkinsley274-prog.github.io/BiGGER-WIN/";
 
 // ======================================
 // 2. ELEMENTS
@@ -469,13 +467,6 @@ let supabaseClient;
 // ======================================
 // 3. MESSAGES
 // ======================================
-
-function openDashboard() {
-  showMessage(
-    "BiGGER WIN login successful! Your dashboard is being prepared.",
-    "success"
-  );
-}
 
 function clearMessage() {
   messageBox.textContent = "";
@@ -605,12 +596,30 @@ supabaseClient = window.supabase.createClient(
   }
 );
 
+
 // ======================================
-// 8. DASHBOARD REDIRECT
+// 8. OPEN DASHBOARD WITHOUT RELOADING
 // ======================================
 
 function openDashboard() {
-  window.location.replace(DASHBOARD_URL);
+
+  const authArea = $("authArea");
+  const dashboard = $("dashboard");
+
+  if (!dashboard) {
+    showMessage(
+      "Dashboard section not found. Please check your HTML.",
+      "error"
+    );
+    return;
+  }
+
+  // Hide login and signup
+  authArea.classList.add("hidden");
+
+  // Display the dashboard
+  dashboard.classList.remove("hidden");
+
 }
 
 // ======================================

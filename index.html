@@ -470,9 +470,11 @@ let supabaseClient;
 // 3. MESSAGES
 // ======================================
 
-function showMessage(message, type = "success") {
-  messageBox.textContent = message;
-  messageBox.className = "message " + type;
+function openDashboard() {
+  showMessage(
+    "BiGGER WIN login successful! Your dashboard is being prepared.",
+    "success"
+  );
 }
 
 function clearMessage() {

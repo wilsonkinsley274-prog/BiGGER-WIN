@@ -4,557 +4,269 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-
-<title>BiGGER WIN | Login</title>
-
+<title>BiGGER WIN | Play, Create, Connect and Win</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --gold: #d6a52a;
-  --green: #12834a;
-  --pink: #ec4899;
-  --black: #171717;
-  --white: #ffffff;
-  --muted: #707070;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #ffffff, #fffaf0);
-  color: var(--black);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.container {
-  width: 100%;
-  max-width: 430px;
-}
-
-.brand {
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.logo {
-  width: 75px;
-  height: 75px;
-  border-radius: 22px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--gold), #fff0b0);
-  color: #171717;
-  font-size: 29px;
-  font-weight: 900;
-  box-shadow: 0 5px 18px #d6a52a44;
-}
-
-.brand h1 {
-  margin-top: 12px;
-  font-size: 29px;
-  letter-spacing: 1px;
-}
-
-.brand h1 span {
-  color: var(--gold);
-}
-
-.brand p {
-  color: var(--muted);
-  margin-top: 7px;
-  font-size: 14px;
-}
-
-.card {
-  background: white;
-  padding: 27px 23px;
-  border-radius: 20px;
-  box-shadow: 0 8px 35px #00000012;
-  border: 1px solid #eee;
-}
-
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 23px;
-}
-
-.tabs button {
-  flex: 1;
-  padding: 13px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background: #fff;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.tabs button.active {
-  background: var(--green);
-  color: white;
-  border-color: var(--green);
-}
-
-h2 {
-  font-size: 22px;
-  margin-bottom: 7px;
-}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 22px;
-  line-height: 1.5;
-}
-
-.field {
-  margin-bottom: 17px;
-}
-
-.field label {
-  display: block;
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-
-.field input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  font-size: 15px;
-  outline: none;
-  background: white;
-}
-
-.field input:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px #12834a18;
-}
-
-.password-wrap {
-  position: relative;
-}
-
-.password-wrap input {
-  padding-right: 75px;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  color: var(--green);
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.options {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  margin: 4px 0 20px;
-}
-
-.remember {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.remember input {
-  accent-color: var(--green);
-}
-
-a {
-  color: var(--pink);
-  text-decoration: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.main-btn {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 11px;
-  background: var(--green);
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.main-btn:hover {
-  background: #096638;
-}
-
-.main-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.message {
-  display: none;
-  padding: 12px;
-  border-radius: 9px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.message.success {
-  display: block;
-  color: #08743c;
-  background: #e8f8ef;
-}
-
-.message.error {
-  display: block;
-  color: #bd2525;
-  background: #fff0f0;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 19px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.footer span {
-  color: var(--gold);
-  font-weight: bold;
-}
-
-@media(max-width:380px) {
-  .card {
-    padding: 22px 16px;
-  }
-}
+:root{--gold:#d6a52a;--green:#12834a;--green-dark:#096638;--black:#171717;--white:#fff;--muted:#707070;--line:#e9e9e9;--soft:#f5faf6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff,#fffaf0);color:var(--black);min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#authArea{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-container{width:100%;max-width:430px}
+.brand{text-align:center;margin-bottom:22px}
+.logo{width:75px;height:75px;border-radius:22px;margin:auto;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold),#fff0b0);color:#171717;font-size:29px;font-weight:900;box-shadow:0 5px 18px #d6a52a44}
+.brand h1{margin-top:12px;font-size:29px;letter-spacing:1px}
+.brand h1 span{color:var(--gold)}
+.brand p{color:var(--muted);margin-top:7px;font-size:14px}
+.card{background:#fff;padding:27px 23px;border-radius:20px;box-shadow:0 8px 35px #00000012;border:1px solid #eee}
+.tabs{display:flex;gap:10px;margin-bottom:23px}
+.tabs button{flex:1;padding:13px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:bold}
+.tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+h2{font-size:22px;margin-bottom:7px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:22px;line-height:1.5}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
+.field input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none;background:#fff}
+.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #12834a18}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:75px}
+.toggle-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font-weight:bold}
+.options{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;margin:4px 0 20px}
+.remember{display:flex;align-items:center;gap:6px}
+.remember input{accent-color:var(--green)}
+a{color:#bd3580;text-decoration:none;font-weight:bold}
+.main-btn{width:100%;padding:15px;border:0;border-radius:11px;background:var(--green);color:#fff;font-size:15px;font-weight:bold}
+.main-btn:hover{background:var(--green-dark)}
+.main-btn:disabled{opacity:.6;cursor:not-allowed}
+.message{display:none;padding:12px;border-radius:9px;margin-bottom:16px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.message.success{display:block;color:#08743c;background:#e8f8ef}
+.message.error{display:block;color:#bd2525;background:#fff0f0}
+.footer{text-align:center;margin-top:19px;color:var(--muted);font-size:12px}
+.footer span{color:var(--gold);font-weight:bold}
+#dashboard{min-height:100vh;background:#f7faf7}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand-small{font-size:21px;font-weight:900;letter-spacing:.4px}.brand-small span{color:var(--gold)}
+.top-actions{display:flex;align-items:center;gap:9px}
+.pill{border:1px solid #dce9df;background:#f4faf5;color:var(--green-dark);padding:8px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.logout{border:0;background:#fff0f0;color:#b42323;padding:9px 12px;border-radius:9px;font-weight:bold}
+.dashboard-wrap{max-width:1150px;margin:auto;padding:22px 16px 50px}
+.hero{background:linear-gradient(120deg,#e8f7ed,#fff7dc);border:1px solid #e7ebd9;border-radius:20px;padding:24px;margin-bottom:18px}
+.hero h1{font-size:25px;margin-bottom:8px}.hero p{color:#526057;line-height:1.5;font-size:14px}
+.hero-meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.section-title{font-size:18px;margin:23px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:15px;padding:16px;text-align:left;min-height:112px;box-shadow:0 3px 12px #00000008;display:flex;flex-direction:column;gap:8px}
+.tile:active{transform:scale(.99)}
+.tile .emoji{font-size:25px}.tile strong{font-size:14px}.tile small{font-size:11px;color:var(--muted);line-height:1.4}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.panel h3{font-size:17px;margin-bottom:8px}.panel p{font-size:13px;line-height:1.55;color:#5f6861}
+.notice{background:#fff8e5;border:1px solid #f1dfaa;border-radius:11px;padding:12px;font-size:12px;line-height:1.5;color:#69521a;margin-top:12px}
+.status{display:inline-block;border-radius:20px;background:#fff3d1;color:#795c12;font-size:10px;font-weight:bold;padding:5px 8px;margin-top:8px}
+.quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick-links button{border:1px solid #dce9df;background:#f5faf6;color:var(--green-dark);border-radius:9px;padding:9px 11px;font-size:12px;font-weight:bold}
+#serviceView{margin-top:18px}
+.back-btn{border:1px solid #ddd;background:#fff;border-radius:9px;padding:9px 12px;margin-bottom:12px;font-weight:bold}
+.service-form{display:grid;gap:11px;margin-top:14px}
+.service-form input,.service-form select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;background:#fff}
+.service-form button{padding:12px;border:0;border-radius:9px;background:var(--green);color:#fff;font-weight:bold}
+.mini-footer{text-align:center;color:#8a8a8a;font-size:11px;margin-top:28px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:12px 14px}.brand-small{font-size:18px}.pill{display:none}.hero h1{font-size:22px}}
+@media(max-width:380px){.card{padding:22px 16px}.grid{gap:9px}.tile{padding:13px;min-height:105px}}
 </style>
 </head>
-
 <body>
 
-<div class="container">
-
-  <div class="brand">
-    <div class="logo">BW</div>
-    <h1>BiGGER <span>WIN</span></h1>
-    <p>Play, Create, Connect and Win!</p>
+<!-- LOGIN AREA: authentication stays on this page -->
+<section id="authArea">
+  <div class="auth-container">
+    <div class="brand">
+      <div class="logo">BW</div>
+      <h1>BiGGER <span>WIN</span></h1>
+      <p>Play, Create, Connect and Win!</p>
+    </div>
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button id="loginTab" class="active" type="button">LOGIN</button>
+        <button id="signupTab" type="button">SIGN UP</button>
+      </div>
+      <div id="messageBox" class="message" role="status" aria-live="polite"></div>
+      <form id="authForm">
+        <h2 id="formTitle">Welcome Back!</h2>
+        <p class="subtitle" id="formSubtitle">Login to continue your BiGGER WIN journey.</p>
+        <div class="field hidden" id="nameGroup">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="toggle-password" id="togglePassword">Show</button>
+          </div>
+        </div>
+        <div class="options" id="loginOptions">
+          <label class="remember"><input type="checkbox" id="rememberMe" checked> Remember me</label>
+          <a href="#" id="forgotPassword">Forgot Password?</a>
+        </div>
+        <button class="main-btn" id="submitBtn" type="submit">LOGIN</button>
+      </form>
+      <form id="forgotForm" class="hidden">
+        <h2>Reset Password</h2>
+        <p class="subtitle">Enter your registered email address. We will send you a password reset link.</p>
+        <div class="field">
+          <label for="resetEmail">Email Address</label>
+          <input id="resetEmail" type="email" placeholder="Enter your registered email" required>
+        </div>
+        <button class="main-btn" type="submit" id="sendResetBtn">SEND RESET LINK</button>
+        <p style="text-align:center;margin-top:18px;font-size:13px"><a href="#" id="backToLogin">Back to Login</a></p>
+      </form>
+      <form id="newPasswordForm" class="hidden">
+        <h2>Create New Password</h2>
+        <p class="subtitle">Enter and confirm your new password.</p>
+        <div class="field"><label for="newPassword">New Password</label><input id="newPassword" type="password" placeholder="Enter new password" minlength="8" required></div>
+        <div class="field"><label for="confirmPassword">Confirm Password</label><input id="confirmPassword" type="password" placeholder="Confirm new password" minlength="8" required></div>
+        <button class="main-btn" type="submit">UPDATE PASSWORD</button>
+      </form>
+    </div>
+    <div class="footer">© 2026 <span>BiGGER WIN</span>. All rights reserved.</div>
   </div>
+</section>
 
-  <div class="card">
+<!-- DASHBOARD: appears after successful login, no separate redirect -->
+<section id="dashboard" class="hidden">
+  <header class="topbar">
+    <div class="brand-small">BiGGER <span>WIN</span></div>
+    <div class="top-actions">
+      <span class="pill" id="currencyLabel">Local currency: detecting…</span>
+      <button class="logout" id="logoutBtn" type="button">LOG OUT</button>
+    </div>
+  </header>
+  <main class="dashboard-wrap">
+    <section class="hero">
+      <h1 id="welcomeTitle">Welcome to BiGGER WIN!</h1>
+      <p>Play, Create, Connect and Win! Your entertainment, everyday services, games and creator community in one place.</p>
+      <div class="hero-meta">
+        <span class="pill">🌍 Worldwide platform</span>
+        <span class="pill" id="userCurrency">Currency: detecting…</span>
+      </div>
+    </section>
 
-    <div class="tabs" id="tabs">
-      <button id="loginTab" class="active" type="button">
-        LOGIN
-      </button>
-
-      <button id="signupTab" type="button">
-        SIGN UP
-      </button>
+    <h2 class="section-title">Entertainment & information</h2>
+    <div class="grid">
+      <button class="tile" data-service="tv"><span class="emoji">📺</span><strong>TV Subscriptions</strong><small>Explore supported TV packages</small></button>
+      <button class="tile" data-service="football"><span class="emoji">⚽</span><strong>Live Football</strong><small>Licensed match streaming providers</small></button>
+      <button class="tile" data-service="scores"><span class="emoji">🏟️</span><strong>Live Scores</strong><small>Football scores and fixtures</small></button>
+      <button class="tile" data-service="news"><span class="emoji">📰</span><strong>Latest News</strong><small>News from connected publishers</small></button>
     </div>
 
-    <div id="messageBox" class="message"></div>
+    <h2 class="section-title">Payments & everyday services</h2>
+    <div class="grid">
+      <button class="tile" data-service="airtime"><span class="emoji">📱</span><strong>Buy Airtime</strong><small>Mobile credit top-up</small></button>
+      <button class="tile" data-service="data"><span class="emoji">📶</span><strong>Buy Data</strong><small>Mobile internet bundles</small></button>
+      <button class="tile" data-service="transfer"><span class="emoji">💸</span><strong>Money Transfer</strong><small>Supported local and cross-border transfers</small></button>
+      <button class="tile" data-service="electricity"><span class="emoji">💡</span><strong>Electricity / NEPA</strong><small>Pay supported utility bills</small></button>
+      <button class="tile" data-service="subscriptions"><span class="emoji">🧾</span><strong>Other Subscriptions</strong><small>Internet, education and more</small></button>
+    </div>
 
-    <!-- LOGIN AND SIGNUP -->
+    <h2 class="section-title">BiGGER WIN platform</h2>
+    <div class="grid">
+      <button class="tile" data-service="games"><span class="emoji">🎮</span><strong>Games Hub</strong><small>Free games and demos</small></button>
+      <button class="tile" data-service="crypto"><span class="emoji">₿</span><strong>Crypto Hub</strong><small>Market information and learning</small></button>
+      <button class="tile" data-service="creator"><span class="emoji">🎬</span><strong>Creator Rewards</strong><small>Creator tools and programme details</small></button>
+      <button class="tile" data-service="ai"><span class="emoji">🤖</span><strong>WIN AI</strong><small>AI assistant space</small></button>
+      <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
+      <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
+    </div>
 
-    <form id="authForm">
-
-      <h2 id="formTitle">Welcome Back!</h2>
-
-      <p class="subtitle" id="formSubtitle">
-        Login to continue your BiGGER WIN journey.
-      </p>
-
-      <div class="field hidden" id="nameGroup">
-        <label for="fullName">Full Name</label>
-        <input
-          id="fullName"
-          type="text"
-          placeholder="Enter your full name"
-          autocomplete="name"
-        >
-      </div>
-
-      <div class="field">
-        <label for="email">Email Address</label>
-        <input
-          id="email"
-          type="email"
-          placeholder="Enter your email address"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="password">Password</label>
-
-        <div class="password-wrap">
-          <input
-            id="password"
-            type="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required
-          >
-
-          <button
-            type="button"
-            class="toggle-password"
-            id="togglePassword"
-          >Show</button>
-        </div>
-      </div>
-
-      <div class="options" id="loginOptions">
-
-        <label class="remember">
-          <input type="checkbox" id="rememberMe" checked>
-          Remember me
-        </label>
-
-        <a href="#" id="forgotPassword">
-          Forgot Password?
-        </a>
-
-      </div>
-
-      <button class="main-btn" id="submitBtn" type="submit">
-        LOGIN
-      </button>
-
-    </form>
-
-    <!-- FORGOT PASSWORD -->
-
-    <form id="forgotForm" class="hidden">
-
-      <h2>Reset Password</h2>
-
-      <p class="subtitle">
-        Enter your registered email address. We will send you a password reset link.
-      </p>
-
-      <div class="field">
-        <label for="resetEmail">Email Address</label>
-        <input
-          id="resetEmail"
-          type="email"
-          placeholder="Enter your registered email"
-          required
-        >
-      </div>
-
-      <button class="main-btn" type="submit" id="sendResetBtn">
-        SEND RESET LINK
-      </button>
-
-      <p style="text-align:center;margin-top:18px;font-size:13px;">
-        <a href="#" id="backToLogin">Back to Login</a>
-      </p>
-
-    </form>
-
-    <!-- NEW PASSWORD -->
-
-    <form id="newPasswordForm" class="hidden">
-
-      <h2>Create New Password</h2>
-
-      <p class="subtitle">
-        Enter and confirm your new password.
-      </p>
-
-      <div class="field">
-        <label for="newPassword">New Password</label>
-        <input
-          id="newPassword"
-          type="password"
-          placeholder="Enter new password"
-          minlength="8"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="confirmPassword">Confirm Password</label>
-        <input
-          id="confirmPassword"
-          type="password"
-          placeholder="Confirm new password"
-          minlength="8"
-          required
-        >
-      </div>
-
-      <button class="main-btn" type="submit">
-        UPDATE PASSWORD
-      </button>
-
-    </form>
-
-  </div>
-
-  <div class="footer">
-    © 2026 <span>BiGGER WIN</span>. All rights reserved.
-  </div>
-
-</div>
+    <section id="serviceView" class="hidden" aria-live="polite"></section>
+    <section class="panel">
+      <h3>Welcome to your BiGGER WIN space</h3>
+      <p>Your dashboard is now connected to the login flow. External services such as live TV, football streams, real-time scores, news feeds, airtime, data, transfers and utility payments require approved provider/API connections for each supported country.</p>
+      <div class="notice"><strong>Important:</strong> No payment is being collected or processed in this starter dashboard. Do not enter card details, bank details, PINs or one-time passwords here. A service will only become available after its legitimate provider is connected and tested.</div>
+    </section>
+    <div class="mini-footer">© 2026 BiGGER WIN · Play, Create, Connect and Win!</div>
+  </main>
+</section>
 
 <script>
 "use strict";
 
-// ======================================
 // 1. SUPABASE CONNECTION
-// ======================================
-
-const SUPABASE_URL =
-  "https://kedrvewjsixadhrchvpu.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_kY88vqNjvyYXQ6XjTRU9Bg_VVoOyqMq";
-
-// Separate dashboard address
-
-// ======================================
-// 2. ELEMENTS
-// ======================================
-
+const SUPABASE_URL = "https://kedrvewjsixadhrchvpu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kY88vqNjvyYXQ6XjTRU9Bg_VVoOyqMq";
 const $ = id => document.getElementById(id);
 
+const authArea = $("authArea");
+const dashboard = $("dashboard");
 const authForm = $("authForm");
 const forgotForm = $("forgotForm");
 const newPasswordForm = $("newPasswordForm");
-
 const loginTab = $("loginTab");
 const signupTab = $("signupTab");
-
 const messageBox = $("messageBox");
 const rememberMe = $("rememberMe");
 
 let mode = "login";
 let recoveryMode = false;
-let supabaseClient;
+let supabaseClient = null;
+let dashboardOpened = false;
 
-// ======================================
-// 3. MESSAGES
-// ======================================
-
+// Messages: this function was missing from the earlier file.
 function clearMessage() {
   messageBox.textContent = "";
   messageBox.className = "message";
 }
-
-function setLoading(button, loading, text) {
+function showMessage(message, type = "success") {
+  messageBox.textContent = message;
+  messageBox.className = "message " + (type === "error" ? "error" : "success");
+}
+function setLoading(button, loading, normalText) {
   button.disabled = loading;
-  button.textContent = loading ? "PLEASE WAIT..." : text;
+  button.textContent = loading ? "PLEASE WAIT..." : normalText;
 }
 
-// ======================================
-// 4. PASSWORD VISIBILITY
-// ======================================
-
+// 2. PASSWORD VISIBILITY
 $("togglePassword").addEventListener("click", () => {
-  const password = $("password");
-  const visible = password.type === "password";
-
-  password.type = visible ? "text" : "password";
-  $("togglePassword").textContent =
-    visible ? "Hide" : "Show";
+  const field = $("password");
+  const visible = field.type === "password";
+  field.type = visible ? "text" : "password";
+  $("togglePassword").textContent = visible ? "Hide" : "Show";
 });
 
-// ======================================
-// 5. LOGIN / SIGNUP MODE
-// ======================================
-
+// 3. LOGIN / SIGNUP MODE
 function setMode(newMode) {
   mode = newMode;
-
   clearMessage();
-
   authForm.classList.remove("hidden");
   forgotForm.classList.add("hidden");
   newPasswordForm.classList.add("hidden");
-
-  $("nameGroup").classList.toggle(
-    "hidden",
-    mode !== "signup"
-  );
-
-  $("loginOptions").classList.toggle(
-    "hidden",
-    mode !== "login"
-  );
-
-  $("formTitle").textContent =
-    mode === "login" ? "Welcome Back!" : "Create Your Account";
-
-  $("formSubtitle").textContent =
-    mode === "login"
-      ? "Login to continue your BiGGER WIN journey."
-      : "Join BiGGER WIN and start your journey today.";
-
-  $("submitBtn").textContent =
-    mode === "login" ? "LOGIN" : "CREATE ACCOUNT";
-
-  $("password").autocomplete =
-    mode === "login" ? "current-password" : "new-password";
-
+  $("nameGroup").classList.toggle("hidden", mode !== "signup");
+  $("loginOptions").classList.toggle("hidden", mode !== "login");
+  $("formTitle").textContent = mode === "login" ? "Welcome Back!" : "Create Your Account";
+  $("formSubtitle").textContent = mode === "login"
+    ? "Login to continue your BiGGER WIN journey."
+    : "Join BiGGER WIN and start your journey today.";
+  $("submitBtn").textContent = mode === "login" ? "LOGIN" : "CREATE ACCOUNT";
+  $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
+  $("password").value = "";
   loginTab.classList.toggle("active", mode === "login");
   signupTab.classList.toggle("active", mode === "signup");
-
   $("tabs").classList.remove("hidden");
-
-  $("password").value = "";
 }
-
 loginTab.addEventListener("click", () => setMode("login"));
 signupTab.addEventListener("click", () => setMode("signup"));
 
-// ======================================
-// 6. REMEMBER ME STORAGE
-// ======================================
-
-// Checked = persistent login.
-// Unchecked = session-only login.
-
+// 4. REMEMBER ME STORAGE
 const authStorage = {
   getItem(key) {
-    const value = rememberMe.checked
-      ? localStorage.getItem(key)
-      : sessionStorage.getItem(key);
-
-    return value;
+    return rememberMe.checked ? localStorage.getItem(key) : sessionStorage.getItem(key);
   },
-
   setItem(key, value) {
     if (rememberMe.checked) {
       localStorage.setItem(key, value);
@@ -564,73 +276,42 @@ const authStorage = {
       localStorage.removeItem(key);
     }
   },
-
   removeItem(key) {
     localStorage.removeItem(key);
     sessionStorage.removeItem(key);
   }
 };
 
-// ======================================
-// 7. INITIALIZE SUPABASE
-// ======================================
-
+// 5. INITIALIZE SUPABASE
 if (!window.supabase) {
-  showMessage(
-    "Supabase library failed to load. Please refresh the page.",
-    "error"
-  );
+  showMessage("Supabase library failed to load. Please refresh the page.", "error");
   throw new Error("Supabase library unavailable.");
 }
-
-supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      storage: authStorage,
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
-    }
+supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    storage: authStorage,
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
   }
-);
+});
 
-
-// ======================================
-// 8. OPEN DASHBOARD WITHOUT RELOADING
-// ======================================
-
-function openDashboard() {
-
-  const authArea = $("authArea");
-  const dashboard = $("dashboard");
-
-  if (!dashboard) {
-    showMessage(
-      "Dashboard section not found. Please check your HTML.",
-      "error"
-    );
-    return;
-  }
-
-  // Hide login and signup
+// 6. OPEN DASHBOARD IN THIS SAME HTML PAGE
+function openDashboard(session) {
+  if (dashboardOpened) return;
+  dashboardOpened = true;
   authArea.classList.add("hidden");
-
-  // Display the dashboard
   dashboard.classList.remove("hidden");
-
+  const email = session?.user?.email || "";
+  $("welcomeTitle").textContent = email ? "Welcome to BiGGER WIN!" : "Welcome to BiGGER WIN!";
+  updateLocalCurrency();
+  window.scrollTo({top: 0, behavior: "instant"});
 }
 
-// ======================================
-// 9. LOGIN AND SIGNUP
-// ======================================
-
+// 7. LOGIN / SIGNUP
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
-
   clearMessage();
-
   const email = $("email").value.trim();
   const password = $("password").value;
   const fullName = $("fullName").value.trim();
@@ -639,274 +320,236 @@ authForm.addEventListener("submit", async event => {
     showMessage("Please enter your email and password.", "error");
     return;
   }
-
   if (mode === "signup" && !fullName) {
     showMessage("Please enter your full name.", "error");
     return;
   }
-
   if (mode === "signup" && password.length < 8) {
     showMessage("Password must contain at least 8 characters.", "error");
     return;
   }
 
-  setLoading(
-    $("submitBtn"),
-    true,
-    mode === "login" ? "LOGIN" : "CREATE ACCOUNT"
-  );
-
+  const currentMode = mode;
+  setLoading($("submitBtn"), true, currentMode === "login" ? "LOGIN" : "CREATE ACCOUNT");
   try {
-
-    if (mode === "login") {
-
-      const { data, error } =
-        await supabaseClient.auth.signInWithPassword({
-          email,
-          password
-        });
-
+    if (currentMode === "login") {
+      const {data, error} = await supabaseClient.auth.signInWithPassword({email, password});
       if (error) throw error;
-
       if (data.session) {
         showMessage("Login successful! Opening BiGGER WIN...");
-        openDashboard();
+        openDashboard(data.session);
       }
-
     } else {
-
-      const { data, error } =
-        await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName
-            },
-            emailRedirectTo: window.location.href.split("#")[0].split("?")[0]
-          }
-        });
-
+      const {data, error} = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {full_name: fullName},
+          emailRedirectTo: window.location.href.split("#")[0].split("?")[0]
+        }
+      });
       if (error) throw error;
-
       if (data.session) {
-        showMessage("Account created successfully! Opening dashboard...");
-        openDashboard();
+        showMessage("Account created successfully! Opening BiGGER WIN...");
+        openDashboard(data.session);
       } else {
-        showMessage(
-          "Account created! Please check your email and confirm your account before logging in."
-        );
+        showMessage("Account created! Please check your email and confirm your account before logging in.");
       }
     }
-
   } catch (error) {
-
     showMessage(error.message || "Authentication failed.", "error");
-
   } finally {
-
-    setLoading(
-      $("submitBtn"),
-      false,
-      mode === "login" ? "LOGIN" : "CREATE ACCOUNT"
-    );
-
+    setLoading($("submitBtn"), false, currentMode === "login" ? "LOGIN" : "CREATE ACCOUNT");
   }
 });
 
-// ======================================
-// 10. FORGOT PASSWORD
-// ======================================
-
+// 8. FORGOT PASSWORD
 $("forgotPassword").addEventListener("click", event => {
   event.preventDefault();
-
   clearMessage();
-
   $("resetEmail").value = $("email").value.trim();
-
   authForm.classList.add("hidden");
   forgotForm.classList.remove("hidden");
   $("tabs").classList.add("hidden");
 });
-
 $("backToLogin").addEventListener("click", event => {
   event.preventDefault();
-
   forgotForm.classList.add("hidden");
   $("tabs").classList.remove("hidden");
-
   setMode("login");
 });
-
 forgotForm.addEventListener("submit", async event => {
   event.preventDefault();
-
   clearMessage();
-
+  const button = $("sendResetBtn");
   const email = $("resetEmail").value.trim();
-
   if (!email) {
-    showMessage("Enter your email address.", "error");
+    showMessage("Please enter your email address.", "error");
     return;
   }
-
-  const button = $("sendResetBtn");
-
   setLoading(button, true, "SEND RESET LINK");
-
   try {
-
-    const redirectUrl =
-      window.location.href.split("#")[0].split("?")[0];
-
-    const { error } =
-      await supabaseClient.auth.resetPasswordForEmail(
-        email,
-        {
-          redirectTo: redirectUrl
-        }
-      );
-
+    const redirectUrl = window.location.href.split("#")[0].split("?")[0];
+    const {error} = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: redirectUrl
+    });
     if (error) throw error;
-
-    showMessage(
-      "Password reset email sent. Check your inbox and follow the link."
-    );
-
+    showMessage("Password reset email sent. Check your inbox and follow the link.");
   } catch (error) {
-
     showMessage(error.message, "error");
-
   } finally {
-
     setLoading(button, false, "SEND RESET LINK");
-
   }
 });
 
-// ======================================
-// 11. PASSWORD RECOVERY
-// ======================================
-
+// 9. PASSWORD RECOVERY
 newPasswordForm.addEventListener("submit", async event => {
   event.preventDefault();
-
   clearMessage();
-
   const password = $("newPassword").value;
   const confirm = $("confirmPassword").value;
-
   if (password.length < 8) {
     showMessage("Password must contain at least 8 characters.", "error");
     return;
   }
-
   if (password !== confirm) {
     showMessage("Your passwords do not match.", "error");
     return;
   }
-
   try {
-
-    const { error } = await supabaseClient.auth.updateUser({
-      password
-    });
-
+    const {error} = await supabaseClient.auth.updateUser({password});
     if (error) throw error;
-
     recoveryMode = false;
-
-    showMessage(
-      "Your password has been updated. Please log in with your new password."
-    );
-
+    showMessage("Your password has been updated. Please log in with your new password.");
     await supabaseClient.auth.signOut();
-
     newPasswordForm.classList.add("hidden");
     $("tabs").classList.remove("hidden");
-
     setMode("login");
-
+    window.history.replaceState({}, document.title, window.location.pathname);
   } catch (error) {
-
     showMessage(error.message, "error");
-
   }
 });
 
-// ======================================
-// 12. AUTHENTICATION SESSION
-// ======================================
-
-supabaseClient.auth.onAuthStateChange(
-  (event, session) => {
-
-    if (event === "PASSWORD_RECOVERY") {
-
-      recoveryMode = true;
-
-      authForm.classList.add("hidden");
-      forgotForm.classList.add("hidden");
-      $("tabs").classList.add("hidden");
-
-      newPasswordForm.classList.remove("hidden");
-
-      clearMessage();
-
-      return;
-    }
-
-    if (event === "SIGNED_IN" && session && !recoveryMode) {
-      openDashboard();
-    }
-
+// 10. SESSION EVENTS
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    recoveryMode = true;
+    dashboardOpened = false;
+    dashboard.classList.add("hidden");
+    authArea.classList.remove("hidden");
+    authForm.classList.add("hidden");
+    forgotForm.classList.add("hidden");
+    $("tabs").classList.add("hidden");
+    newPasswordForm.classList.remove("hidden");
+    clearMessage();
+    return;
   }
-);
+  if (event === "SIGNED_IN" && session && !recoveryMode) {
+    openDashboard(session);
+  }
+  if (event === "SIGNED_OUT") {
+    dashboardOpened = false;
+    dashboard.classList.add("hidden");
+    authArea.classList.remove("hidden");
+    authForm.classList.remove("hidden");
+    forgotForm.classList.add("hidden");
+    newPasswordForm.classList.add("hidden");
+    $("tabs").classList.remove("hidden");
+    setMode("login");
+  }
+});
 
-// ======================================
-// 13. RESTORE EXISTING SESSION
-// ======================================
-
+// 11. RESTORE EXISTING SESSION
 async function restoreSession() {
-
   try {
-
-    const { data, error } =
-      await supabaseClient.auth.getSession();
-
-    if (error) throw error;
-
     const hash = window.location.hash;
-
-    if (
-      hash.includes("type=recovery") ||
-      hash.includes("error_description")
-    ) {
-      return;
-    }
-
-    if (data.session) {
-      openDashboard();
-    }
-
+    if (hash.includes("type=recovery") || hash.includes("error_description")) return;
+    const {data, error} = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    if (data.session) openDashboard(data.session);
   } catch (error) {
-
     console.error("Session restoration error:", error);
-
   }
-
 }
 
-// ======================================
-// 14. START APPLICATION
-// ======================================
+// 12. LOG OUT
+$("logoutBtn").addEventListener("click", async () => {
+  const button = $("logoutBtn");
+  button.disabled = true;
+  try {
+    const {error} = await supabaseClient.auth.signOut();
+    if (error) throw error;
+  } catch (error) {
+    alert("Unable to log out: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
 
+// 13. AUTOMATIC LOCAL CURRENCY DISPLAY
+function updateLocalCurrency() {
+  const locale = Intl.DateTimeFormat().resolvedOptions().locale || "en-US";
+  const regionMatch = locale.match(/[-_]([A-Z]{2})(?:-|$)/);
+  const region = regionMatch ? regionMatch[1] : "US";
+  const currencies = {
+    GH:"GHS",NG:"NGN",TG:"XOF",CI:"XOF",SN:"XOF",BJ:"XOF",BF:"XOF",ML:"XOF",NE:"XOF",
+    US:"USD",GB:"GBP",FR:"EUR",DE:"EUR",ES:"EUR",IT:"EUR",PT:"EUR",CA:"CAD",AU:"AUD",
+    ZA:"ZAR",KE:"KES",UG:"UGX",TZ:"TZS",RW:"RWF",IN:"INR",JP:"JPY",AE:"AED",SA:"SAR",
+    BR:"BRL",MX:"MXN"
+  };
+  const currency = currencies[region] || "USD";
+  const label = "Local currency: " + currency;
+  $("currencyLabel").textContent = label;
+  $("userCurrency").textContent = "Currency: " + currency;
+}
+
+// 14. DASHBOARD SERVICE VIEWS
+const serviceInfo = {
+  tv: ["TV Subscriptions","Browse supported TV subscription providers and packages.","Provider connection required before subscriptions can be purchased."],
+  football: ["Live Football","Find official broadcasters and licensed streaming services for your region.","BiGGER WIN will only link to authorized broadcasters. No live stream is available until a licensed provider is connected."],
+  scores: ["Football Live Scores","Live scores, fixtures and match statistics.","A verified sports data feed must be connected before live scores can appear."],
+  news: ["Latest News","Read current headlines from trusted publishers.","A news feed and publisher permissions must be connected before current articles are displayed."],
+  airtime: ["Buy Airtime","Top up a supported mobile number.","Choose your country and network after an approved airtime provider is integrated."],
+  data: ["Buy Mobile Data","Find data bundles for supported mobile networks.","Data bundle catalogue and payment provider connection required."],
+  transfer: ["Money Transfer","Transfer funds through regulated payment partners where available.","Identity checks, local regulations and a licensed transfer provider are required."],
+  electricity: ["Electricity / NEPA Bills","Pay electricity bills for supported utility companies.","Your country, utility company and meter validation provider must be supported."],
+  subscriptions: ["Other Subscriptions","Internet, education and other recurring services.","Available subscriptions depend on providers in your country."],
+  games: ["Games Hub","A home for free-to-play games and practice demos.","Game catalogue and individual playable games will be added in the next build."],
+  crypto: ["Crypto Hub","Learn about crypto markets and explore market information.","Market data and any regulated trading services require separate integrations. No trading is enabled here."],
+  creator: ["Creator Rewards","Creator programme information, eligibility and future payout tools.","Rewards and payouts are not active until programme rules, verification and payment systems are completed."],
+  ai: ["WIN AI","Your BiGGER WIN AI assistant space.","AI service connection required before chat is enabled."],
+  chat: ["WIN Chat","Private and group community messaging.","Secure messaging, moderation and storage must be connected before chat is enabled."],
+  profile: ["My Profile","Your account area.","Signed-in account: " + ((window.__bwUserEmail) || "your Supabase account") + "."]
+};
+function openService(key) {
+  const view = $("serviceView");
+  const info = serviceInfo[key];
+  if (!info) return;
+  view.classList.remove("hidden");
+  view.innerHTML = `
+    <button class="back-btn" id="closeService" type="button">← Back to dashboard</button>
+    <div class="panel">
+      <h3>${info[0]}</h3>
+      <p>${info[1]}</p>
+      <span class="status">COMING SOON · PROVIDER SETUP REQUIRED</span>
+      <div class="notice">${info[2]}</div>
+      <p style="margin-top:12px">Country coverage and prices will be shown when a verified provider is connected for your location.</p>
+    </div>`;
+  $("closeService").addEventListener("click", () => {
+    view.classList.add("hidden");
+    view.innerHTML = "";
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  view.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-service]").forEach(button => {
+  button.addEventListener("click", () => openService(button.dataset.service));
+});
+
+// START
 restoreSession();
-
-console.log("BiGGER WIN Authentication initialized.");
-
+console.log("BiGGER WIN authentication and dashboard initialized.");
 </script>
-
 </body>
-        </html>
+</html>

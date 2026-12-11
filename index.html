@@ -3,1779 +3,899 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BiGGER WIN</title>
+<meta name="theme-color" content="#ffffff">
+
+<title>BiGGER WIN | Login</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:Arial,sans-serif;
-background:#fff;
-color:#111;
-min-height:100vh;
-padding:12px;
-}
-
-.container{
-width:100%;
-max-width:1050px;
-margin:auto;
-}
-
-.hidden{display:none!important}
-
-.logo{
-text-align:center;
-font-size:32px;
-font-weight:900;
-color:#C69A28;
-margin:20px 0 8px;
-}
-
-.subtitle{
-text-align:center;
-color:#555;
-margin-bottom:25px;
-font-size:14px;
-}
-
-button{
-cursor:pointer;
-font-weight:bold;
-}
-
-.tabs{
-display:flex;
-gap:10px;
-margin-bottom:22px;
-}
-
-.tabs button{
-flex:1;
-padding:14px;
-border:0;
-border-radius:9px;
-background:#111;
-color:white;
-}
-
-.tabs button.active{
-background:#C69A28;
-}
-
-.field{margin-bottom:16px}
-
-label{
-display:block;
-font-weight:bold;
-margin-bottom:8px;
-}
-
-input{
-width:100%;
-padding:14px;
-border:1px solid #ccc;
-border-radius:9px;
-font-size:15px;
-}
-
-input:focus{
-outline:2px solid #C69A28;
-}
-
-.password-box{position:relative}
-
-.password-box input{padding-right:75px}
-
-.show-btn{
-position:absolute;
-right:10px;
-top:50%;
-transform:translateY(-50%);
-border:0;
-background:none;
-color:#176B3A;
-}
-
-.forgot{text-align:right;margin:5px 0 20px}
-
-.forgot button{
-border:0;
-background:none;
-color:#176B3A;
-}
-
-.main-btn{
-width:100%;
-padding:15px;
-border:0;
-border-radius:9px;
-background:#176B3A;
-color:white;
-font-size:16px;
-}
-
-.main-btn:disabled{opacity:.6}
-
-#message{
-margin:15px 0;
-text-align:center;
-font-size:14px;
-overflow-wrap:anywhere;
-}
-
-#dashboard{
-width:100%;
-padding:18px;
-border:1px solid #e5e5e5;
-border-radius:17px;
-background:#fff;
-}
-
-.topbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
-margin-bottom:25px;
-}
-
-.brand{
-font-size:25px;
-font-weight:900;
-color:#176B3A;
-}
-
-.brand span{color:#C69A28}
-
-.logout{
-padding:11px 17px;
-border:0;
-border-radius:8px;
-background:#111;
-color:white;
-}
-
-.hero{
-background:linear-gradient(120deg,#176B3A,#238B50);
-color:white;
-padding:27px 18px;
-border-radius:15px;
-text-align:center;
-margin-bottom:24px;
-}
-
-.hero h2{
-font-size:25px;
-margin-bottom:10px;
-}
-
-.hero p{font-size:14px}
-
-.game-strip{
-display:flex;
-justify-content:center;
-gap:15px;
-flex-wrap:wrap;
-margin-top:20px;
-font-size:28px;
-}
-
-.section-title{
-font-size:21px;
-margin:22px 0 15px;
-color:#176B3A;
-}
-
-.dashboard-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:13px;
-}
-
-.tile{
-background:#fff;
-border:1px solid #e4e4e4;
-border-top:4px solid #C69A28;
-border-radius:13px;
-padding:17px;
-min-width:0;
-}
-
-.tile h3{margin-bottom:9px;font-size:16px}
-
-.tile p{
-color:#555;
-font-size:13px;
-line-height:1.5;
-margin-bottom:13px;
-}
-
-.tile button{
-width:100%;
-padding:11px;
-border:0;
-border-radius:8px;
-background:#176B3A;
-color:white;
-}
-
-.coming{
-color:#176B3A;
-font-size:12px;
-font-weight:bold;
-}
-
-.money{
-margin-top:20px;
-background:#fff8e6;
-border:1px solid #e6c56a;
-padding:17px;
-border-radius:12px;
-text-align:center;
-}
-
-.money h3{color:#9B7415;margin-bottom:8px}
-
-.money p{font-size:13px;color:#555}
-
-#gamesHubArea{
-margin-top:22px;
-padding:18px;
-background:#F4F8F4;
-border-radius:15px;
-border:1px solid #dce8dd;
-}
-
-.hub-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-flex-wrap:wrap;
-}
-
-.back-btn{
-background:#111;
-color:white;
-border:0;
-border-radius:8px;
-padding:10px 14px;
-}
-
-.search{
-margin:17px 0;
-}
-
-.category-list{
-display:flex;
-gap:8px;
-overflow-x:auto;
-padding-bottom:10px;
-}
-
-.category-list button{
-white-space:nowrap;
-padding:9px 13px;
-border:1px solid #176B3A;
-border-radius:20px;
-background:white;
-color:#176B3A;
-}
-
-.category-list button.active{
-background:#176B3A;
-color:white;
-}
-
-.games-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-margin-top:15px;
-}
-
-.game-card{
-background:white;
-padding:16px;
-border:1px solid #ddd;
-border-radius:12px;
-text-align:center;
-}
-
-.game-icon{font-size:35px;margin-bottom:9px}
-
-.game-card h3{font-size:15px;margin-bottom:7px}
-
-.game-card p{
-font-size:12px;
-color:#666;
-margin-bottom:12px;
-}
-
-.game-card button{
-width:100%;
-padding:11px;
-background:#176B3A;
-color:white;
-border:0;
-border-radius:8px;
-}
-
-#gamePlayArea{
-margin-top:20px;
-padding:20px;
-background:white;
-border:1px solid #ddd;
-border-radius:13px;
-text-align:center;
-}
-
-#gamePlayArea h3{
-color:#176B3A;
-margin-bottom:15px;
-}
-
-.game-action{
-padding:13px 20px;
-background:#C69A28;
-color:white;
-border:0;
-border-radius:9px;
-margin:10px 0;
-}
-
-.game-result{
-font-weight:bold;
-color:#176B3A;
-margin:15px 0;
-}
-
-.footer{
-text-align:center;
-font-size:12px;
-color:#777;
-margin:25px 0 10px;
-}
-
-@media(max-width:360px){
-.logo{font-size:26px}
-#dashboard{padding:12px}
-.tile{padding:12px}
-.tile h3{font-size:14px}
-.games-grid{gap:8px}
-}
-  
-/* BiGGER WIN - MODERN DASHBOARD UPGRADE */
-
-#dashboard {
-  background: linear-gradient(145deg, #f2faf4, #ffffff);
-  padding: 16px;
-  min-height: 100vh;
-  color: #17251c;
-}
-
-#dashboard .topbar {
-  background: #ffffff;
-  padding: 16px;
-  border-radius: 18px;
-  box-shadow: 0 4px 18px rgba(20, 80, 45, 0.10);
-  border-bottom: 3px solid #d6ae45;
-}
-
-#dashboard .brand {
-  color: #176b3a;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-#dashboard .brand span {
-  color: #c79a28;
-}
-
-#dashboard .hero {
-  background: linear-gradient(135deg, #176b3a, #23864d);
-  color: white;
-  padding: 28px 20px;
-  border-radius: 22px;
-  margin-top: 20px;
-  box-shadow: 0 8px 22px rgba(23, 107, 58, 0.18);
-}
-
-#dashboard .hero h2 {
-  font-size: 25px;
-  font-weight: 800;
-}
-
-#dashboard .game-strip {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
-  font-size: 27px;
-}
-
-#dashboard .section-title {
-  color: #176b3a;
-  font-weight: 800;
-  margin-top: 25px;
-  margin-bottom: 16px;
-}
-
-#dashboard .dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-}
-
-#dashboard .tile {
-  background: #ffffff;
-  padding: 19px 15px;
-  border-radius: 18px;
-  border: 1px solid #e2eee5;
-  border-bottom: 4px solid #d6ae45;
-  box-shadow: 0 5px 16px rgba(20, 80, 45, 0.08);
-  transition: transform 0.2s ease;
-}
-
-#dashboard .tile h3 {
-  color: #176b3a;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-#dashboard .tile p {
-  color: #647568;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-#dashboard .tile button {
-  background: #176b3a;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 11px;
-  font-weight: 800;
-  width: 100%;
-}
-
-#dashboard .coming {
-  display: inline-block;
-  background: #fff6dc;
-  color: #98721a;
-  padding: 7px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  margin-top: 8px;
+:root {
+  --gold: #d6a52a;
+  --green: #12834a;
+  --pink: #ec4899;
+  --black: #171717;
+  --white: #ffffff;
+  --muted: #707070;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-
-#dashboard .money {
-  background: #17251c;
-  color: white;
-  padding: 22px;
-  margin-top: 22px;
-  border-radius: 18px;
-  border: 2px solid #d6ae45;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-}
-
-#dashboard .money h3 {
-  color: #f0cc67;
-}
-
-@media (max-width: 360px) {
-  #dashboard .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-  }
- 
-/* BIGGER WIN COLOURFUL CRYPTO HUB DESIGN */
-
-#cryptoHubArea {
-  background: linear-gradient(
-    135deg,
-    #e0fff0,
-    #e4f4ff,
-    #f5e8ff,
-    #fff1e6
-  );
-  color: #354078;
-  padding: 20px;
-  border-radius: 22px;
-  min-height: 100vh;
-}
-
-#cryptoHubArea h2 {
-  color: #6542bd;
-  font-size: 27px;
-  font-weight: 900;
-  text-align: center;
-  text-shadow: 1px 2px 4px #d9caff;
-}
-
-#cryptoHubArea h3 {
-  color: #087f72;
-  font-weight: 800;
-}
-
-#cryptoHubArea p,
-#cryptoHubArea li {
-  color: #465b91;
-  line-height: 1.7;
-}
-
-#cryptoHubArea .tile {
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #e9f8ff,
-    #f7edff
-  );
-  border: 2px solid #c8b5ff;
-  border-radius: 20px;
-  padding: 18px;
-  margin: 16px 0;
-  box-shadow: 0 7px 18px rgba(110, 85, 190, 0.13);
-}
-
-#cryptoHubArea button {
-  background: linear-gradient(
-    120deg,
-    #08a879,
-    #16b8c5,
-    #7453d6
-  );
-  color: #ffffff;
-  border: none;
-  border-radius: 13px;
-  padding: 12px 17px;
-  margin: 5px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(80, 90, 180, 0.18);
-}
-
-#cryptoHubArea button:hover {
-  background: linear-gradient(
-    120deg,
-    #e6a700,
-    #f078ad,
-    #8758df
-  );
-  transform: translateY(-2px);
-}
-
-#cryptoHubArea input,
-#cryptoHubArea select {
-  background: #ffffff;
-  color: #46528b;
-  border: 2px solid #a9c9ff;
-  border-radius: 12px;
-  padding: 12px;
-  outline: none;
-}
-
-#cryptoHubArea input:focus,
-#cryptoHubArea select:focus {
-  border-color: #8d55df;
-}
-
-#cryptoHubArea table {
-  background: #ffffff;
-  border-radius: 13px;
-  color: #46528b;
-}
-
-#cryptoHubArea th {
-  background: linear-gradient(
-    100deg,
-    #0ca982,
-    #397bdc,
-    #8856d8
-  );
-  color: #ffffff;
-  padding: 13px;
-}
-
-#cryptoHubArea td {
-  padding: 12px;
-  border-bottom: 1px solid #e3ddff;
-  color: #46528b;
-}
-
-#cryptoHubArea tr:nth-child(even) {
-  background: #f0f7ff;
-}
-
-#cryptoHubArea tr:nth-child(odd) {
-  background: #ffffff;
-}
-
-#cryptoHubArea strong {
-  color: #c17a00;
-}
-
-#cryptoHubArea #demoBalance {
-  color: #079b70;
-  font-size: 27px;
-  font-weight: 900;
-}
-
-#cryptoHubArea #cryptoStatus {
-  background: #e2fff0;
-  color: #087b57;
-  padding: 12px;
-  border-radius: 12px;
-}
-
-#cryptoHubArea #demoTradeMessage {
-  background: #fff3d6;
-  color: #a45a00;
-  padding: 12px;
-  border-radius: 12px;
-}
-
-#cryptoHubArea #backToDashboard {
-  background: linear-gradient(
-    120deg,
-    #e7a900,
-    #ed78a9,
-    #8758df
-  );
-  width: 100%;
-  padding: 15px;
-  font-size: 16px;
-}
-
-#cryptoHubArea button:active {
-  transform: scale(0.97);
-  }
-
-/* BIGGER WIN GLOBAL DASHBOARD COLOUR UPGRADE */
 
 body {
-  background: linear-gradient(
-    135deg,
-    #e4fff0,
-    #e5f2ff,
-    #fff0f7,
-    #fff8df
-  );
-  color: #46528b;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffffff, #fffaf0);
+  color: var(--black);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
-/* DASHBOARD BACKGROUND */
-
-#dashboard {
-  background: linear-gradient(
-    135deg,
-    #e7fff1,
-    #edf5ff,
-    #f7edff,
-    #fff4e8
-  );
-  color: #46528b;
-  padding: 15px;
-  border-radius: 20px;
-}
-
-/* TOP NAVIGATION */
-
-.topbar {
-  background: linear-gradient(
-    110deg,
-    #08a879,
-    #258fd5,
-    #8055d6
-  );
-  border-radius: 18px;
-  padding: 15px;
-  color: #ffffff;
-  box-shadow: 0 5px 16px #b9c9ef;
+.container {
+  width: 100%;
+  max-width: 430px;
 }
 
 .brand {
-  color: #ffffff;
-  font-weight: 900;
-}
-
-/* DASHBOARD HEADINGS */
-
-#dashboard h1,
-#dashboard h2 {
-  color: #7046c5;
-  font-weight: 900;
-}
-
-#dashboard h3 {
-  color: #078b70;
-  font-weight: 800;
-}
-
-#dashboard p {
-  color: #53628f;
-  line-height: 1.7;
-}
-
-/* DASHBOARD HERO */
-
-.hero {
-  background: linear-gradient(
-    120deg,
-    #c8ffe4,
-    #cceaff,
-    #f0d9ff,
-    #ffe2ed
-  );
-  border: 2px solid #c4b5ff;
-  border-radius: 24px;
-  padding: 25px;
-  color: #58439a;
-  box-shadow: 0 8px 20px #d6dff5;
-}
-
-/* GAME ICON STRIP */
-
-.game-strip {
-  background: linear-gradient(
-    90deg,
-    #fff0bd,
-    #d9fff0,
-    #e4e0ff,
-    #ffe2ef
-  );
-  border-radius: 18px;
-  padding: 15px;
-  margin: 15px 0;
-}
-
-/* DASHBOARD GRID */
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(145px, 1fr)
-  );
-  gap: 16px;
-}
-
-/* DASHBOARD TILES */
-
-#dashboard .tile {
-  background: linear-gradient(
-    145deg,
-    #ffffff,
-    #e9f9ff,
-    #f4ebff
-  );
-  border: 2px solid #c9baff;
-  border-radius: 22px;
-  padding: 19px;
-  box-shadow: 0 7px 18px #d7dff1;
-  transition: transform 0.2s ease;
-}
-
-#dashboard .tile:hover {
-  transform: translateY(-4px);
-  border-color: #16b88b;
-}
-
-/* COLOURFUL BUTTONS */
-
-#dashboard button {
-  background: linear-gradient(
-    110deg,
-    #08a879,
-    #1caac5,
-    #7654d5
-  );
-  color: #ffffff;
-  border: none;
-  border-radius: 14px;
-  padding: 13px 17px;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 4px 12px #c6c9ef;
-}
-
-#dashboard button:hover {
-  background: linear-gradient(
-    110deg,
-    #e6a700,
-    #ef79a9,
-    #8758df
-  );
-}
-
-/* DASHBOARD INPUTS */
-
-#dashboard input,
-#dashboard select {
-  background: #ffffff;
-  color: #46528b;
-  border: 2px solid #b9c7f5;
-  border-radius: 12px;
-  padding: 12px;
-}
-
-/* DASHBOARD FOOTER */
-
-footer {
-  background: linear-gradient(
-    110deg,
-    #d8fff0,
-    #e5eaff,
-    #ffe8f2
-  );
-  color: #62509a;
-  padding: 20px;
-  border-radius: 18px;
   text-align: center;
+  margin-bottom: 22px;
 }
 
-/* MOBILE SCREEN SUPPORT */
-
-@media (max-width: 600px) {
-
-  #dashboard {
-    padding: 10px;
-  }
-
-  .dashboard-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  #dashboard .tile {
-    padding: 13px;
-  }
-
-  #dashboard button {
-    width: 100%;
-    padding: 12px 8px;
-  }
-
-  .hero {
-    padding: 18px;
-  }
-  }
-  
-/* BIGGER WIN GAMES HUB COLOURFUL DESIGN */
-#gamesHubArea {
-  background: linear-gradient(135deg,#dcfff0,#e3f2ff,#f4e6ff,#fff0e7);
-  color: #46528b;
-  padding: 18px;
+.logo {
+  width: 75px;
+  height: 75px;
   border-radius: 22px;
-  min-height: 100vh;
-}
-
-#gamesHubArea h1,
-#gamesHubArea h2 {
-  color: #7046c5;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--gold), #fff0b0);
+  color: #171717;
+  font-size: 29px;
   font-weight: 900;
+  box-shadow: 0 5px 18px #d6a52a44;
 }
 
-#gamesHubArea h3 {
-  color: #078b70;
-  font-weight: 900;
+.brand h1 {
+  margin-top: 12px;
+  font-size: 29px;
+  letter-spacing: 1px;
 }
 
-#gamesHubArea p,
-#gamesHubArea label {
-  color: #53628f;
-  line-height: 1.7;
+.brand h1 span {
+  color: var(--gold);
 }
 
-#gamesHubArea .tile,
-#gamesHubArea .game-card,
-#gamesHubArea .game-item {
-  background: linear-gradient(145deg,#fff,#e5faff,#f4eaff);
-  border: 2px solid #c9baff;
+.brand p {
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.card {
+  background: white;
+  padding: 27px 23px;
   border-radius: 20px;
-  padding: 17px;
-  margin-bottom: 14px;
-  box-shadow: 0 7px 18px #d7dff1;
+  box-shadow: 0 8px 35px #00000012;
+  border: 1px solid #eee;
 }
 
-#gamesHubArea button {
-  background: linear-gradient(110deg,#08a879,#1caac5,#7654d5);
-  color: #fff;
-  border: none;
-  border-radius: 14px;
-  padding: 12px 17px;
-  font-weight: 900;
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 23px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: bold;
   cursor: pointer;
 }
 
-#gamesHubArea button:hover {
-  background: linear-gradient(110deg,#e6a700,#ef79a9,#8758df);
+.tabs button.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
 }
 
-#gamesHubArea input,
-#gamesHubArea select {
-  background: #fff;
-  color: #46528b;
-  border: 2px solid #b9c7f5;
-  border-radius: 12px;
+h2 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+}
+
+.field input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #12834a18;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 75px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--green);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  margin: 4px 0 20px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.remember input {
+  accent-color: var(--green);
+}
+
+a {
+  color: var(--pink);
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 11px;
+  background: var(--green);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.main-btn:hover {
+  background: #096638;
+}
+
+.main-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message {
+  display: none;
   padding: 12px;
-  max-width: 100%;
+  border-radius: 9px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-#gamesHubArea strong {
-  color: #c17a00;
+.message.success {
+  display: block;
+  color: #08743c;
+  background: #e8f8ef;
 }
 
-#gamesHubArea button:active {
-  transform: scale(.97);
+.message.error {
+  display: block;
+  color: #bd2525;
+  background: #fff0f0;
 }
 
-@media(max-width:600px) {
-  #gamesHubArea {
-    padding: 10px;
-  }
+.hidden {
+  display: none !important;
+}
 
-  #gamesHubArea .tile,
-  #gamesHubArea .game-card,
-  #gamesHubArea .game-item {
-    padding: 13px;
-  }
+.footer {
+  text-align: center;
+  margin-top: 19px;
+  color: var(--muted);
+  font-size: 12px;
+}
 
-  #gamesHubArea button {
-    max-width: 100%;
-  }
-  }
+.footer span {
+  color: var(--gold);
+  font-weight: bold;
+}
 
+@media(max-width:380px) {
+  .card {
+    padding: 22px 16px;
+  }
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<div class="logo">BiGGER WIN</div>
-<div class="subtitle">Welcome to a world of opportunities</div>
-
-<!-- AUTHENTICATION -->
-
-<div id="authArea">
-
-<div class="tabs">
-<button id="loginTab" class="active" type="button">LOGIN</button>
-<button id="signupTab" type="button">SIGN UP</button>
-<form id="authForm" onsubmit="return false;">
-<div class="field hidden" ="nameGroup">
-<label>Full Name</label>
-<input id="fullName" type="text" placeholder="Enter your full name">
-</div>
-
-<div class="field">
-<label>Email Address</label>
-<input id="email" type="email" placeholder="Enter your email" required>
-</div>
-
-<div class="field">
-<label>Password</label>
-<div class="password-box">
-<input id="password" type="password" placeholder="Enter password" minlength="6" required>
-<button type="button" class="show-btn" id="showPassword">Show</button>
-</div>
-</div>
-
-<div class="forgot" id="forgotArea">
-<button type="button" id="forgotPassword">Forgot Password?</button>
-</div>
-
-<button class="main-btn" type="submit" id="submitBtn">LOGIN</button>
-</form>
-
-<div id="resetArea" class="hidden">
-<h2>Reset Your Password</h2>
-
-<div class="field">
-<label>New Password</label>
-<input id="newPassword" type="password" minlength="6">
-</div>
-
-<div class="field">
-<label>Confirm Password</label>
-<input id="confirmNewPassword" type="password" minlength="6">
-</div>
-
-<button type="button" class="main-btn" id="updatePasswordBtn">
-RESET PASSWORD
-</button>
-</div>
-
-</div>
-
-<!-- DASHBOARD -->
-
-<div id="dashboard" class="hidden">
-
-<div class="topbar">
-<div class="brand">BiGGER <span>WIN</span></div>
-<button id="logoutBtn" class="logout" type="button">LOG OUT</button>
-</div>
-
-<div class="hero">
-<h2>Welcome to BiGGER WIN!</h2>
-<p id="userEmail"></p>
-<p style="margin-top:12px">
-Play, Create, Connect and Win!
-</p>
-
-<div class="game-strip">
-<span>🎮</span>
-<span>🏎️</span>
-<span>⚽</span>
-<span>🧩</span>
-<span>🏆</span>
-<span>🚀</span>
-</div>
-</div>
-
-<h2 class="section-title">Your Dashboard</h2>
-
-<div class="dashboard-grid">
-
-<div class="tile">
-<h3>🎮 Games Hub</h3>
-<p>Discover games, search and play free challenges.</p>
-<button id="openGamesHub" type="button">ENTER GAMES HUB</button>
-</div>
-
-<div class="tile">
-<h3>🏆 Rewards</h3>
-<p>Track your rewards and achievements.</p>
-<strong class="coming">Coming Soon</strong>
-</div>
-
-<div class="tile">
-<h3>🎬 Creator Rewards</h3>
-<p>Discover opportunities to earn from content.</p>
-<strong class="coming">Coming Soon</strong>
-</div>
-
-<div class="tile">
-<h3>🤖 WIN AI</h3>
-<p>Your intelligent AI assistant.</p>
-<strong class="coming">Coming Soon</strong>
-</div>
-
-<div class="tile">
-<h3>💬 WIN Chat</h3>
-<p>Connect and communicate with the community.</p>
-<strong class="coming">Coming Soon</strong>
-</div>
-
-<div class="tile">
-  <h3>₿ Crypto Hub</h3>
-  <p>Explore cryptocurrencies, track prices and practise trading.</p>
-  <button id="openCryptoHub" type="button">
-    ENTER CRYPTO HUB
-  </button>
+  <div class="brand">
+    <div class="logo">BW</div>
+    <h1>BiGGER <span>WIN</span></h1>
+    <p>Play, Create, Connect and Win!</p>
   </div>
-  
-<div class="tile">
-<h3>👤 My Profile</h3>
-<p>Manage your personal account.</p>
-<strong class="coming">Coming Soon</strong>
-</div>
+
+  <div class="card">
+
+    <div class="tabs" id="tabs">
+      <button id="loginTab" class="active" type="button">
+        LOGIN
+      </button>
+
+      <button id="signupTab" type="button">
+        SIGN UP
+      </button>
+    </div>
+
+    <div id="messageBox" class="message"></div>
+
+    <!-- LOGIN AND SIGNUP -->
+
+    <form id="authForm">
+
+      <h2 id="formTitle">Welcome Back!</h2>
+
+      <p class="subtitle" id="formSubtitle">
+        Login to continue your BiGGER WIN journey.
+      </p>
+
+      <div class="field hidden" id="nameGroup">
+        <label for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          type="text"
+          placeholder="Enter your full name"
+          autocomplete="name"
+        >
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter your email address"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+
+        <div class="password-wrap">
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button
+            type="button"
+            class="toggle-password"
+            id="togglePassword"
+          >Show</button>
+        </div>
+      </div>
+
+      <div class="options" id="loginOptions">
+
+        <label class="remember">
+          <input type="checkbox" id="rememberMe" checked>
+          Remember me
+        </label>
+
+        <a href="#" id="forgotPassword">
+          Forgot Password?
+        </a>
+
+      </div>
+
+      <button class="main-btn" id="submitBtn" type="submit">
+        LOGIN
+      </button>
+
+    </form>
+
+    <!-- FORGOT PASSWORD -->
+
+    <form id="forgotForm" class="hidden">
+
+      <h2>Reset Password</h2>
+
+      <p class="subtitle">
+        Enter your registered email address. We will send you a password reset link.
+      </p>
+
+      <div class="field">
+        <label for="resetEmail">Email Address</label>
+        <input
+          id="resetEmail"
+          type="email"
+          placeholder="Enter your registered email"
+          required
+        >
+      </div>
+
+      <button class="main-btn" type="submit" id="sendResetBtn">
+        SEND RESET LINK
+      </button>
+
+      <p style="text-align:center;margin-top:18px;font-size:13px;">
+        <a href="#" id="backToLogin">Back to Login</a>
+      </p>
+
+    </form>
+
+    <!-- NEW PASSWORD -->
+
+    <form id="newPasswordForm" class="hidden">
+
+      <h2>Create New Password</h2>
+
+      <p class="subtitle">
+        Enter and confirm your new password.
+      </p>
+
+      <div class="field">
+        <label for="newPassword">New Password</label>
+        <input
+          id="newPassword"
+          type="password"
+          placeholder="Enter new password"
+          minlength="8"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          placeholder="Confirm new password"
+          minlength="8"
+          required
+        >
+      </div>
+
+      <button class="main-btn" type="submit">
+        UPDATE PASSWORD
+      </button>
+
+    </form>
+
+  </div>
+
+  <div class="footer">
+    © 2026 <span>BiGGER WIN</span>. All rights reserved.
+  </div>
 
 </div>
 
-<div class="money">
-<h3>💲 Play with Money</h3>
-<p>Real-money gaming, deposits and withdrawals.</p>
-<strong class="coming">COMING SOON</strong>
-</div>
-
-<!-- GAMES HUB -->
-
-<div id="gamesHubArea" class="hidden">
-
-<div class="hub-header">
-<h2 class="section-title">🎮 Games Hub</h2>
-<button id="closeGamesHub" class="back-btn" type="button">← Dashboard</button>
-</div>
-
-<p>Find your next favourite game and start playing!</p>
-
-<input
-id="gameSearch"
-class="search"
-type="search"
-placeholder="🔍 Search games..."
->
-
-<div class="category-list" id="categoryList">
-<button class="active" data-category="All">All Games</button>
-<button data-category="Popular">Popular</button>
-<button data-category="Puzzle">Puzzle</button>
-<button data-category="Action">Action</button>
-<button data-category="Arcade">Arcade</button>
-</div>
-
-<div class="games-grid" id="gamesGrid"></div>
-
-<div id="gamePlayArea" class="hidden"></div>
-
-<div class="money">
-<h3>💲 Play with Money</h3>
-<strong class="coming">COMING SOON</strong>
-<p style="margin-top:8px">Enjoy free games while we prepare this feature.</p>
-</div>
-
-</div>
-
-</div>
-
-<div id="message" role="status"></div>
-
-</section>
-  
-</div>
-
-</section>
-  
-<div class.
-  
-</div>
-  
-</div>
 <script>
-/* SUPABASE CONNECTION */
+"use strict";
+
+// ======================================
+// 1. SUPABASE CONNECTION
+// ======================================
 
 const SUPABASE_URL =
-"https://kedrvewjsixadhrchvpu.supabase.co";
+  "https://kedrvewjsixadhrchvpu.supabase.co";
 
 const SUPABASE_KEY =
-"sb_publishable_kY88vqNjvyYXQ6XjTRU9Bg_VVoOyqMq";
+  "sb_publishable_kY88vqNjvyYXQ6XjTRU9Bg_VVoOyqMq";
 
-const supabaseClient = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-supabaseClient.auth.getSession()
-  .then(({ data, error }) => {
-    console.log("Supabase test:", error || "Connection successful");
-  })
-  .catch(error => {
-    console.log("Connection failed:", error);
-  });
+// Separate dashboard address
+const DASHBOARD_URL =
+  "https://bigger-win.manf4211.workers.dev";
+
+// ======================================
+// 2. ELEMENTS
+// ======================================
+
 const $ = id => document.getElementById(id);
 
-const authArea = $("authArea");
-const dashboard = $("dashboard");
 const authForm = $("authForm");
-const message = $("message");
+const forgotForm = $("forgotForm");
+const newPasswordForm = $("newPasswordForm");
+
+const loginTab = $("loginTab");
+const signupTab = $("signupTab");
+
+const messageBox = $("messageBox");
+const rememberMe = $("rememberMe");
 
 let mode = "login";
-let busy = false;
+let recoveryMode = false;
+let supabaseClient;
 
-function notify(text){
-message.textContent = text;
+// ======================================
+// 3. MESSAGES
+// ======================================
+
+function showMessage(message, type = "success") {
+  messageBox.textContent = message;
+  messageBox.className = "message " + type;
 }
 
-/* LOGIN AND SIGNUP TABS */
-
-function setMode(newMode){
-mode = newMode;
-
-$("loginTab").classList.toggle("active",mode==="login");
-$("signupTab").classList.toggle("active",mode==="signup");
-
-$("nameGroup").classList.toggle("hidden",mode!=="signup");
-$("forgotArea").classList.toggle("hidden",mode!=="login");
-
-$("fullName").required = mode==="signup";
-
-$("submitBtn").textContent =
-mode==="login" ? "LOGIN" : "CREATE ACCOUNT";
-
-notify("");
+function clearMessage() {
+  messageBox.textContent = "";
+  messageBox.className = "message";
 }
 
-$("loginTab").addEventListener("click",()=>setMode("login"));
-$("signupTab").addEventListener("click",()=>setMode("signup"));
+function setLoading(button, loading, text) {
+  button.disabled = loading;
+  button.textContent = loading ? "PLEASE WAIT..." : text;
+}
 
-/* SHOW PASSWORD */
+// ======================================
+// 4. PASSWORD VISIBILITY
+// ======================================
 
-$("showPassword").addEventListener("click",function(){
-const visible = $("password").type==="password";
-$("password").type = visible ? "text" : "password";
-this.textContent = visible ? "Hide" : "Show";
+$("togglePassword").addEventListener("click", () => {
+  const password = $("password");
+  const visible = password.type === "password";
+
+  password.type = visible ? "text" : "password";
+  $("togglePassword").textContent =
+    visible ? "Hide" : "Show";
 });
 
+// ======================================
+// 5. LOGIN / SIGNUP MODE
+// ======================================
 
-/* SHOW DASHBOARD AND RESTORE LAST PAGE */
+function setMode(newMode) {
+  mode = newMode;
 
-function showDashboard(user){
-// RESTORE LAST OPENED SECTION
-const lastPage = localStorage.getItem("bwLastPage");
+  clearMessage();
 
-if (lastPage === "cryptoHubArea") {
-  $("dashboard")?.classList.add("hidden");
-  $("cryptoHubArea")?.classList.remove("hidden");
+  authForm.classList.remove("hidden");
+  forgotForm.classList.add("hidden");
+  newPasswordForm.classList.add("hidden");
 
-  if (typeof window.initializeCryptoHub === "function") {
-    window.initializeCryptoHub();
+  $("nameGroup").classList.toggle(
+    "hidden",
+    mode !== "signup"
+  );
+
+  $("loginOptions").classList.toggle(
+    "hidden",
+    mode !== "login"
+  );
+
+  $("formTitle").textContent =
+    mode === "login" ? "Welcome Back!" : "Create Your Account";
+
+  $("formSubtitle").textContent =
+    mode === "login"
+      ? "Login to continue your BiGGER WIN journey."
+      : "Join BiGGER WIN and start your journey today.";
+
+  $("submitBtn").textContent =
+    mode === "login" ? "LOGIN" : "CREATE ACCOUNT";
+
+  $("password").autocomplete =
+    mode === "login" ? "current-password" : "new-password";
+
+  loginTab.classList.toggle("active", mode === "login");
+  signupTab.classList.toggle("active", mode === "signup");
+
+  $("tabs").classList.remove("hidden");
+
+  $("password").value = "";
+}
+
+loginTab.addEventListener("click", () => setMode("login"));
+signupTab.addEventListener("click", () => setMode("signup"));
+
+// ======================================
+// 6. REMEMBER ME STORAGE
+// ======================================
+
+// Checked = persistent login.
+// Unchecked = session-only login.
+
+const authStorage = {
+  getItem(key) {
+    const value = rememberMe.checked
+      ? localStorage.getItem(key)
+      : sessionStorage.getItem(key);
+
+    return value;
+  },
+
+  setItem(key, value) {
+    if (rememberMe.checked) {
+      localStorage.setItem(key, value);
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, value);
+      localStorage.removeItem(key);
+    }
+  },
+
+  removeItem(key) {
+    localStorage.removeItem(key);
+    sessionStorage.removeItem(key);
   }
+};
+
+// ======================================
+// 7. INITIALIZE SUPABASE
+// ======================================
+
+if (!window.supabase) {
+  showMessage(
+    "Supabase library failed to load. Please refresh the page.",
+    "error"
+  );
+  throw new Error("Supabase library unavailable.");
+}
+
+supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      storage: authStorage,
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
   }
-authArea.classList.add("hidden");
-dashboard.classList.remove("hidden");
-
-$("userEmail").textContent = user.email || "";
-
-const lastPage = localStorage.getItem("bwLastPage");
-
-const pageIds = [
-  "gamesHubArea",
-  "cryptoHubArea"
-];
-
-pageIds.forEach(function(id){
-  const page = $(id);
-  if(page) page.classList.add("hidden");
-});
-
-if(lastPage && pageIds.includes(lastPage) && $(lastPage)){
-  dashboard.classList.add("hidden");
-  $(lastPage).classList.remove("hidden");
-} else {
-  localStorage.setItem("bwLastPage","dashboard");
-}
-
-}
-  
-
-/* AUTHENTICATION */
-
-authForm.addEventListener("submit",async function(event){
-event.preventDefault();
-
-if(busy)return;
-
-busy=true;
-$("submitBtn").disabled=true;
-$("submitBtn").textContent="PLEASE WAIT...";
-
-try{
-const userEmail=$("email").value.trim();
-const userPassword=$("password").value;
-
-if(mode==="signup"){
-
-const fullName=$("fullName").value.trim();
-
-if(!fullName)throw new Error("Enter your full name.");
-
-const {data,error}=await supabaseClient.auth.signUp({
-email:userEmail,
-password:userPassword,
-options:{data:{full_name:fullName}}
-});
-
-if(error)throw error;
-
-if(data.session){
-showDashboard(data.user);
-notify("Account created successfully!");
-}else{
-notify("Account created! Check your email to confirm registration.");
-}
-
-}else{
-
-const {data,error}=await supabaseClient.auth.signInWithPassword({
-email:userEmail,
-password:userPassword
-});
-
-if(error)throw error;
-
-showDashboard(data.user);
-notify("Successfully logged in!");
-}
-
-}catch(error){
-notify(error.message);
-}finally{
-busy=false;
-$("submitBtn").disabled=false;
-$("submitBtn").textContent=
-mode==="login"?"LOGIN":"CREATE ACCOUNT";
-}
-});
-
-/* FORGOT PASSWORD */
-
-$("forgotPassword").addEventListener("click",async function(){
-
-const userEmail=$("email").value.trim();
-
-if(!userEmail){
-notify("Enter your email address first.");
-return;
-}
-
-this.disabled=true;
-notify("Sending recovery email...");
-
-try{
-const {error}=await supabaseClient.auth.resetPasswordForEmail(
-userEmail,
-{redirectTo:window.location.origin}
 );
 
-if(error)throw error;
+// ======================================
+// 8. DASHBOARD REDIRECT
+// ======================================
 
-notify("Recovery email sent. Check your inbox.");
-
-}catch(error){
-notify(error.message);
-}finally{
-this.disabled=false;
-}
-});
-
-/* PASSWORD RECOVERY */
-
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==="PASSWORD_RECOVERY"){
-authArea.classList.remove("hidden");
-dashboard.classList.add("hidden");
-$("resetArea").classList.remove("hidden");
-authForm.classList.add("hidden");
-document.querySelector(".tabs").classList.add("hidden");
-}
-});
-
-$("updatePasswordBtn").addEventListener("click",async function(){
-
-const password=$("newPassword").value;
-const confirm=$("confirmNewPassword").value;
-
-if(password.length<6){
-notify("Password must contain at least 6 characters.");
-return;
+function openDashboard() {
+  window.location.replace(DASHBOARD_URL);
 }
 
-if(password!==confirm){
-notify("Passwords do not match.");
-return;
-}
+// ======================================
+// 9. LOGIN AND SIGNUP
+// ======================================
 
-this.disabled=true;
-notify("Updating password...");
+authForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
-try{
-const {error}=await supabaseClient.auth.updateUser({
-password:password
-});
+  clearMessage();
 
-if(error)throw error;
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const fullName = $("fullName").value.trim();
 
-await supabaseClient.auth.signOut();
+  if (!email || !password) {
+    showMessage("Please enter your email and password.", "error");
+    return;
+  }
 
-notify("Password updated. Please log in again.");
+  if (mode === "signup" && !fullName) {
+    showMessage("Please enter your full name.", "error");
+    return;
+  }
 
-$("resetArea").classList.add("hidden");
-authForm.classList.remove("hidden");
-document.querySelector(".tabs").classList.remove("hidden");
-authForm.reset();
-setMode("login");
+  if (mode === "signup" && password.length < 8) {
+    showMessage("Password must contain at least 8 characters.", "error");
+    return;
+  }
 
-}catch(error){
-notify(error.message);
-}finally{
-this.disabled=false;
-}
-});
+  setLoading(
+    $("submitBtn"),
+    true,
+    mode === "login" ? "LOGIN" : "CREATE ACCOUNT"
+  );
 
-/* GAMES HUB BUTTON */
+  try {
 
-$("openGamesHub").addEventListener("click",function(){
+    if (mode === "login") {
 
-$("gamesHubArea").classList.remove("hidden");
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
 
-$("gamesHubArea").scrollIntoView({
-behavior:"smooth",
-block:"start"
-});
+      if (error) throw error;
 
-});
+      if (data.session) {
+        showMessage("Login successful! Opening BiGGER WIN...");
+        openDashboard();
+      }
 
-$("closeGamesHub").addEventListener("click",function(){
+    } else {
 
-$("gamesHubArea").classList.add("hidden");
+      const { data, error } =
+        await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName
+            },
+            emailRedirectTo: window.location.href.split("#")[0].split("?")[0]
+          }
+        });
 
-dashboard.scrollIntoView({behavior:"smooth"});
+      if (error) throw error;
 
-});
+      if (data.session) {
+        showMessage("Account created successfully! Opening dashboard...");
+        openDashboard();
+      } else {
+        showMessage(
+          "Account created! Please check your email and confirm your account before logging in."
+        );
+      }
+    }
 
-/* GAMES CATALOGUE */
+  } catch (error) {
 
-const games=[
-{
-name:"Spin Wheel Demo",
-icon:"🎡",
-category:"Arcade",
-description:"Spin and discover a random demo result.",
-popular:true,
-play:"spin"
-},
-{
-name:"Number Guess",
-icon:"🔢",
-category:"Puzzle",
-description:"Find the secret number from 1 to 10.",
-popular:true,
-play:"guess"
-},
-{
-name:"Tap Challenge",
-icon:"⚡",
-category:"Action",
-description:"Test how fast you can tap.",
-popular:true,
-play:"tap"
-}
-];
+    showMessage(error.message || "Authentication failed.", "error");
 
-let selectedCategory="All";
+  } finally {
 
-function displayGames(){
-
-const search=$("gameSearch").value.toLowerCase();
-
-const filtered=games.filter(game=>{
-
-const matchesSearch=
-game.name.toLowerCase().includes(search) ||
-game.category.toLowerCase().includes(search);
-
-const matchesCategory=
-selectedCategory==="All" ||
-(selectedCategory==="Popular" && game.popular) ||
-game.category===selectedCategory;
-
-return matchesSearch && matchesCategory;
-});
-
-$("gamesGrid").innerHTML="";
-
-if(filtered.length===0){
-$("gamesGrid").innerHTML=
-"<p>No games found. Try another search.</p>";
-return;
-}
-
-filtered.forEach(game=>{
-
-const card=document.createElement("div");
-card.className="game-card";
-
-const icon=document.createElement("div");
-icon.className="game-icon";
-icon.textContent=game.icon;
-
-const title=document.createElement("h3");
-title.textContent=game.name;
-
-const description=document.createElement("p");
-description.textContent=game.description;
-
-const button=document.createElement("button");
-button.textContent="PLAY NOW";
-button.addEventListener("click",()=>launchGame(game.play));
-
-card.append(icon,title,description,button);
-$("gamesGrid").appendChild(card);
-
-});
-
-}
-
-$("gameSearch").addEventListener("input",displayGames);
-
-$("categoryList").addEventListener("click",function(event){
-
-const button=event.target.closest("button[data-category]");
-if(!button)return;
-
-selectedCategory=button.dataset.category;
-
-document.querySelectorAll("#categoryList button")
-.forEach(item=>item.classList.remove("active"));
-
-button.classList.add("active");
-
-displayGames();
-
-});
-
-/* PLAYABLE GAMES */
-
-let secretNumber=0;
-let tapCount=0;
-let tapTimer=null;
-
-function launchGame(type){
-
-const area=$("gamePlayArea");
-area.classList.remove("hidden");
-
-if(tapTimer){
-clearTimeout(tapTimer);
-tapTimer=null;
-}
-
-
-
-if(type==="spin"){
-
-area.innerHTML=`
-<h3>🎡 Spin Wheel Demo</h3>
-<p>Listen as the wheel spins!</p>
-
-<div style="position:relative;width:260px;height:260px;max-width:80vw;margin:25px auto;">
-  <div id="spinWheel" style="
-    width:100%;height:100%;border-radius:50%;
-    border:8px solid #D4AF37;box-sizing:border-box;
-    background:conic-gradient(
-      #087F45 0deg 45deg,
-      #F5C542 45deg 90deg,
-      #111 90deg 135deg,
-      #fff 135deg 180deg,
-      #087F45 180deg 225deg,
-      #F5C542 225deg 270deg,
-      #111 270deg 315deg,
-      #fff 315deg 360deg
+    setLoading(
+      $("submitBtn"),
+      false,
+      mode === "login" ? "LOGIN" : "CREATE ACCOUNT"
     );
-    transition:transform 4.2s cubic-bezier(.12,.75,.12,1);
-  "></div>
-  <div style="position:absolute;top:-10px;left:50%;
-  transform:translateX(-50%);border-left:15px solid transparent;
-  border-right:15px solid transparent;border-top:30px solid #D4AF37;">
-  </div>
-</div>
 
-<button class="game-action" id="spinButton">🎡 SPIN NOW</button>
-<p class="game-result" id="gameResult">Your result will appear here.</p>
-<p style="font-size:12px;color:#777;">Demo only — no cash or real prizes.</p>
-`;
-
-let rotation=0;
-let audioContext=null;
-let soundTimer=null;
-
-function playTick(){
-  if(!audioContext) return;
-  const oscillator=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  oscillator.type="sine";
-  oscillator.frequency.value=850;
-  gain.gain.setValueAtTime(0.08,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+0.045);
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime+0.05);
-}
-
-function playWin(){
-  if(!audioContext) return;
-  [523,659,784,1047].forEach((frequency,index)=>{
-    const oscillator=audioContext.createOscillator();
-    const gain=audioContext.createGain();
-    const start=audioContext.currentTime+index*0.14;
-    oscillator.frequency.value=frequency;
-    gain.gain.setValueAtTime(0.12,start);
-    gain.gain.exponentialRampToValueAtTime(0.001,start+0.25);
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-    oscillator.start(start);
-    oscillator.stop(start+0.26);
-  });
-}
-
-$("spinButton").addEventListener("click",function(){
-
-const button=this;
-const wheel=$("spinWheel");
-
-if(button.disabled) return;
-
-const AudioAPI=window.AudioContext||window.webkitAudioContext;
-if(AudioAPI){
-  audioContext=audioContext||new AudioAPI();
-  if(audioContext.state==="suspended") audioContext.resume();
-}
-
-button.disabled=true;
-$("gameResult").textContent="Spinning... 🎡";
-
-soundTimer=setInterval(playTick,130);
-
-const results=[
-"Great try! 🌟","Keep playing! 🎮",
-"Nice spin! 🎉","Try again! 💚",
-"You're on a roll! 🏆",
-"Gold Star! ⭐","Extra Turn! 🎯","Demo Winner! 🥳"
-];
-
-const winner=Math.floor(Math.random()*results.length);
-rotation+=2160+Math.floor(Math.random()*360);
-wheel.style.transform="rotate("+rotation+"deg)";
-
-setTimeout(()=>{
-
-clearInterval(soundTimer);
-soundTimer=null;
-playWin();
-
-$("gameResult").textContent="Demo result: "+results[winner];
-button.disabled=false;
-
-},4300);
-
+  }
 });
 
-}
-  
+// ======================================
+// 10. FORGOT PASSWORD
+// ======================================
 
-if(type==="guess"){
+$("forgotPassword").addEventListener("click", event => {
+  event.preventDefault();
 
-secretNumber=Math.floor(Math.random()*10)+1;
+  clearMessage();
 
-area.innerHTML=`
-<h3>🔢 Number Guess</h3>
-<p>Guess the secret number between 1 and 10.</p>
-<input id="guessInput" type="number" min="1" max="10" placeholder="Enter your guess">
-<button class="game-action" id="guessButton">CHECK GUESS</button>
-<p class="game-result" id="gameResult"></p>
-<button class="game-action" id="newGuess">NEW GAME</button>
-`;
+  $("resetEmail").value = $("email").value.trim();
 
-$("guessButton").addEventListener("click",function(){
-
-const guess=Number($("guessInput").value);
-
-if(guess<1||guess>10){
-$("gameResult").textContent="Enter a number from 1 to 10.";
-return;
-}
-
-if(guess===secretNumber){
-$("gameResult").textContent="Congratulations! You got it! 🏆";
-}else{
-$("gameResult").textContent=
-guess<secretNumber?"Too low! Try again.":"Too high! Try again.";
-}
-
+  authForm.classList.add("hidden");
+  forgotForm.classList.remove("hidden");
+  $("tabs").classList.add("hidden");
 });
 
-$("newGuess").addEventListener("click",()=>{
-launchGame("guess");
+$("backToLogin").addEventListener("click", event => {
+  event.preventDefault();
+
+  forgotForm.classList.add("hidden");
+  $("tabs").classList.remove("hidden");
+
+  setMode("login");
 });
 
-}
+forgotForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
-if(type==="tap"){
+  clearMessage();
 
-area.innerHTML=`
-<h3>⚡ Tap Challenge</h3>
-<p>Tap as many times as possible in 10 seconds!</p>
-<p class="game-result" id="gameResult">Ready?</p>
-<button class="game-action" id="tapButton">START CHALLENGE</button>
-`;
+  const email = $("resetEmail").value.trim();
 
-$("tapButton").addEventListener("click",function(){
+  if (!email) {
+    showMessage("Enter your email address.", "error");
+    return;
+  }
 
-if(this.dataset.playing==="yes"){
-tapCount++;
-$("gameResult").textContent="Taps: "+tapCount;
-return;
-}
+  const button = $("sendResetBtn");
 
-tapCount=0;
-this.dataset.playing="yes";
-this.textContent="TAP!";
+  setLoading(button, true, "SEND RESET LINK");
 
-$("gameResult").textContent="Go!";
+  try {
 
-tapTimer=setTimeout(()=>{
+    const redirectUrl =
+      window.location.href.split("#")[0].split("?")[0];
 
-this.dataset.playing="no";
-this.textContent="PLAY AGAIN";
+    const { error } =
+      await supabaseClient.auth.resetPasswordForEmail(
+        email,
+        {
+          redirectTo: redirectUrl
+        }
+      );
 
-$("gameResult").textContent=
-"Time up! Your score: "+tapCount+" taps! 🎉";
+    if (error) throw error;
 
-tapTimer=null;
+    showMessage(
+      "Password reset email sent. Check your inbox and follow the link."
+    );
 
-},10000);
+  } catch (error) {
 
+    showMessage(error.message, "error");
+
+  } finally {
+
+    setLoading(button, false, "SEND RESET LINK");
+
+  }
 });
 
-}
+// ======================================
+// 11. PASSWORD RECOVERY
+// ======================================
 
-area.scrollIntoView({behavior:"smooth",block:"start"});
+newPasswordForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
-}
+  clearMessage();
 
-/* LOGOUT */
+  const password = $("newPassword").value;
+  const confirm = $("confirmPassword").value;
 
-$("logoutBtn").addEventListener("click",async function(){
+  if (password.length < 8) {
+    showMessage("Password must contain at least 8 characters.", "error");
+    return;
+  }
 
-const {error}=await supabaseClient.auth.signOut();
+  if (password !== confirm) {
+    showMessage("Your passwords do not match.", "error");
+    return;
+  }
 
-if(error){
-notify(error.message);
-return;
-}
+  try {
 
-dashboard.classList.add("hidden");
-authArea.classList.remove("hidden");
-$("gamesHubArea").classList.add("hidden");
+    const { error } = await supabaseClient.auth.updateUser({
+      password
+    });
 
-authForm.reset();
-setMode("login");
+    if (error) throw error;
 
-notify("You have logged out successfully.");
+    recoveryMode = false;
 
+    showMessage(
+      "Your password has been updated. Please log in with your new password."
+    );
+
+    await supabaseClient.auth.signOut();
+
+    newPasswordForm.classList.add("hidden");
+    $("tabs").classList.remove("hidden");
+
+    setMode("login");
+
+  } catch (error) {
+
+    showMessage(error.message, "error");
+
+  }
 });
 
-  
-/* RESTORE EXISTING LOGIN */
+// ======================================
+// 12. AUTHENTICATION SESSION
+// ======================================
 
-async function restoreSession(){
+supabaseClient.auth.onAuthStateChange(
+  (event, session) => {
 
-try{
+    if (event === "PASSWORD_RECOVERY") {
 
-const {data,error}=await supabaseClient.auth.getSession();
+      recoveryMode = true;
 
-if(error)throw error;
+      authForm.classList.add("hidden");
+      forgotForm.classList.add("hidden");
+      $("tabs").classList.add("hidden");
 
-if(data.session){
-showDashboard(data.session.user);
+      newPasswordForm.classList.remove("hidden");
+
+      clearMessage();
+
+      return;
+    }
+
+    if (event === "SIGNED_IN" && session && !recoveryMode) {
+      openDashboard();
+    }
+
+  }
+);
+
+// ======================================
+// 13. RESTORE EXISTING SESSION
+// ======================================
+
+async function restoreSession() {
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    const hash = window.location.hash;
+
+    if (
+      hash.includes("type=recovery") ||
+      hash.includes("error_description")
+    ) {
+      return;
+    }
+
+    if (data.session) {
+      openDashboard();
+    }
+
+  } catch (error) {
+
+    console.error("Session restoration error:", error);
+
+  }
+
 }
 
-}catch(error){
-notify(error.message);
-}
+// ======================================
+// 14. START APPLICATION
+// ======================================
 
-}
-
-displayGames();
 restoreSession();
- 
+
+console.log("BiGGER WIN Authentication initialized.");
+
 </script>
+
 </body>
-  </html>
+        </html>

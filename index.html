@@ -992,7 +992,9 @@ button {
 
 
 <div class="tv-navigation">
-
+   
+<button data-tv-tab="movies">Movies</button>
+<button data-tv-tab="sports">Sports TV</button>
   <button type="button"
     class="active"
     data-tv-tab="home">
@@ -1053,10 +1055,16 @@ button {
     <div id="bwTVChannelGrid" class="tv-grid"></div>
   </div>
 
-  <div id="bwTVShows" class="tv-page tv-hidden">
-    <h2>🎬 TV Shows & Series</h2>
-    <div id="bwTVShowGrid" class="tv-grid"></div>
-  </div>
+<div id="bwTVMovies" class="tv-page tv-hidden">
+  <h2>🎬 Movies</h2>
+  <div id="bwTVMovieGrid" class="tv-grid"></div>
+</div>
+
+<div id="bwTVSports" class="tv-page tv-hidden">
+  <h2>🏆 Sports TV</h2>
+  <div id="bwTVSportsGrid" class="tv-grid"></div>
+</div>
+   
 
 <!-- BIGGER WIN WORLDWIDE SUBSCRIPTIONS -->
 
@@ -1574,12 +1582,43 @@ console.log("BiGGER WIN authentication and dashboard initialized.");
 
   // Demonstration catalogue only.
   // Replace these entries with authorised provider data.
-  const channels = [
-    { name: "News Channel", icon: "📰", category: "News" },
-    { name: "Sports Channel", icon: "⚽", category: "Sports" },
-    { name: "Entertainment Channel", icon: "🎭", category: "Entertainment" },
-    { name: "Documentary Channel", icon: "🌍", category: "Documentary" }
-  ];
+  
+const channels = [
+  { name: "World News", icon: "📰", category: "News" },
+  { name: "International News", icon: "🌍", category: "News" },
+  { name: "Sports Live", icon: "⚽", category: "Sports" },
+  { name: "Football TV", icon: "🏆", category: "Sports" },
+  { name: "Entertainment TV", icon: "🎭", category: "Entertainment" },
+  { name: "Music TV", icon: "🎵", category: "Music" },
+  { name: "Documentary TV", icon: "🎥", category: "Documentary" },
+  { name: "Kids TV", icon: "🧸", category: "Kids" }
+];
+
+const shows = [
+  { name: "Drama Series", icon: "🎭", category: "Drama" },
+  { name: "Comedy Series", icon: "😂", category: "Comedy" },
+  { name: "Action Series", icon: "💥", category: "Action" },
+  { name: "Adventure Series", icon: "🚀", category: "Adventure" },
+  { name: "Romance Series", icon: "❤️", category: "Romance" },
+  { name: "Mystery Series", icon: "🕵️", category: "Mystery" },
+  { name: "Family Shows", icon: "👨‍👩‍👧", category: "Family" },
+  { name: "Documentaries", icon: "🌎", category: "Documentary" }
+];
+
+const movies = [
+  { name: "Action Movies", icon: "🎬", category: "Action" },
+  { name: "Comedy Movies", icon: "🤣", category: "Comedy" },
+  { name: "Adventure Movies", icon: "🗺️", category: "Adventure" },
+  { name: "Family Movies", icon: "🍿", category: "Family" }
+];
+
+const sports = [
+  { name: "Football", icon: "⚽", category: "Sports" },
+  { name: "Basketball", icon: "🏀", category: "Sports" },
+  { name: "Tennis", icon: "🎾", category: "Sports" },
+  { name: "Motorsports", icon: "🏎️", category: "Sports" }
+];
+   
 
   const shows = [
     { name: "Drama Series", icon: "🎭", category: "Drama" },
@@ -1633,40 +1672,40 @@ console.log("BiGGER WIN authentication and dashboard initialized.");
 
     renderCatalogue();
   }
+  
+function renderCatalogue() {
+  const query = $tv("bwTVSearch").value.toLowerCase();
 
-  function renderCatalogue() {
-    const query = $tv("bwTVSearch").value.toLowerCase();
-
-    $tv("bwTVChannelGrid").innerHTML = channels
+  function createCards(items) {
+    return items
       .filter(item =>
-        (item.name + item.category).toLowerCase().includes(query)
+        (item.name + " " + item.category)
+          .toLowerCase()
+          .includes(query)
       )
       .map(item => `
         <div class="tv-card">
           <div class="tv-poster">${item.icon}</div>
           <h3>${item.name}</h3>
           <p>${item.category}</p>
-          <button class="tv-watch" disabled>
-            Subscription Required
+          <button class="tv-watch" type="button"
+            onclick="alert('Please subscribe to BiGGER WIN TV to unlock this content.')">
+            🔒 Subscribe to Watch
           </button>
         </div>
       `).join("");
+  }
 
-    $tv("bwTVShowGrid").innerHTML = shows
-      .filter(item =>
-        (item.name + item.category).toLowerCase().includes(query)
-      )
-      .map(item => `
-        <div class="tv-card">
-          <div class="tv-poster">${item.icon}</div>
-          <h3>${item.name}</h3>
-          <p>${item.category}</p>
-          <button class="tv-watch" disabled>
-            Subscription Required
-          </button>
-        </div>
-      `).join("");
-     
+  $tv("bwTVChannelGrid").innerHTML = createCards(channels);
+  $tv("bwTVShowGrid").innerHTML = createCards(shows);
+
+  const movieGrid = $tv("bwTVMovieGrid");
+  if (movieGrid) movieGrid.innerHTML = createCards(movies);
+
+  const sportsGrid = $tv("bwTVSportsGrid");
+  if (sportsGrid) sportsGrid.innerHTML = createCards(sports);
+   }
+   
   // MOBILE TV NAVIGATION CONNECTION
 
   document.querySelectorAll("#bwTVArea [data-tv-tab]")

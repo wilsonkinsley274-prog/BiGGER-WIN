@@ -8,76 +8,615 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 
+/* ==================================
+   BiGGER WIN — COMPLETE DESIGN
+================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5fff8;
+  color: #183b2b;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* AUTHENTICATION */
+
+#authArea {
+  min-height: 100vh;
+  padding: 25px 15px;
+  background: linear-gradient(135deg, #e9fff1, #edf4ff, #fff4e8);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 440px;
+  margin: 35px auto;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.brand .logo {
+  font-size: 27px;
+  font-weight: 1000;
+  color: #b88916;
+}
+
+.brand h1 {
+  font-size: 35px;
+  font-weight: 1000;
+  color: #075b35;
+  margin: 10px 0;
+}
+
+.brand h1 span,
+.brand p span {
+  color: #d6a52a;
+}
+
+.brand p {
+  color: #52685b;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #123b2520;
+  border: 1px solid #dcefe2;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: #eaf5ed;
+  color: #17613b;
+  font-weight: 900;
+}
+
+.tabs button.active {
+  background: linear-gradient(135deg, #08763c, #0caa5b);
+  color: white;
+}
+
+.card h2 {
+  color: #075b35;
+}
+
+.subtitle {
+  color: #66766b;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.field {
+  margin: 18px 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #244a34;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbded0;
+  border-radius: 11px;
+  font-size: 15px;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: #0a9850;
+  box-shadow: 0 0 0 3px #0a985018;
+}
+
+.password-wrap {
+  display: flex;
+  gap: 7px;
+}
+
+.password-wrap input {
+  flex: 1;
+  min-width: 0;
+}
+
+.toggle-password {
+  border: 0;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #e8f5ec;
+  color: #08763c;
+  font-weight: 800;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.options a,
+#backToLogin {
+  color: #08763c;
+  font-weight: 700;
+}
+
+.main-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #08763c, #0aaa59);
+  color: white;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 6px 15px #08763c30;
+}
+
+.main-btn:disabled {
+  opacity: .6;
+}
+
+.message {
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.message.error {
+  color: #c62828;
+}
+
+.message.success {
+  color: #08763c;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #637568;
+  font-size: 12px;
+}
+
+/* DASHBOARD BACKGROUND */
+
 #dashboard {
-  background: linear-gradient(
-    135deg,
-    #e7fff1,
-    #edf5ff,
-    #f7edff,
-    #fff4e8
-  );
-  color: #46528b;
+  min-height: 100vh;
   padding: 15px;
   border-radius: 20px;
+  background:
+    radial-gradient(circle at 10% 10%, #e0ffe9, transparent 35%),
+    radial-gradient(circle at 90% 25%, #f0e8ff, transparent 35%),
+    linear-gradient(135deg, #f7fff9, #f1f6ff, #fff9ed);
+  color: #183b2b;
 }
-  
- .hero {
-  background:linear-gradient(135deg,#064b2d,#12834a,#063c27);
-  border:2px solid #d6a52a;
-  border-radius:24px;
-  padding:30px 24px;
-  margin-bottom:22px;
-  color:white;
-  box-shadow:0 12px 30px #00000040;
+
+.dashboard-wrap {
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+  max-width: 1150px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 17px;
+  background: white;
+  border: 1px solid #e2eadf;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px #153c2510;
+}
+
+.brand-small {
+  font-size: 22px;
+  font-weight: 1000;
+  color: #075b35;
+}
+
+.brand-small span {
+  color: #d5a126;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: #eaf8ef;
+  color: #08763c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.logout {
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff0ed;
+  color: #c33b2e;
+  font-weight: 900;
+}
+
+/* WELCOME HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: linear-gradient(120deg, #064b2d, #12834a, #07552f);
+  border: 2px solid #e1b53c;
+  border-radius: 26px;
+  padding: 28px 24px;
+  margin-bottom: 25px;
+  color: white;
+  box-shadow: 0 12px 30px #00000025;
+}
+
+.hero-copy {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .hero h1 {
-  font-size:29px;
-  font-weight:1000;
-  color:#f2f2f2;
-  text-shadow:2px 3px 4px #000;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 1000;
+  color: #fff;
+  margin: 0 0 12px;
+  text-shadow: 2px 3px 5px #0008;
 }
 
 .hero p {
-  color:#e5f7eb;
-  line-height:1.7;
-} 
-  .section-title {
-  font-size:21px;
-  font-weight:1000;
-  color:#f4f4f4;
-  text-shadow:2px 2px 4px #000;
-  border-left:4px solid #d6a52a;
-  padding-left:12px;
-  margin:27px 0 15px;
-  }
-  .tile {
-  background:linear-gradient(145deg,#ffffff,#edf8f0);
-  border:2px solid #d6a52a;
-  border-radius:19px;
-  padding:18px;
-  min-height:125px;
-  box-shadow:0 7px 20px #00000030;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+  color: #e5f7eb;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.hero-meta .pill {
+  background: #ffffff20;
+  border: 1px solid #ffffff45;
+  color: white;
+}
+
+/* MAIN MASCOT */
+
+.hero-mascot {
+  width: 155px;
+  min-width: 125px;
+  height: 155px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9d9, #e6b83e);
+  border: 5px solid #ffe08a;
+  box-shadow: 0 0 25px #ffdc6c80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(3deg);
+}
+
+.mascot-crown {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.mascot-face {
+  font-size: 65px;
+  line-height: 1.1;
+}
+
+.mascot-trophy {
+  font-size: 27px;
+}
+
+/* SECTION HEADINGS */
+
+.section-title {
+  font-size: 21px;
+  font-weight: 1000;
+  color: #075b35;
+  border-left: 5px solid #d6a52a;
+  padding-left: 12px;
+  margin: 28px 0 15px;
+}
+
+/* SERVICE CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #edf8f0);
+  border: 1.5px solid #d8e9dc;
+  border-radius: 19px;
+  padding: 18px;
+  min-height: 140px;
+  text-align: left;
+  box-shadow: 0 6px 17px #153c2512;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px #153c2520;
 }
 
 .tile .emoji {
-  font-size:30px;
+  width: 47px;
+  height: 47px;
+  border-radius: 14px;
+  background: #e2f8e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 29px;
 }
 
 .tile strong {
-  color:#075c36;
-  font-size:15px;
-  font-weight:1000;
+  color: #075b35;
+  font-size: 14px;
+  font-weight: 1000;
 }
 
 .tile small {
-  color:#555;
-  font-size:11px;
-  line-height:1.5;
+  color: #637568;
+  font-size: 11px;
+  line-height: 1.5;
 }
+
+/* INDIVIDUAL CARD COLORS */
+
+.tile:nth-child(4n+1) .emoji {
+  background: #e1f7e8;
+}
+
+.tile:nth-child(4n+2) .emoji {
+  background: #fff0d9;
+}
+
+.tile:nth-child(4n+3) .emoji {
+  background: #e8e5ff;
+}
+
+.tile:nth-child(4n+4) .emoji {
+  background: #e1f1ff;
+}
+
+/* SERVICE DETAILS */
+
+.panel {
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid #dcece0;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 6px 20px #153c2510;
+}
+
+.panel h3 {
+  color: #075b35;
+}
+
+.panel p {
+  color: #56695c;
+  line-height: 1.7;
+}
+
+.notice {
+  padding: 14px;
+  border-radius: 12px;
+  background: #fff5dc;
+  border-left: 4px solid #d6a52a;
+  color: #70531a;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.status {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #eee8ff;
+  color: #6941a5;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.back-btn {
+  margin: 20px 0 0;
+  padding: 11px 15px;
+  background: #e8f5ec;
+  color: #08763c;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+/* FLOATING MASCOT ASSISTANT */
+
+.floating-mascot {
+  position: fixed;
+  right: 17px;
+  bottom: 20px;
+  z-index: 1000;
+  width: 76px;
+  height: 76px;
+  border: 3px solid #e5b83e;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff5cf, #f4ce65);
+  box-shadow: 0 5px 20px #0003;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.floating-mascot span:first-child {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.floating-mascot span:last-child {
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.floating-mascot:active {
+  transform: scale(.94);
+}
+
+/* FOOTER */
+
+.mini-footer {
+  padding: 28px 10px 90px;
+  text-align: center;
+  color: #718477;
+  font-size: 12px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  #dashboard {
+    padding: 10px;
+  }
+
+  .hero {
+    padding: 20px 15px;
+    gap: 8px;
+  }
+
+  .hero-mascot {
+    width: 112px;
+    min-width: 112px;
+    height: 112px;
+  }
+
+  .mascot-crown {
+    font-size: 24px;
+  }
+
+  .mascot-face {
+    font-size: 47px;
+  }
+
+  .mascot-trophy {
+    font-size: 20px;
+  }
+
+  .hero h1 {
+    font-size: 23px;
+  }
+
+  .hero p {
+    font-size: 12px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .tile {
+    min-height: 132px;
+    padding: 13px;
+  }
+
+  .tile strong {
+    font-size: 13px;
+  }
+
+  .topbar {
+    padding: 12px;
+  }
+
+  .brand-small {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-mascot {
+    width: 88px;
+    min-width: 88px;
+    height: 88px;
+  }
+
+  .mascot-face {
+    font-size: 38px;
+  }
+
+  .hero h1 {
+    font-size: 20px;
+  }
+  }
+  
 </style>
 </head>
 <body>
@@ -152,13 +691,30 @@
     </div>
   </header>
   <main class="dashboard-wrap">
-    <section class="hero">
-      <h1 id="welcomeTitle">Welcome to BiGGER WIN!</h1>
-      <p>Play, Create, Connect and Win! Your entertainment, everyday services, games and creator community in one place.</p>
-      <div class="hero-meta">
-        <span class="pill">🌍 Worldwide platform</span>
-        <span class="pill" id="userCurrency">Currency: detecting…</span>
-      </div>
+    
+<section class="hero">
+  <div class="hero-copy">
+    <h1 id="welcomeTitle">Welcome to BiGGER WIN!</h1>
+
+    <p>
+      Play, Create, Connect and Win!
+      Your entertainment, everyday services,
+      games and creator community in one place.
+    </p>
+
+    <div class="hero-meta">
+      <span class="pill">🌍 Worldwide platform</span>
+      <span class="pill" id="userCurrency">Currency: detecting…</span>
+    </div>
+  </div>
+
+  <div class="hero-mascot" aria-label="BiGGER WIN mascot">
+    <span class="mascot-crown">👑</span>
+    <span class="mascot-face">🤖</span>
+    <span class="mascot-trophy">🏆</span>
+  </div>
+</section>
+    
     </section>
 
     <h2 class="section-title">Entertainment & information</h2>
@@ -196,6 +752,17 @@
     </section>
     <div class="mini-footer">© 2026 BiGGER WIN · Play, Create, Connect and Win!</div>
   </main>
+  
+<button
+  class="floating-mascot"
+  type="button"
+  data-service="ai"
+  aria-label="Open WIN AI assistant"
+  title="Talk to WIN AI">
+  <span>👑</span>
+  <span>🤖</span>
+</button>
+  
 </section>
 
 <script>

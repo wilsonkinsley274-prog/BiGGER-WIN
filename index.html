@@ -990,13 +990,32 @@ button {
     <strong>Premium Membership Required</strong>
   </div>
 
-  <div class="tv-navigation">
-    <button class="active" data-tv-tab="home">Home</button>
-    <button data-tv-tab="live">Live TV</button>
-    <button data-tv-tab="shows">TV Shows</button>
-    <button data-tv-tab="subscription">Subscription</button>
-  </div>
 
+<div class="tv-navigation">
+
+  <button type="button"
+    class="active"
+    data-tv-tab="home">
+    🏠 Home
+  </button>
+
+  <button type="button"
+    data-tv-tab="live">
+    📡 Live TV
+  </button>
+
+  <button type="button"
+    data-tv-tab="shows">
+    🎬 TV Shows
+  </button>
+
+  <button type="button"
+    data-tv-tab="subscription">
+    ⭐ Subscription
+  </button>
+
+</div>
+   
   <input
     id="bwTVSearch"
     class="tv-search"
@@ -1647,6 +1666,22 @@ console.log("BiGGER WIN authentication and dashboard initialized.");
           </button>
         </div>
       `).join("");
+     
+  // MOBILE TV NAVIGATION CONNECTION
+
+  document.querySelectorAll("#bwTVArea [data-tv-tab]")
+    .forEach(button => {
+
+      button.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        openPage(this.dataset.tvTab);
+
+      });
+
+    });
+   
   }
 
   // Navigation

@@ -1032,20 +1032,54 @@ async function restoreSession() {
   }
 }
 
+
 // 12. LOG OUT
 $("logoutBtn").addEventListener("click", async () => {
   const button = $("logoutBtn");
+
+  const confirmed = confirm(
+    "Are you sure you want to log out of BiGGER WIN?"
+  );
+
+  if (!confirmed) return;
+
   button.disabled = true;
+  button.textContent = "LOGGING OUT...";
+
   try {
-    const {error} = await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
+
     if (error) throw error;
+
+    dashboardOpened = false;
+    dashboard.classList.add("hidden");
+    $("serviceView").classList.add("hidden");
+    $("serviceView").innerHTML = "";
+
+    authArea.classList.remove("hidden");
+    authForm.classList.remove("hidden");
+    forgotForm.classList.add("hidden");
+    newPasswordForm.classList.add("hidden");
+    $("tabs").classList.remove("hidden");
+
+    setMode("login");
+
+    $("email").value = "";
+    $("password").value = "";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
   } catch (error) {
-    alert("Unable to log out: " + error.message);
+    alert("Logout failed: " + error.message);
   } finally {
     button.disabled = false;
+    button.textContent = "LOG OUT";
   }
 });
-
+   
 // 13. AUTOMATIC LOCAL CURRENCY DISPLAY
 function updateLocalCurrency() {
   const locale = Intl.DateTimeFormat().resolvedOptions().locale || "en-US";

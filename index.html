@@ -615,7 +615,52 @@ button {
     font-size: 20px;
   }
   }
-  
+ 
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logout {
+  background: linear-gradient(135deg, #d99c20, #f5cb55);
+  color: #26351d;
+  border: 2px solid #bd8a19;
+  border-radius: 12px;
+  padding: 11px 17px;
+  font-weight: 1000;
+  font-size: 12px;
+  box-shadow: 0 4px 10px #0002;
+}
+
+.logout:active {
+  transform: scale(.96);
+}
+
+.logout:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+     }
+     
 </style>
 </head>
 <body>
@@ -680,6 +725,25 @@ button {
   </div>
 </section>
 
+<header class="topbar">
+  <div class="brand-small">
+    👑 BiGGER <span>WIN</span>
+  </div>
+
+  <div class="top-actions">
+    <span class="pill" id="currencyLabel">
+      Local currency: detecting…
+    </span>
+
+    <button
+      class="logout"
+      id="logoutBtn"
+      type="button">
+      🚪 LOG OUT
+    </button>
+  </div>
+</header>
+   
 <section class="hero">
   <div class="hero-copy">
     <h1 id="welcomeTitle">Welcome to BiGGER WIN!</h1>

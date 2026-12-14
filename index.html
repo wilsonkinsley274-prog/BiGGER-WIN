@@ -7,73 +7,39 @@
 <title>BiGGER WIN | Play, Create, Connect and Win</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--gold:#d6a52a;--green:#12834a;--green-dark:#096638;--black:#171717;--white:#fff;--muted:#707070;--line:#e9e9e9;--soft:#f5faf6}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff,#fffaf0);color:var(--black);min-height:100vh}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-#authArea{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-container{width:100%;max-width:430px}
-.brand{text-align:center;margin-bottom:22px}
-.logo{width:75px;height:75px;border-radius:22px;margin:auto;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold),#fff0b0);color:#171717;font-size:29px;font-weight:900;box-shadow:0 5px 18px #d6a52a44}
-.brand h1{margin-top:12px;font-size:29px;letter-spacing:1px}
-.brand h1 span{color:var(--gold)}
-.brand p{color:var(--muted);margin-top:7px;font-size:14px}
-.card{background:#fff;padding:27px 23px;border-radius:20px;box-shadow:0 8px 35px #00000012;border:1px solid #eee}
-.tabs{display:flex;gap:10px;margin-bottom:23px}
-.tabs button{flex:1;padding:13px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:bold}
-.tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
-h2{font-size:22px;margin-bottom:7px}
-.subtitle{color:var(--muted);font-size:13px;margin-bottom:22px;line-height:1.5}
-.field{margin-bottom:17px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
-.field input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none;background:#fff}
-.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #12834a18}
-.password-wrap{position:relative}
-.password-wrap input{padding-right:75px}
-.toggle-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--green);font-weight:bold}
-.options{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;margin:4px 0 20px}
-.remember{display:flex;align-items:center;gap:6px}
-.remember input{accent-color:var(--green)}
-a{color:#bd3580;text-decoration:none;font-weight:bold}
-.main-btn{width:100%;padding:15px;border:0;border-radius:11px;background:var(--green);color:#fff;font-size:15px;font-weight:bold}
-.main-btn:hover{background:var(--green-dark)}
-.main-btn:disabled{opacity:.6;cursor:not-allowed}
-.message{display:none;padding:12px;border-radius:9px;margin-bottom:16px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.message.success{display:block;color:#08743c;background:#e8f8ef}
-.message.error{display:block;color:#bd2525;background:#fff0f0}
-.footer{text-align:center;margin-top:19px;color:var(--muted);font-size:12px}
-.footer span{color:var(--gold);font-weight:bold}
-#dashboard{min-height:100vh;background:#f7faf7}
-.topbar{background:#fff;border-bottom:1px solid var(--line);padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
-.brand-small{font-size:21px;font-weight:900;letter-spacing:.4px}.brand-small span{color:var(--gold)}
-.top-actions{display:flex;align-items:center;gap:9px}
-.pill{border:1px solid #dce9df;background:#f4faf5;color:var(--green-dark);padding:8px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.logout{border:0;background:#fff0f0;color:#b42323;padding:9px 12px;border-radius:9px;font-weight:bold}
-.dashboard-wrap{max-width:1150px;margin:auto;padding:22px 16px 50px}
-.hero{background:linear-gradient(120deg,#e8f7ed,#fff7dc);border:1px solid #e7ebd9;border-radius:20px;padding:24px;margin-bottom:18px}
-.hero h1{font-size:25px;margin-bottom:8px}.hero p{color:#526057;line-height:1.5;font-size:14px}
-.hero-meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
-.section-title{font-size:18px;margin:23px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{border:1px solid var(--line);background:#fff;border-radius:15px;padding:16px;text-align:left;min-height:112px;box-shadow:0 3px 12px #00000008;display:flex;flex-direction:column;gap:8px}
-.tile:active{transform:scale(.99)}
-.tile .emoji{font-size:25px}.tile strong{font-size:14px}.tile small{font-size:11px;color:var(--muted);line-height:1.4}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
-.panel h3{font-size:17px;margin-bottom:8px}.panel p{font-size:13px;line-height:1.55;color:#5f6861}
-.notice{background:#fff8e5;border:1px solid #f1dfaa;border-radius:11px;padding:12px;font-size:12px;line-height:1.5;color:#69521a;margin-top:12px}
-.status{display:inline-block;border-radius:20px;background:#fff3d1;color:#795c12;font-size:10px;font-weight:bold;padding:5px 8px;margin-top:8px}
-.quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.quick-links button{border:1px solid #dce9df;background:#f5faf6;color:var(--green-dark);border-radius:9px;padding:9px 11px;font-size:12px;font-weight:bold}
-#serviceView{margin-top:18px}
-.back-btn{border:1px solid #ddd;background:#fff;border-radius:9px;padding:9px 12px;margin-bottom:12px;font-weight:bold}
-.service-form{display:grid;gap:11px;margin-top:14px}
-.service-form input,.service-form select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;background:#fff}
-.service-form button{padding:12px;border:0;border-radius:9px;background:var(--green);color:#fff;font-weight:bold}
-.mini-footer{text-align:center;color:#8a8a8a;font-size:11px;margin-top:28px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:12px 14px}.brand-small{font-size:18px}.pill{display:none}.hero h1{font-size:22px}}
-@media(max-width:380px){.card{padding:22px 16px}.grid{gap:9px}.tile{padding:13px;min-height:105px}}
+.logo {
+  width:100%;
+  height:auto;
+  min-height:75px;
+  border-radius:18px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#ffffff,#eaf7ed);
+  border:2px solid #d6a52a;
+  box-shadow:0 8px 22px #12834a25;
+  color:#12834a;
+  font-size:36px;
+  font-weight:1000;
+  letter-spacing:-2px;
+  text-shadow:2px 3px 2px #d6a52a55;
+}
+
+.brand-small {
+  font-size:25px;
+  font-weight:1000;
+  letter-spacing:1px;
+  color:#12834a;
+  text-shadow:1px 2px 2px #00000020;
+}
+
+.brand-small span {
+  background:linear-gradient(135deg,#b8860b,#ffd75e,#b8860b);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  }
 </style>
 </head>
 <body>
@@ -82,7 +48,7 @@ a{color:#bd3580;text-decoration:none;font-weight:bold}
 <section id="authArea">
   <div class="auth-container">
     <div class="brand">
-      <div class="logo">BW</div>
+      <div class="logo">👑 BiGGER WIN</div>
       <h1>BiGGER <span>WIN</span></h1>
       <p>Play, Create, Connect and Win!</p>
     </div>

@@ -660,7 +660,152 @@ button {
     justify-content: space-between;
   }
      }
-     
+
+/* BIGGER WIN TV */
+
+#bwTVArea {
+  min-height: 100vh;
+  padding: 18px;
+  background: linear-gradient(135deg, #e7fff1, #edf5ff, #fff4e8);
+  color: #173b2c;
+  font-family: Arial, sans-serif;
+}
+
+#bwTVArea * {
+  box-sizing: border-box;
+}
+
+#bwTVArea .tv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+#bwTVArea .tv-brand {
+  font-size: 23px;
+  font-weight: 900;
+  color: #167b43;
+}
+
+#bwTVArea button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: bold;
+}
+
+#bwTVArea .tv-back {
+  background: #173b2c;
+  color: white;
+}
+
+#bwTVArea .tv-hero {
+  background: linear-gradient(120deg, #12683b, #d6a52d);
+  color: white;
+  padding: 27px 20px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+}
+
+#bwTVArea .tv-hero h1 {
+  font-size: 29px;
+  margin: 0 0 10px;
+}
+
+#bwTVArea .tv-navigation {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+#bwTVArea .tv-navigation button {
+  background: white;
+  color: #17643a;
+  border: 1px solid #c7dfcf;
+}
+
+#bwTVArea .tv-navigation button.active {
+  background: #167b43;
+  color: white;
+}
+
+#bwTVArea .tv-search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #b8d8c3;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+#bwTVArea .tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+#bwTVArea .tv-card {
+  background: white;
+  padding: 14px;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.07);
+}
+
+#bwTVArea .tv-card h3 {
+  margin: 10px 0 5px;
+  font-size: 16px;
+}
+
+#bwTVArea .tv-poster {
+  min-height: 105px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #17643a, #d6a52d);
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+}
+
+#bwTVArea .tv-watch {
+  background: #168447;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#bwTVArea .tv-lock {
+  background: white;
+  border: 2px solid #d6a52d;
+  padding: 22px;
+  border-radius: 16px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+#bwTVArea .tv-lock button {
+  background: #c4931d;
+  color: white;
+}
+
+#bwTVArea .tv-player {
+  background: #10251b;
+  color: white;
+  border-radius: 15px;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+#bwTVArea .tv-hidden {
+  display: none !important;
+     }
+   
 </style>
 </head>
 <body>
@@ -793,6 +938,23 @@ button {
       <button class="tile" data-service="ai"><span class="emoji">🤖</span><strong>WIN AI</strong><small>AI assistant space</small></button>
       <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
       <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
+       
+<!-- BIGGER WIN TV DASHBOARD TILE -->
+
+<button
+  type="button"
+  id="openTVDashboard"
+  onclick="window.openBiGGERWINTV()"
+  class="dashboard-tile">
+
+  <span style="font-size:32px">📺</span>
+
+  <h3>BiGGER WIN TV</h3>
+
+  <p>Live TV, Shows & Entertainment</p>
+
+</button>
+       
     </div>
 
     <section id="serviceView" class="hidden" aria-live="polite"></section>
@@ -813,7 +975,109 @@ button {
   <span>👑</span>
   <span>🤖</span>
 </button>
-  
+
+<!-- BIGGER WIN TV -->
+
+<div id="bwTVArea" class="hidden">
+
+  <div class="tv-header">
+    <div class="tv-brand">📺 BiGGER WIN TV</div>
+    <button class="tv-back" id="bwTVBack">
+      ← Dashboard
+    </button>
+  </div>
+
+  <div class="tv-hero">
+    <h1>Your World of Entertainment</h1>
+    <p>Live Television. Shows. Entertainment.</p>
+    <strong>Premium Membership Required</strong>
+  </div>
+
+  <div class="tv-navigation">
+    <button class="active" data-tv-tab="home">Home</button>
+    <button data-tv-tab="live">Live TV</button>
+    <button data-tv-tab="shows">TV Shows</button>
+    <button data-tv-tab="subscription">Subscription</button>
+  </div>
+
+  <input
+    id="bwTVSearch"
+    class="tv-search"
+    type="search"
+    placeholder="Search TV channels and shows..."
+  >
+
+  <div id="bwTVHome" class="tv-page">
+    <h2>Welcome to BiGGER WIN TV</h2>
+    <p>Choose your entertainment category.</p>
+
+    <div class="tv-grid">
+      <div class="tv-card">
+        <div class="tv-poster">📡</div>
+        <h3>Live Television</h3>
+        <p>Explore available live channels.</p>
+        <button class="tv-watch" data-tv-tab="live">
+          Explore Channels
+        </button>
+      </div>
+
+      <div class="tv-card">
+        <div class="tv-poster">🎬</div>
+        <h3>TV Shows</h3>
+        <p>Discover series and episodes.</p>
+        <button class="tv-watch" data-tv-tab="shows">
+          Explore Shows
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bwTVLive" class="tv-page tv-hidden">
+    <h2>📡 Live TV Channels</h2>
+    <div id="bwTVChannelGrid" class="tv-grid"></div>
+  </div>
+
+  <div id="bwTVShows" class="tv-page tv-hidden">
+    <h2>🎬 TV Shows & Series</h2>
+    <div id="bwTVShowGrid" class="tv-grid"></div>
+  </div>
+
+  <div id="bwTVSubscription" class="tv-page tv-hidden">
+    <h2>⭐ TV Membership</h2>
+
+    <div class="tv-lock">
+      <h2>🔒 Subscription Required</h2>
+      <p>
+        An active BiGGER WIN subscription is required
+        to access Live TV and TV Shows.
+      </p>
+      <p id="bwTVSubscriptionStatus">
+        Your subscription status has not yet been verified.
+      </p>
+      <button id="bwTVSubscribe">
+        View Subscription Plans
+      </button>
+    </div>
+  </div>
+
+  <div id="bwTVPlayer" class="tv-hidden">
+    <h2 id="bwTVPlayerTitle">TV Player</h2>
+    <div class="tv-player">
+      <div>
+        <div style="font-size:45px">📺</div>
+        <p>Authorised video playback will appear here.</p>
+        <p>Streaming source not connected yet.</p>
+      </div>
+    </div>
+    <button class="tv-watch" id="bwTVPlayerBack">
+      Back to TV
+    </button>
+  </div>
+
+</div>
+
+<!-- END BIGGER WIN TV -->
+                                                                                  
 </section>
 
 <script>
@@ -1206,6 +1470,159 @@ document.querySelectorAll("[data-service]").forEach(button => {
 // START
 restoreSession();
 console.log("BiGGER WIN authentication and dashboard initialized.");
+   
+/* BIGGER WIN TV ENGINE */
+
+(function () {
+  const tv = document.getElementById("bwTVArea");
+
+  if (!tv || tv.dataset.initialized === "true") return;
+  tv.dataset.initialized = "true";
+
+  const $tv = id => document.getElementById(id);
+
+  // No subscription is assumed until the backend verifies it.
+  let subscriptionActive = false;
+  let currentPage = "home";
+
+  // Demonstration catalogue only.
+  // Replace these entries with authorised provider data.
+  const channels = [
+    { name: "News Channel", icon: "📰", category: "News" },
+    { name: "Sports Channel", icon: "⚽", category: "Sports" },
+    { name: "Entertainment Channel", icon: "🎭", category: "Entertainment" },
+    { name: "Documentary Channel", icon: "🌍", category: "Documentary" }
+  ];
+
+  const shows = [
+    { name: "Drama Series", icon: "🎭", category: "Drama" },
+    { name: "Comedy Series", icon: "😂", category: "Comedy" },
+    { name: "Adventure Series", icon: "🚀", category: "Adventure" },
+    { name: "Documentary Series", icon: "🎥", category: "Documentary" }
+  ];
+
+  function openPage(page) {
+    if (!["home", "live", "shows", "subscription"].includes(page)) {
+      return;
+    }
+
+    if (page === "live" || page === "shows") {
+      if (!subscriptionActive) {
+        page = "subscription";
+      }
+    }
+
+    currentPage = page;
+
+    ["Home", "Live", "Shows", "Subscription"].forEach(name => {
+      $tv("bwTV" + name)?.classList.add("tv-hidden");
+    });
+
+    $tv("bwTVPlayer")?.classList.add("tv-hidden");
+
+    const pageNames = {
+      home: "Home",
+      live: "Live",
+      shows: "Shows",
+      subscription: "Subscription"
+    };
+
+    $tv("bwTV" + pageNames[page])?.classList.remove("tv-hidden");
+
+    tv.querySelectorAll("[data-tv-tab]").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.tvTab === page
+      );
+    });
+
+    $tv("bwTVSearch").style.display =
+      page === "live" || page === "shows" ? "block" : "none";
+
+    $tv("bwTVSubscriptionStatus").textContent =
+      subscriptionActive
+        ? "Your subscription has been verified."
+        : "No verified active subscription found.";
+
+    renderCatalogue();
+  }
+
+  function renderCatalogue() {
+    const query = $tv("bwTVSearch").value.toLowerCase();
+
+    $tv("bwTVChannelGrid").innerHTML = channels
+      .filter(item =>
+        (item.name + item.category).toLowerCase().includes(query)
+      )
+      .map(item => `
+        <div class="tv-card">
+          <div class="tv-poster">${item.icon}</div>
+          <h3>${item.name}</h3>
+          <p>${item.category}</p>
+          <button class="tv-watch" disabled>
+            Subscription Required
+          </button>
+        </div>
+      `).join("");
+
+    $tv("bwTVShowGrid").innerHTML = shows
+      .filter(item =>
+        (item.name + item.category).toLowerCase().includes(query)
+      )
+      .map(item => `
+        <div class="tv-card">
+          <div class="tv-poster">${item.icon}</div>
+          <h3>${item.name}</h3>
+          <p>${item.category}</p>
+          <button class="tv-watch" disabled>
+            Subscription Required
+          </button>
+        </div>
+      `).join("");
+  }
+
+  // Navigation
+  tv.querySelectorAll("[data-tv-tab]").forEach(button => {
+    button.addEventListener("click", () => {
+      openPage(button.dataset.tvTab);
+    });
+  });
+
+  // Search
+  $tv("bwTVSearch").addEventListener("input", renderCatalogue);
+
+  // Back to dashboard
+  $tv("bwTVBack").addEventListener("click", () => {
+    tv.classList.add("hidden");
+    document.getElementById("dashboard")?.classList.remove("hidden");
+  });
+
+  // Player back
+  $tv("bwTVPlayerBack").addEventListener("click", () => {
+    openPage(currentPage);
+  });
+
+  // Subscription plans placeholder
+  $tv("bwTVSubscribe").addEventListener("click", () => {
+    alert(
+      "BiGGER WIN TV subscription plans will be connected after payment integration."
+    );
+  });
+
+  // Public entry point for the dashboard.
+  window.openBiGGERWINTV = function () {
+    document.getElementById("dashboard")?.classList.add("hidden");
+    tv.classList.remove("hidden");
+    openPage("home");
+  };
+
+  // Initial state
+  $tv("bwTVSearch").style.display = "none";
+  renderCatalogue();
+
+  console.log("BiGGER WIN TV interface initialized.");
+})();
+
 </script>
 </body>
 </html>

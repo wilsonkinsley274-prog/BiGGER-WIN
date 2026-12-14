@@ -938,7 +938,7 @@ button {
       <button class="tile" data-service="ai"><span class="emoji">🤖</span><strong>WIN AI</strong><small>AI assistant space</small></button>
       <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
       <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
-       
+    </div>
 <!-- BIGGER WIN TV DASHBOARD TILE -->
 
 <button
@@ -954,9 +954,6 @@ button {
   <p>Live TV, Shows & Entertainment</p>
 
 </button>
-       
-    </div>
-
     <section id="serviceView" class="hidden" aria-live="polite"></section>
     <section class="panel">
       <h3>Welcome to your BiGGER WIN space</h3>
@@ -1042,23 +1039,94 @@ button {
     <div id="bwTVShowGrid" class="tv-grid"></div>
   </div>
 
-  <div id="bwTVSubscription" class="tv-page tv-hidden">
-    <h2>⭐ TV Membership</h2>
+<!-- BIGGER WIN WORLDWIDE SUBSCRIPTIONS -->
 
-    <div class="tv-lock">
-      <h2>🔒 Subscription Required</h2>
+<div id="bwTVSubscription" class="tv-page tv-hidden">
+
+  <h2>🌍 BiGGER WIN TV Worldwide</h2>
+
+  <p>
+    Entertainment for viewers around the world.
+  </p>
+
+  <div class="tv-lock">
+
+    <h2>🌎 Select Your Country</h2>
+
+    <p>
+      Choose your country to discover available
+      television services.
+    </p>
+
+    <label for="bwTVCountry">Your country</label>
+
+    <input
+      id="bwTVCountry"
+      class="tv-search"
+      type="text"
+      list="bwTVCountryList"
+      placeholder="Type your country..."
+      autocomplete="country-name"
+    >
+
+    <datalist id="bwTVCountryList">
+      <option value="Togo">
+      <option value="Nigeria">
+      <option value="Ghana">
+      <option value="Benin">
+      <option value="South Africa">
+      <option value="Kenya">
+      <option value="United States">
+      <option value="Canada">
+      <option value="United Kingdom">
+      <option value="France">
+      <option value="Germany">
+      <option value="India">
+      <option value="Japan">
+      <option value="Australia">
+      <option value="Brazil">
+      <option value="Mexico">
+      <option value="United Arab Emirates">
+    </datalist>
+
+    <button
+      type="button"
+      class="tv-watch"
+      id="bwTVCheckCountry">
+      Check Availability
+    </button>
+
+    <div id="bwTVCountryResult" style="margin-top:20px">
+
+      <h3>Worldwide Access</h3>
+
       <p>
-        An active BiGGER WIN subscription is required
-        to access Live TV and TV Shows.
+        BiGGER WIN TV welcomes viewers from every country.
       </p>
-      <p id="bwTVSubscriptionStatus">
-        Your subscription status has not yet been verified.
+
+      <p>
+        Streaming providers and subscription packages
+        will appear when available for your location.
       </p>
-      <button id="bwTVSubscribe">
-        View Subscription Plans
-      </button>
+
     </div>
+
   </div>
+
+  <div class="tv-card" style="margin-top:20px">
+
+    <h3>🌍 Our Global Vision</h3>
+
+    <p>Worldwide registration.</p>
+    <p>International entertainment.</p>
+    <p>Multiple currencies.</p>
+    <p>Country-specific content availability.</p>
+
+  </div>
+
+</div>
+
+<!-- END WORLDWIDE SUBSCRIPTIONS -->
 
   <div id="bwTVPlayer" class="tv-hidden">
     <h2 id="bwTVPlayerTitle">TV Player</h2>
@@ -1616,6 +1684,70 @@ console.log("BiGGER WIN authentication and dashboard initialized.");
     openPage("home");
   };
 
+// WORLDWIDE COUNTRY AVAILABILITY
+
+const countryInput = $tv("bwTVCountry");
+const countryButton = $tv("bwTVCheckCountry");
+const countryResult = $tv("bwTVCountryResult");
+
+if (countryInput && countryButton && countryResult) {
+
+  countryButton.addEventListener("click", function () {
+
+    const country = countryInput.value.trim();
+
+    if (!country) {
+      countryResult.innerHTML =
+        "<p>Please enter your country.</p>";
+      return;
+    }
+
+    const safeCountry = country.replace(
+      /[&<>"']/g,
+      ""
+    );
+
+    countryResult.innerHTML = `
+      <h3>🌍 ${safeCountry}</h3>
+
+      <p>
+        BiGGER WIN TV welcomes viewers from
+        ${safeCountry}.
+      </p>
+
+      <p>
+        <strong>Country registration:</strong>
+        Worldwide access supported.
+      </p>
+
+      <p>
+        <strong>Streaming provider:</strong>
+        Setup required.
+      </p>
+
+      <p>
+        <strong>Subscription packages:</strong>
+        Coming soon.
+      </p>
+
+      <p>
+        We will display authorised channels,
+        packages and prices when provider
+        availability is verified.
+      </p>
+    `;
+
+    console.log(
+      "BiGGER WIN TV country selected:",
+      safeCountry
+    );
+
+  });
+
+}
+
+// END WORLDWIDE COUNTRY AVAILABILITY
+   
   // Initial state
   $tv("bwTVSearch").style.display = "none";
   renderCatalogue();

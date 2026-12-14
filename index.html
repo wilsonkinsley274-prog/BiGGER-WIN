@@ -1570,12 +1570,18 @@ console.log("BiGGER WIN authentication and dashboard initialized.");
 
 (function () {
   const tv = document.getElementById("bwTVArea");
-
+  
   if (!tv || tv.dataset.initialized === "true") return;
   tv.dataset.initialized = "true";
 
   const $tv = id => document.getElementById(id);
+  const subscribeButton = $tv("bwTVSubscribe");
 
+if (subscribeButton) {
+  subscribeButton.addEventListener("click", () => {
+    alert("BiGGER WIN TV subscription plans will be connected after payment integration.");
+  });
+}
   // No subscription is assumed until the backend verifies it.
   let subscriptionActive = false;
   let currentPage = "home";
@@ -1626,26 +1632,76 @@ const sports = [
     { name: "Adventure Series", icon: "🚀", category: "Adventure" },
     { name: "Documentary Series", icon: "🎥", category: "Documentary" }
   ];
+  
+function openPage(page) {
+  const allowedPages = [
+    "home",
+    "live",
+    "shows",
+    "movies",
+    "sports",
+    "subscription"
+  ];
 
-  function openPage(page) {
-    if (!["home", "live", "shows", "subscription"].includes(page)) {
-      return;
-    }
+  if (!allowedPages.includes(page)) return;
 
-    if (page === "live" || page === "shows") {
-      if (!subscriptionActive) {
-        page = "subscription";
-      }
-    }
+  // All entertainment requires an active subscription.
+  if (
+    ["live", "shows", "movies", "sports"].includes(page) &&
+    !subscriptionActive
+  ) {
+    page = "subscription";
+  }
 
-    currentPage = page;
+  currentPage = page;
 
-    ["Home", "Live", "Shows", "Subscription"].forEach(name => {
-      $tv("bwTV" + name)?.classList.add("tv-hidden");
-    });
+  const pageNames = {
+    home: "Home",
+    live: "Live",
+    shows: "Shows",
+    movies: "Movies",
+    sports: "Sports",
+    subscription: "Subscription"
+  };
 
-    $tv("bwTVPlayer")?.classList.add("tv-hidden");
+  // Hide every TV page.
+  Object.values(pageNames).forEach(name => {
+    $tv("bwTV" + name)?.classList.add("tv-hidden");
+  });
 
+  $tv("bwTVPlayer")?.classList.add("tv-hidden");
+
+  // Display the selected page.
+  $tv("bwTV" + pageNames[page])?.classList.remove("tv-hidden");
+
+  // Update navigation appearance.
+  tv.querySelectorAll("[data-tv-tab]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.tvTab === page
+    );
+  });
+
+  const search = $tv("bwTVSearch");
+  if (search) {
+    search.style.display =
+      ["live", "shows", "movies", "sports"].includes(page)
+        ? "block"
+        : "none";
+  }
+
+  // Update subscription status safely.
+  const status = $tv("bwTVSubscriptionStatus");
+
+  if (status) {
+    status.textContent = subscriptionActive
+      ? "Your subscription has been verified."
+      : "No verified active subscription found.";
+  }
+
+  renderCatalogue();
+}
+   
     const pageNames = {
       home: "Home",
       live: "Live",

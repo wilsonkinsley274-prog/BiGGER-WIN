@@ -20,9 +20,12 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   background: #f5fff8;
   color: #183b2b;
+ }
+.hidden {
+  display: none !important;
 }
 
-.hidden {
+#dashboard.hidden {
   display: none !important;
 }
 
@@ -800,18 +803,18 @@ button {
   place-items: center;
   padding: 20px;
   text-align: center;
-}
+ }
 
-#bwTVArea .tv-hidden {
+ #bwTVArea .tv-hidden {
   display: none !important;
      }
    
-</style>
-</head>
-<body>
+ </style>
+ </head>
+ <body>
 
-<!-- LOGIN AREA: authentication stays on this page -->
-<section id="authArea">
+  <!-- LOGIN AREA: authentication stays on this page -->
+  <section id="authArea">
   <div class="auth-container">
     <div class="brand">
       <div class="logo">👑 BiGGER WIN</div>
@@ -869,9 +872,9 @@ button {
     <div class="footer">
     © 2026 <span>BiGGER WIN</span>. All rights reserved.</div>
   </div>
-</section>
+  </section>
 
-<header class="topbar">
+ <header class="topbar">
   <div class="brand-small">
     👑 BiGGER <span>WIN</span>
   </div>
@@ -887,11 +890,11 @@ button {
       type="button">
       🚪 LOG OUT
     </button>
-  </div>
-</header>
-<section class="hero">
-  <div class="hero-copy">
-    <h1 id="welcomeTitle">Welcome to BiGGER WIN!</h1>
+   </div>
+  </header>
+  <section class="hero">
+   <div class="hero-copy">
+     <h1 id="welcomeTitle">Welcome to BiGGER WIN!</h1>
 
     <p>
       Play, Create, Connect and Win!
@@ -909,8 +912,9 @@ button {
     <span class="mascot-crown">👑</span>
     <span class="mascot-face">🤖</span>
     <span class="mascot-trophy">🏆</span>
-  </div>
-</section>
+    </div>
+     <section id="dashboard" class="hidden">
+   </section>
     
     </section>
 
@@ -940,29 +944,29 @@ button {
       <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
       <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
     </div>
-<!-- BIGGER WIN TV DASHBOARD TILE -->
-<button
-  type="button"
-  id="openTVDashboard"
-  onclick="window.openBiGGERWINTV()"
-  class="dashboard-tile">
+    <!-- BIGGER WIN TV DASHBOARD TILE -->
+    <button
+    type="button"
+    id="openTVDashboard"
+    onclick="window.openBiGGERWINTV()"
+    class="dashboard-tile">
 
-  <span style="font-size:32px">📺</span>
+    <span style="font-size:32px">📺</span>
 
-  <h3>BiGGER WIN TV</h3>
+    <h3>BiGGER WIN TV</h3>
 
-  <p>Live TV, Shows & Entertainment</p>
+    <p>Live TV, Shows & Entertainment</p>
 
-   </button>
-</div>
-    <section id="serviceView" class="hidden" aria-live="polite"></section>
-    <section class="panel">
+     </button>
+    </div>
+     <section id="serviceView" class="hidden" aria-live="polite"></section>
+     <section class="panel">
       <h3>Welcome to your BiGGER WIN space</h3>
       <p>Your dashboard is now connected to the login flow. External services such as live TV, football streams, real-time scores, news feeds, airtime, data, transfers and utility payments require approved provider/API connections for each supported country.</p>
       <div class="notice"><strong>Important:</strong> No payment is being collected or processed in this starter dashboard. Do not enter card details, bank details, PINs or one-time passwords here. A service will only become available after its legitimate provider is connected and tested.</div>
-    </section>
-    <div class="mini-footer">
-© 2026 BiGGER WIN · Play, Create, Connect and Win!</div>
+     </section>
+     <div class="mini-footer">
+      © 2026 BiGGER WIN · Play, Create, Connect and Win!</div>
   </main>
   
 <button
@@ -1181,8 +1185,10 @@ button {
 "use strict";
 
 // 1. SUPABASE CONNECTION
-const SUPABASE_URL = "https://kedrvewjsixadhrchvpu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_kY88vqNjvyYXQ6XjTRU9Bg_VVoOyqMq";
+const SUPABASE_URL = 
+ "https://kedrvewjsixadhrchvpu.supabase.co";
+const SUPABASE_KEY =
+"sb_publishable_kY88vqNjvyYXQ6XjTRU9Bg_VVoOyqMq";
 const $ = id => document.getElementById(id);
 
 const authArea = $("authArea");
@@ -1575,9 +1581,6 @@ console.log("BiGGER WIN authentication and dashboard initialized.");
   
   if (!tv || tv.dataset.initialized === "true") return;
   tv.dataset.initialized = "true";
-
-  const $tv = id => document.getElementById(id);
-  const subscribeButton = $tv("bwTVSubscribe");
 
 if (subscribeButton) {
   subscribeButton.addEventListener("click", () => {

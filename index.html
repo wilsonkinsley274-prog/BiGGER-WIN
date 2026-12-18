@@ -1288,67 +1288,7 @@ $("logoutBtn").addEventListener("click", async () => {
     button.textContent = "LOG OUT";
   }
 });
-   
-// 13. AUTOMATIC LOCAL CURRENCY DISPLAY
-function updateLocalCurrency() {
-  const locale = Intl.DateTimeFormat().resolvedOptions().locale || "en-US";
-  const regionMatch = locale.match(/[-_]([A-Z]{2})(?:-|$)/);
-  const region = regionMatch ? regionMatch[1] : "US";
-  const currencies = {
-    GH:"GHS",NG:"NGN",TG:"XOF",CI:"XOF",SN:"XOF",BJ:"XOF",BF:"XOF",ML:"XOF",NE:"XOF",
-    US:"USD",GB:"GBP",FR:"EUR",DE:"EUR",ES:"EUR",IT:"EUR",PT:"EUR",CA:"CAD",AU:"AUD",
-    ZA:"ZAR",KE:"KES",UG:"UGX",TZ:"TZS",RW:"RWF",IN:"INR",JP:"JPY",AE:"AED",SA:"SAR",
-    BR:"BRL",MX:"MXN"
-  };
-  const currency = currencies[region] || "USD";
-  const label = "Local currency: " + currency;
-  $("currencyLabel").textContent = label;
-  $("userCurrency").textContent = "Currency: " + currency;
-}
-
-// 14. DASHBOARD SERVICE VIEWS
-const serviceInfo = {
-  tv: ["TV Subscriptions","Browse supported TV subscription providers and packages.","Provider connection required before subscriptions can be purchased."],
-  football: ["Live Football","Find official broadcasters and licensed streaming services for your region.","BiGGER WIN will only link to authorized broadcasters. No live stream is available until a licensed provider is connected."],
-  scores: ["Football Live Scores","Live scores, fixtures and match statistics.","A verified sports data feed must be connected before live scores can appear."],
-  news: ["Latest News","Read current headlines from trusted publishers.","A news feed and publisher permissions must be connected before current articles are displayed."],
-  airtime: ["Buy Airtime","Top up a supported mobile number.","Choose your country and network after an approved airtime provider is integrated."],
-  data: ["Buy Mobile Data","Find data bundles for supported mobile networks.","Data bundle catalogue and payment provider connection required."],
-  transfer: ["Money Transfer","Transfer funds through regulated payment partners where available.","Identity checks, local regulations and a licensed transfer provider are required."],
-  electricity: ["Electricity / NEPA Bills","Pay electricity bills for supported utility companies.","Your country, utility company and meter validation provider must be supported."],
-  subscriptions: ["Other Subscriptions","Internet, education and other recurring services.","Available subscriptions depend on providers in your country."],
-  games: ["Games Hub","A home for free-to-play games and practice demos.","Game catalogue and individual playable games will be added in the next build."],
-  crypto: ["Crypto Hub","Learn about crypto markets and explore market information.","Market data and any regulated trading services require separate integrations. No trading is enabled here."],
-  creator: ["Creator Rewards","Creator programme information, eligibility and future payout tools.","Rewards and payouts are not active until programme rules, verification and payment systems are completed."],
-  ai: ["WIN AI","Your BiGGER WIN AI assistant space.","AI service connection required before chat is enabled."],
-  chat: ["WIN Chat","Private and group community messaging.","Secure messaging, moderation and storage must be connected before chat is enabled."],
-  profile: ["My Profile","Your account area.","Signed-in account: " + ((window.__bwUserEmail) || "your Supabase account") + "."]
-};
-function openService(key) {
-  const view = $("serviceView");
-  const info = serviceInfo[key];
-  if (!info) return;
-  view.classList.remove("hidden");
-  view.innerHTML = `
-    <button class="back-btn" id="closeService" type="button">← Back to dashboard</button>
-    <div class="panel">
-      <h3>${info[0]}</h3>
-      <p>${info[1]}</p>
-      <span class="status">COMING SOON · PROVIDER SETUP REQUIRED</span>
-      <div class="notice">${info[2]}</div>
-      <p style="margin-top:12px">Country coverage and prices will be shown when a verified provider is connected for your location.</p>
-    </div>`;
-  $("closeService").addEventListener("click", () => {
-    view.classList.add("hidden");
-    view.innerHTML = "";
-    window.scrollTo({top:0,behavior:"smooth"});
-  });
-  view.scrollIntoView({behavior:"smooth",block:"start"});
-}
-document.querySelectorAll("[data-service]").forEach(button => {
-  button.addEventListener("click", () => openService(button.dataset.service));
-});
-
+  
 // START
 restoreSession();
 console.log("BiGGER WIN authentication and dashboard initialized.");

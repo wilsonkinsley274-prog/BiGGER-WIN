@@ -913,13 +913,11 @@ button {
   </div>
 
 </div>
-</section>
-
-<!-- BIGGER WIN DASHBOARD -->
+  </section>
+    <!-- BIGGER WIN DASHBOARD -->
 <section id="dashboard" class="hidden">
 
 <header class="topbar">
-    
     </section>
 
     <h2 class="section-title">Entertainment & information</h2>
@@ -948,30 +946,26 @@ button {
       <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
       <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
     </div>
-    <!-- BIGGER WIN TV DASHBOARD TILE -->
-    <button
-    type="button"
-    id="openTVDashboard"
-    onclick="window.openBiGGERWINTV()"
-    class="dashboard-tile">
+<!-- BIGGER WIN TV DASHBOARD TILE -->
+<button
+  type="button"
+  id="openTVDashboard"
+  onclick="window.openBiGGERWINTV()"
+  class="dashboard-tile">
 
-    <span style="font-size:32px">📺</span>
+  <span style="font-size:32px">📺</span>
+  <h3>BiGGER WIN TV</h3>
+  <p>Live TV, Shows & Entertainment</p>
 
-    <h3>BiGGER WIN TV</h3>
+</button>
 
-    <p>Live TV, Shows & Entertainment</p>
-
-     </button>
-    </div>
-     <section id="serviceView" class="hidden" aria-live="polite"></section>
-     <section class="panel">
-      <h3>Welcome to your BiGGER WIN space</h3>
-      <p>Your dashboard is now connected to the login flow. External services such as live TV, football streams, real-time scores, news feeds, airtime, data, transfers and utility payments require approved provider/API connections for each supported country.</p>
-      <div class="notice"><strong>Important:</strong> No payment is being collected or processed in this starter dashboard. Do not enter card details, bank details, PINs or one-time passwords here. A service will only become available after its legitimate provider is connected and tested.</div>
-     </section>
+<section id="serviceView" class="hidden" aria-live="polite"></section>
      <div class="mini-footer">
-      © 2026 BiGGER WIN · Play, Create, Connect and Win!</div>
-  </main>
+  © 2026 BiGGER WIN · Play, Create, Connect and Win!
+</div>
+
+</section>
+<!-- END BIGGER WIN DASHBOARD -->
   
 <button
   class="floating-mascot"
@@ -1307,8 +1301,7 @@ function openDashboard(session) {
     top: 0,
     behavior: "instant"
   });
-   }
-
+}
 // 7. LOGIN / SIGNUP
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -1586,145 +1579,156 @@ document.querySelectorAll("[data-service]").forEach(button => {
 restoreSession();
 console.log("BiGGER WIN authentication and dashboard initialized.");
    
-/* BIGGER WIN TV ENGINE */
+
+/* =========================================
+   BIGGER WIN TV — REPLACEMENT ENGINE
+========================================= */
 
 (function () {
+  "use strict";
+
   const tv = document.getElementById("bwTVArea");
-  
+  const dashboard = document.getElementById("dashboard");
+
   if (!tv || tv.dataset.initialized === "true") return;
   tv.dataset.initialized = "true";
 
-if (subscribeButton) {
-  subscribeButton.addEventListener("click", () => {
-    alert("BiGGER WIN TV subscription plans will be connected after payment integration.");
-  });
-}
-  // No subscription is assumed until the backend verifies it.
-  let subscriptionActive = false;
+  const $tv = id => tv.querySelector("#" + id);
+
   let currentPage = "home";
 
-  // Demonstration catalogue only.
-  // Replace these entries with authorised provider data.
-  
-const channels = [
-  { name: "World News", icon: "📰", category: "News" },
-  { name: "International News", icon: "🌍", category: "News" },
-  { name: "Sports Live", icon: "⚽", category: "Sports" },
-  { name: "Football TV", icon: "🏆", category: "Sports" },
-  { name: "Entertainment TV", icon: "🎭", category: "Entertainment" },
-  { name: "Music TV", icon: "🎵", category: "Music" },
-  { name: "Documentary TV", icon: "🎥", category: "Documentary" },
-  { name: "Kids TV", icon: "🧸", category: "Kids" }
-];
+  // TV CHANNELS
+  const channels = [
+    { name: "News Channel", category: "News", icon: "📰" },
+    { name: "Sports Channel", category: "Sports", icon: "⚽" },
+    { name: "Movie Channel", category: "Movies", icon: "🎬" },
+    { name: "Music Channel", category: "Music", icon: "🎵" },
+    { name: "Kids Channel", category: "Kids", icon: "🧸" },
+    { name: "Entertainment", category: "Entertainment", icon: "📺" },
+    { name: "Documentary", category: "Documentary", icon: "🌍" },
+    { name: "Lifestyle", category: "Lifestyle", icon: "✨" }
+  ];
 
-const shows = [
-  { name: "Drama Series", icon: "🎭", category: "Drama" },
-  { name: "Comedy Series", icon: "😂", category: "Comedy" },
-  { name: "Action Series", icon: "💥", category: "Action" },
-  { name: "Adventure Series", icon: "🚀", category: "Adventure" },
-  { name: "Romance Series", icon: "❤️", category: "Romance" },
-  { name: "Mystery Series", icon: "🕵️", category: "Mystery" },
-  { name: "Family Shows", icon: "👨‍👩‍👧", category: "Family" },
-  { name: "Documentaries", icon: "🌎", category: "Documentary" }
-];
-
-const movies = [
-  { name: "Action Movies", icon: "🎬", category: "Action" },
-  { name: "Comedy Movies", icon: "🤣", category: "Comedy" },
-  { name: "Adventure Movies", icon: "🗺️", category: "Adventure" },
-  { name: "Family Movies", icon: "🍿", category: "Family" }
-];
-
-const sports = [
-  { name: "Football", icon: "⚽", category: "Sports" },
-  { name: "Basketball", icon: "🏀", category: "Sports" },
-  { name: "Tennis", icon: "🎾", category: "Sports" },
-  { name: "Motorsports", icon: "🏎️", category: "Sports" }
-];
-   
-
+  // TV SHOWS
   const shows = [
-    { name: "Drama Series", icon: "🎭", category: "Drama" },
-    { name: "Comedy Series", icon: "😂", category: "Comedy" },
-    { name: "Adventure Series", icon: "🚀", category: "Adventure" },
-    { name: "Documentary Series", icon: "🎥", category: "Documentary" }
-  ];
-  
-function openPage(page) {
-  const allowedPages = [
-    "home",
-    "live",
-    "shows",
-    "movies",
-    "sports",
-    "subscription"
+    { name: "Drama Series", category: "Drama", icon: "🎭" },
+    { name: "Comedy Time", category: "Comedy", icon: "😂" },
+    { name: "Reality Show", category: "Reality", icon: "⭐" },
+    { name: "African Stories", category: "Culture", icon: "🌍" },
+    { name: "Kids Adventures", category: "Kids", icon: "🧒" },
+    { name: "Music Spotlight", category: "Music", icon: "🎤" }
   ];
 
-  if (!allowedPages.includes(page)) return;
+  // MOVIES
+  const movies = [
+    { name: "Action Movies", category: "Action", icon: "💥" },
+    { name: "African Cinema", category: "African", icon: "🎥" },
+    { name: "Romance Collection", category: "Romance", icon: "❤️" },
+    { name: "Comedy Movies", category: "Comedy", icon: "🤣" },
+    { name: "Adventure Films", category: "Adventure", icon: "🚀" },
+    { name: "Family Movies", category: "Family", icon: "👨‍👩‍👧‍👦" }
+  ];
 
-  // All entertainment requires an active subscription.
-  if (
-    ["live", "shows", "movies", "sports"].includes(page) &&
-    !subscriptionActive
-  ) {
-    page = "subscription";
+  // SPORTS
+  const sports = [
+    { name: "Football", category: "Football", icon: "⚽" },
+    { name: "Basketball", category: "Basketball", icon: "🏀" },
+    { name: "Tennis", category: "Tennis", icon: "🎾" },
+    { name: "Athletics", category: "Athletics", icon: "🏃" },
+    { name: "Sports News", category: "News", icon: "🏆" }
+  ];
+
+  // Create the Shows page if it is missing from the HTML.
+  if (!$tv("bwTVShows")) {
+    const showsPage = document.createElement("section");
+    showsPage.id = "bwTVShows";
+    showsPage.className = "tv-hidden";
+    showsPage.innerHTML = `
+      <h2>📺 TV Shows</h2>
+      <p>Explore shows and entertainment categories.</p>
+      <div id="bwTVShowGrid" class="tv-grid"></div>
+    `;
+    tv.appendChild(showsPage);
   }
 
-  currentPage = page;
-
-  const pageNames = {
-    home: "Home",
-    live: "Live",
-    shows: "Shows",
-    movies: "Movies",
-    sports: "Sports",
-    subscription: "Subscription"
-  };
-
-  // Hide every TV page.
-  Object.values(pageNames).forEach(name => {
-    $tv("bwTV" + name)?.classList.add("tv-hidden");
-  });
-
-  $tv("bwTVPlayer")?.classList.add("tv-hidden");
-
-  // Display the selected page.
-  $tv("bwTV" + pageNames[page])?.classList.remove("tv-hidden");
-
-  // Update navigation appearance.
-  tv.querySelectorAll("[data-tv-tab]").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.tvTab === page
-    );
-  });
-
-  const search = $tv("bwTVSearch");
-  if (search) {
-    search.style.display =
-      ["live", "shows", "movies", "sports"].includes(page)
-        ? "block"
-        : "none";
+  // Create a missing player panel if necessary.
+  if (!$tv("bwTVPlayer")) {
+    const player = document.createElement("section");
+    player.id = "bwTVPlayer";
+    player.className = "tv-hidden";
+    player.innerHTML = `
+      <h2 id="bwTVPlayerTitle">TV Programme</h2>
+      <p>Streaming will be available when an authorized content provider is connected.</p>
+      <button type="button" id="bwTVPlayerBack">← Back</button>
+    `;
+    tv.appendChild(player);
   }
 
-  // Update subscription status safely.
-  const status = $tv("bwTVSubscriptionStatus");
+  // Render catalogue cards.
+  function createCards(items) {
+    const query = ($tv("bwTVSearch")?.value || "").toLowerCase();
 
-  if (status) {
-    status.textContent = subscriptionActive
-      ? "Your subscription has been verified."
-      : "No verified active subscription found.";
+    return items
+      .filter(item =>
+        (item.name + " " + item.category).toLowerCase().includes(query)
+      )
+      .map(item => `
+        <article class="tv-card">
+          <div class="tv-poster">${item.icon}</div>
+          <h3>${item.name}</h3>
+          <p>${item.category}</p>
+          <button
+            type="button"
+            class="tv-watch"
+            data-tv-watch="${item.name}"
+          >
+            🔒 Subscribe to Watch
+          </button>
+        </article>
+      `).join("");
   }
 
-  renderCatalogue();
-}
-   
+  function renderCatalogue() {
+    const channelGrid = $tv("bwTVChannelGrid");
+    const showGrid = $tv("bwTVShowGrid");
+    const movieGrid = $tv("bwTVMovieGrid");
+    const sportsGrid = $tv("bwTVSportsGrid");
+
+    if (channelGrid) channelGrid.innerHTML = createCards(channels);
+    if (showGrid) showGrid.innerHTML = createCards(shows);
+    if (movieGrid) movieGrid.innerHTML = createCards(movies);
+    if (sportsGrid) sportsGrid.innerHTML = createCards(sports);
+  }
+
+  // Navigate between TV pages.
+  function openPage(page) {
+    const allowedPages = [
+      "home",
+      "live",
+      "shows",
+      "movies",
+      "sports",
+      "subscription"
+    ];
+
+    if (!allowedPages.includes(page)) return;
+
+    currentPage = page;
+
     const pageNames = {
       home: "Home",
       live: "Live",
       shows: "Shows",
+      movies: "Movies",
+      sports: "Sports",
       subscription: "Subscription"
     };
+
+    Object.values(pageNames).forEach(name => {
+      $tv("bwTV" + name)?.classList.add("tv-hidden");
+    });
+
+    $tv("bwTVPlayer")?.classList.add("tv-hidden");
 
     $tv("bwTV" + pageNames[page])?.classList.remove("tv-hidden");
 
@@ -1735,49 +1739,107 @@ function openPage(page) {
       );
     });
 
-    $tv("bwTVSearch").style.display =
-      page === "live" || page === "shows" ? "block" : "none";
+    const search = $tv("bwTVSearch");
 
-    $tv("bwTVSubscriptionStatus").textContent =
-      subscriptionActive
-        ? "Your subscription has been verified."
-        : "No verified active subscription found.";
+    if (search) {
+      search.style.display =
+        ["live", "shows", "movies", "sports"].includes(page)
+          ? "block"
+          : "none";
+    }
+
+    const status = $tv("bwTVSubscriptionStatus");
+
+    if (status) {
+      status.textContent =
+        "No active TV subscription has been verified yet.";
+    }
 
     renderCatalogue();
   }
-  
-function renderCatalogue() {
-  const query = $tv("bwTVSearch").value.toLowerCase();
 
-  function createCards(items) {
-    return items
-      .filter(item =>
-        (item.name + " " + item.category)
-          .toLowerCase()
-          .includes(query)
-      )
-      .map(item => `
-        <div class="tv-card">
-          <div class="tv-poster">${item.icon}</div>
-          <h3>${item.name}</h3>
-          <p>${item.category}</p>
-          <button class="tv-watch" type="button"
-            onclick="alert('Please subscribe to BiGGER WIN TV to unlock this content.')">
-            🔒 Subscribe to Watch
-          </button>
-        </div>
-      `).join("");
-  }
+  // TV navigation buttons.
+  tv.querySelectorAll("[data-tv-tab]").forEach(button => {
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      openPage(this.dataset.tvTab);
+    });
+  });
 
-  $tv("bwTVChannelGrid").innerHTML = createCards(channels);
-  $tv("bwTVShowGrid").innerHTML = createCards(shows);
+  // Catalogue search.
+  $tv("bwTVSearch")?.addEventListener("input", renderCatalogue);
 
-  const movieGrid = $tv("bwTVMovieGrid");
-  if (movieGrid) movieGrid.innerHTML = createCards(movies);
+  // Catalogue watch buttons.
+  tv.addEventListener("click", function (event) {
+    const watchButton = event.target.closest("[data-tv-watch]");
+    if (!watchButton) return;
 
-  const sportsGrid = $tv("bwTVSportsGrid");
-  if (sportsGrid) sportsGrid.innerHTML = createCards(sports);
-   }
+    const title = watchButton.dataset.tvWatch;
+
+    if ($tv("bwTVPlayerTitle")) {
+      $tv("bwTVPlayerTitle").textContent = title;
+    }
+
+    alert(
+      title +
+      "\\n\\nA verified TV subscription and authorized content provider are required before streaming can begin."
+    );
+  });
+
+  // Back to dashboard.
+  $tv("bwTVBack")?.addEventListener("click", function () {
+    tv.classList.add("hidden");
+    dashboard?.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Player back button.
+  $tv("bwTVPlayerBack")?.addEventListener("click", function () {
+    openPage(currentPage);
+  });
+
+  // Subscription button.
+  $tv("bwTVSubscribe")?.addEventListener("click", function () {
+    alert(
+      "BiGGER WIN TV subscription plans will be available after verified provider and payment integrations are completed."
+    );
+  });
+
+  // Country availability checker.
+  $tv("bwTVCheckCountry")?.addEventListener("click", function () {
+    const countryInput = $tv("bwTVCountry");
+    const result = $tv("bwTVCountryResult");
+
+    if (!countryInput || !result) return;
+
+    const country = countryInput.value.trim();
+
+    if (!country) {
+      result.textContent = "Please enter or select your country.";
+      return;
+    }
+
+    result.textContent =
+      "Thank you! " + country +
+      " has been submitted for BiGGER WIN TV country coverage checking. " +
+      "Actual channels, packages and availability depend on verified providers.";
+  });
+
+  // Open BiGGER WIN TV from the dashboard.
+  window.openBiGGERWINTV = function () {
+    dashboard?.classList.add("hidden");
+    tv.classList.remove("hidden");
+    openPage("home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Initial TV setup.
+  renderCatalogue();
+  openPage("home");
+
+  console.log("BiGGER WIN TV initialized successfully.");
+
+})();
    
   // MOBILE TV NAVIGATION CONNECTION
 

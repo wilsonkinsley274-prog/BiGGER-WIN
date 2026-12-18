@@ -25,8 +25,12 @@ body {
   display: none !important;
 }
 
-#dashboard.hidden {
-  display: none !important;
+#dashboard {
+  display: none;
+}
+
+#dashboard:not(.hidden) {
+  display: block;
 }
 
 button {

@@ -1758,14 +1758,6 @@ console.log("BiGGER WIN authentication and dashboard initialized.");
     renderCatalogue();
   }
 
-  // TV navigation buttons.
-  tv.querySelectorAll("[data-tv-tab]").forEach(button => {
-    button.addEventListener("click", function (event) {
-      event.preventDefault();
-      openPage(this.dataset.tvTab);
-    });
-  });
-
   // Catalogue search.
   $tv("bwTVSearch")?.addEventListener("input", renderCatalogue);
 
@@ -1825,22 +1817,7 @@ console.log("BiGGER WIN authentication and dashboard initialized.");
       "Actual channels, packages and availability depend on verified providers.";
   });
 
-  // Open BiGGER WIN TV from the dashboard.
-  window.openBiGGERWINTV = function () {
-    dashboard?.classList.add("hidden");
-    tv.classList.remove("hidden");
-    openPage("home");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // Initial TV setup.
-  renderCatalogue();
-  openPage("home");
-
-  console.log("BiGGER WIN TV initialized successfully.");
-
-})();
-   
+  
   // MOBILE TV NAVIGATION CONNECTION
 
   document.querySelectorAll("#bwTVArea [data-tv-tab]")

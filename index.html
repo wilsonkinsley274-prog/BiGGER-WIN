@@ -1051,6 +1051,25 @@ if (!window.supabase) {
   showMessage("Supabase library failed to load. Please refresh the page.", "error");
   throw new Error("Supabase library unavailable.");
 }
+ 
+// 6. OPEN DASHBOARD IN THIS SAME HTML PAGE
+function openDashboard(session) {
+  if (!session?.user) return;
+
+  dashboardOpened = true;
+
+  authArea.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+
+  $("welcomeTitle").textContent = "Welcome to BiGGER WIN!";
+
+  updateLocalCurrency();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "instant"
+  });
+}  
 supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
     storage: authStorage,

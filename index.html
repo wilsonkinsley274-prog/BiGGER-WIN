@@ -902,9 +902,7 @@ button {
       <span class="pill">🌍 Worldwide platform</span>
       <span class="pill" id="userCurrency">Currency: detecting…</span>
     </div>
-  </div>
 
-</div>
   </section>
     <!-- BIGGER WIN DASHBOARD -->
 <section id="dashboard" class="hidden">
@@ -938,7 +936,6 @@ button {
       <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
       <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
     </div>
-
 <section id="serviceView" class="hidden" aria-live="polite"></section>
      <div class="mini-footer">
   © 2026 BiGGER WIN · Play, Create, Connect and Win!
@@ -956,99 +953,7 @@ button {
   <span>👑</span>
   <span>🤖</span>
 </button>
-
-<!-- BIGGER WIN TV -->
-
-<div id="bwTVArea" class="hidden">
-
-  <div class="tv-header">
-    <div class="tv-brand">📺 BiGGER WIN TV</div>
-    <button class="tv-back" id="bwTVBack">
-      ← Dashboard
-    </button>
-  </div>
-
-  <div class="tv-hero">
-    <h1>Your World of Entertainment</h1>
-    <p>Live Television. Shows. Entertainment.</p>
-    <strong>Premium Membership Required</strong>
-  </div>
-
-
-<div class="tv-navigation">
-   
-<button data-tv-tab="movies">Movies</button>
-<button data-tv-tab="sports">Sports TV</button>
-  <button type="button"
-    class="active"
-    data-tv-tab="home">
-    🏠 Home
-  </button>
-
-  <button type="button"
-    data-tv-tab="live">
-    📡 Live TV
-  </button>
-
-  <button type="button"
-    data-tv-tab="shows">
-    🎬 TV Shows
-  </button>
-
-  <button type="button"
-    data-tv-tab="subscription">
-    ⭐ Subscription
-  </button>
-
-</div>
-   
-  <input
-    id="bwTVSearch"
-    class="tv-search"
-    type="search"
-    placeholder="Search TV channels and shows..."
-  >
-
-  <div id="bwTVHome" class="tv-page">
-    <h2>Welcome to BiGGER WIN TV</h2>
-    <p>Choose your entertainment category.</p>
-
-    <div class="tv-grid">
-      <div class="tv-card">
-        <div class="tv-poster">📡</div>
-        <h3>Live Television</h3>
-        <p>Explore available live channels.</p>
-        <button class="tv-watch" data-tv-tab="live">
-          Explore Channels
-        </button>
-      </div>
-
-      <div class="tv-card">
-        <div class="tv-poster">🎬</div>
-        <h3>TV Shows</h3>
-        <p>Discover series and episodes.</p>
-        <button class="tv-watch" data-tv-tab="shows">
-          Explore Shows
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="bwTVLive" class="tv-page tv-hidden">
-    <h2>📡 Live TV Channels</h2>
-    <div id="bwTVChannelGrid" class="tv-grid"></div>
-  </div>
-
-<div id="bwTVMovies" class="tv-page tv-hidden">
-  <h2>🎬 Movies</h2>
-  <div id="bwTVMovieGrid" class="tv-grid"></div>
-</div>
-
-<div id="bwTVSports" class="tv-page tv-hidden">
-  <h2>🏆 Sports TV</h2>
-  <div id="bwTVSportsGrid" class="tv-grid"></div>
-</div>
-                                                                          
+<div                                                     
 </section>
 
 <script>
@@ -1155,25 +1060,6 @@ supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   }
 });
 
-
-// 6. OPEN DASHBOARD IN THIS SAME HTML PAGE
-function openDashboard(session) {
-  if (!session?.user) return;
-
-  dashboardOpened = true;
-
-  authArea.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-
-  $("welcomeTitle").textContent = "Welcome to BiGGER WIN!";
-
-  updateLocalCurrency();
-
-  window.scrollTo({
-    top: 0,
-    behavior: "instant"
-  });
-}
 // 7. LOGIN / SIGNUP
 authForm.addEventListener("submit", async event => {
   event.preventDefault();

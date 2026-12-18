@@ -912,13 +912,13 @@ button {
     </div>
   </div>
 
-  <div class="hero-mascot" aria-label="BiGGER WIN mascot">
-    <span class="mascot-crown">👑</span>
-    <span class="mascot-face">🤖</span>
-    <span class="mascot-trophy">🏆</span>
-    </div>
-     <section id="dashboard" class="hidden">
-   </section>
+</div>
+</section>
+
+<!-- BIGGER WIN DASHBOARD -->
+<section id="dashboard" class="hidden">
+
+<header class="topbar">
     
     </section>
 
@@ -1289,17 +1289,25 @@ supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   }
 });
 
+
 // 6. OPEN DASHBOARD IN THIS SAME HTML PAGE
 function openDashboard(session) {
-  if (dashboardOpened) return;
+  if (!session?.user) return;
+
   dashboardOpened = true;
+
   authArea.classList.add("hidden");
   dashboard.classList.remove("hidden");
-  const email = session?.user?.email || "";
-  $("welcomeTitle").textContent = email ? "Welcome to BiGGER WIN!" : "Welcome to BiGGER WIN!";
+
+  $("welcomeTitle").textContent = "Welcome to BiGGER WIN!";
+
   updateLocalCurrency();
-  window.scrollTo({top: 0, behavior: "instant"});
-}
+
+  window.scrollTo({
+    top: 0,
+    behavior: "instant"
+  });
+   }
 
 // 7. LOGIN / SIGNUP
 authForm.addEventListener("submit", async event => {

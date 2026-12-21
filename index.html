@@ -192,105 +192,278 @@
   font-size: 14px;
   font-weight: bold;
      }
-   
+  
+/* PREMIUM BIGGER WIN LOGIN DESIGN */
+
+#authArea {
+  min-height: 100vh;
+  padding: 25px 16px;
+  background:
+    radial-gradient(circle at top left, #e0f8e9, transparent 45%),
+    linear-gradient(135deg, #ffffff, #fff8e7, #eafff1);
+}
+
+.auth-container {
+  max-width: 440px;
+  margin: auto;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #f7df91, #d6a52a);
+  color: #ffffff;
+  font-size: 39px;
+  box-shadow: 0 9px 25px #d6a52a55;
+}
+
+.brand h1 {
+  font-size: 31px;
+  font-weight: 900;
+  color: #126b40;
+  letter-spacing: 1px;
+  margin-top: 15px;
+}
+
+.brand h1 span {
+  color: #d6a52a;
+}
+
+.brand p {
+  color: #52715e;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.card {
+  background: rgba(255,255,255,.96);
+  border: 1px solid #e8e4d5;
+  border-radius: 23px;
+  padding: 27px 23px;
+  box-shadow: 0 15px 40px #174b3015;
+}
+
+.tabs {
+  background: #f0f8f2;
+  padding: 5px;
+  border-radius: 13px;
+  gap: 7px;
+}
+
+.tabs button {
+  border: 0;
+  border-radius: 10px;
+  color: #286344;
+}
+
+.tabs button.active {
+  background: linear-gradient(135deg, #16844d, #075d35);
+  color: white;
+  box-shadow: 0 4px 12px #16844d35;
+}
+
+.card h2 {
+  color: #145b39;
+  font-size: 23px;
+}
+
+.subtitle {
+  color: #748078;
+  line-height: 1.6;
+}
+
+.field label {
+  color: #315a42;
+}
+
+.field input {
+  border: 1px solid #dce9df;
+  border-radius: 12px;
+  background: #fbfefb;
+  padding: 15px;
+}
+
+.field input:focus {
+  border-color: #16844d;
+  box-shadow: 0 0 0 3px #16844d18;
+}
+
+.main-btn {
+  background: linear-gradient(135deg, #16844d, #075d35);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 16px #16844d30;
+  letter-spacing: .5px;
+}
+
+.main-btn:hover {
+  background: linear-gradient(135deg, #075d35, #034727);
+}
+
+.toggle-password {
+  color: #16844d;
+}
+
+.form-back {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.form-back a,
+.options a {
+  color: #16844d;
+}
+
+.footer {
+  color: #718077;
+  margin-top: 22px;
+}
+
+.footer span {
+  color: #d6a52a;
+}
+
+@media(max-width:380px) {
+  .card {
+    padding: 22px 17px;
+  }
+
+  .brand h1 {
+    font-size: 27px;
+  }
+}
+ 
  </style>
  </head>
  <body>
 
-  <!-- LOGIN AREA: authentication stays on this page -->
-  <section id="authArea">
+<!-- NEW PREMIUM BIGGER WIN LOGIN AREA -->
+<section id="authArea">
   <div class="auth-container">
+
     <div class="brand">
-      <div class="logo">👑 BiGGER WIN</div>
+      <div class="logo">👑</div>
       <h1>BiGGER <span>WIN</span></h1>
-      <p>Play, Create, Connect and Win!</p>
+      <p>Play. Create. Connect. Win.</p>
     </div>
+
     <div class="card">
+
       <div class="tabs" id="tabs">
         <button id="loginTab" class="active" type="button">LOGIN</button>
         <button id="signupTab" type="button">SIGN UP</button>
       </div>
-      <div id="messageBox" class="message" role="status" aria-live="polite"></div>
+
+      <div id="messageBox" class="message"
+        role="status" aria-live="polite"></div>
+
       <form id="authForm">
         <h2 id="formTitle">Welcome Back!</h2>
-        <p class="subtitle" id="formSubtitle">Login to continue your BiGGER WIN journey.</p>
+        <p class="subtitle" id="formSubtitle">
+          Sign in to access your BiGGER WIN account.
+        </p>
+
         <div class="field hidden" id="nameGroup">
           <label for="fullName">Full Name</label>
-          <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name">
+          <input id="fullName" type="text"
+            placeholder="Enter your full name"
+            autocomplete="name">
         </div>
+
         <div class="field">
           <label for="email">Email Address</label>
-          <input id="email" type="email" placeholder="Enter your email address" autocomplete="email" required>
+          <input id="email" type="email"
+            placeholder="Enter your email address"
+            autocomplete="email" required>
         </div>
+
         <div class="field">
           <label for="password">Password</label>
           <div class="password-wrap">
-            <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-            <button type="button" class="toggle-password" id="togglePassword">Show</button>
+            <input id="password" type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password" required>
+            <button type="button"
+              class="toggle-password" id="togglePassword">Show</button>
           </div>
         </div>
+
         <div class="options" id="loginOptions">
-          <label class="remember"><input type="checkbox" id="rememberMe" checked> Remember me</label>
+          <label class="remember">
+            <input type="checkbox" id="rememberMe" checked>
+            Remember me
+          </label>
           <a href="#" id="forgotPassword">Forgot Password?</a>
         </div>
-        <button class="main-btn" id="submitBtn" type="submit">LOGIN</button>
+
+        <button class="main-btn" id="submitBtn" type="submit">
+          LOGIN
+        </button>
       </form>
+
       <form id="forgotForm" class="hidden">
         <h2>Reset Password</h2>
-        <p class="subtitle">Enter your registered email address. We will send you a password reset link.</p>
+        <p class="subtitle">
+          Enter your registered email address.
+          We will send you a password reset link.
+        </p>
+
         <div class="field">
           <label for="resetEmail">Email Address</label>
-          <input id="resetEmail" type="email" placeholder="Enter your registered email" required>
+          <input id="resetEmail" type="email"
+            placeholder="Enter your registered email" required>
         </div>
-        <button class="main-btn" type="submit" id="sendResetBtn">SEND RESET LINK</button>
-        <p style="text-align:center;margin-top:18px;font-size:13px"><a href="#" id="backToLogin">Back to Login</a></p>
+
+        <button class="main-btn" type="submit" id="sendResetBtn">
+          SEND RESET LINK
+        </button>
+
+        <p class="form-back">
+          <a href="#" id="backToLogin">Back to Login</a>
+        </p>
       </form>
+
       <form id="newPasswordForm" class="hidden">
         <h2>Create New Password</h2>
-        <p class="subtitle">Enter and confirm your new password.</p>
-        <div class="field"><label for="newPassword">New Password</label><input id="newPassword" type="password" placeholder="Enter new password" minlength="8" required></div>
-        <div class="field"><label for="confirmPassword">Confirm Password</label><input id="confirmPassword" type="password" placeholder="Confirm new password" minlength="8" required></div>
-        <button class="main-btn" type="submit">UPDATE PASSWORD</button>
+        <p class="subtitle">
+          Enter and confirm your new password.
+        </p>
+
+        <div class="field">
+          <label for="newPassword">New Password</label>
+          <input id="newPassword" type="password"
+            placeholder="Enter new password"
+            minlength="8" required>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" type="password"
+            placeholder="Confirm new password"
+            minlength="8" required>
+        </div>
+
+        <button class="main-btn" type="submit">
+          UPDATE PASSWORD
+        </button>
       </form>
+
     </div>
+
     <div class="footer">
-    © 2026 <span>BiGGER WIN</span>. All rights reserved.</div>
-  </div>
-     
-</div>
-</section>
-
- <header class="topbar">
-  <div class="brand-small">
-    👑 BiGGER <span>WIN</span>
-  </div>
-
-  <div class="top-actions">
-    <span class="pill" id="currencyLabel">
-      Local currency: detecting…
-    </span>
-
-    <button
-      class="logout"
-      id="logoutBtn"
-      type="button">
-      🚪 LOG OUT
-    </button>
-   </div>
-  </header>
-  <section class="hero">
-   <div class="hero-copy">
-     <h1 id="welcomeTitle">Welcome to BiGGER WIN!</h1>
-    <p>
-      Play, Create, Connect and Win!
-      Your entertainment, everyday services,
-      games and creator community in one place.
-    </p>
-    <div class="hero-meta">
-      <span class="pill">🌍 Worldwide platform</span>
-      <span class="pill" id="userCurrency">Currency: detecting…</span>
+      © 2026 BiGGER WIN. All rights reserved.
     </div>
-  </section>
+
+  </div>
+</section>
     <!-- BIGGER WIN DASHBOARD -->
 <section id="dashboard" class="hidden">
 

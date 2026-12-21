@@ -588,7 +588,16 @@
   <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
   <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
 </div>
+<button class="tile"
+  onclick="openSupportCentre()">
 
+  <span class="emoji">🎧</span>
+
+  <strong>Help & Support</strong>
+
+  <small>Ask questions and get assistance</small>
+
+</button>
 <section id="serviceView" class="hidden" aria-live="polite"></section>
 
 <div class="mini-footer">
@@ -597,6 +606,44 @@
 
 </main>
 </section>
+
+<!-- BIGGER WIN HELP & SUPPORT -->
+<section id="supportCentre" class="hidden">
+
+  <div class="support-header">
+    <h2>🎧 BiGGER WIN Help & Support</h2>
+    <p>We're here to help you!</p>
+    <button onclick="closeSupportCentre()">
+      ← Back to Dashboard
+    </button>
+  </div>
+
+  <div class="support-card">
+    <h3>👋 How can we help you?</h3>
+    <p>Send us your questions about BiGGER WIN.</p>
+
+    <form id="supportForm">
+      <label>Your name</label>
+      <input id="supportName" type="text"
+        placeholder="Enter your name" required>
+
+      <label>Your email</label>
+      <input id="supportEmail" type="email"
+        placeholder="Enter your email" required>
+
+      <label>Your question</label>
+      <textarea id="supportQuestion"
+        placeholder="Type your question here..."
+        rows="5" required></textarea>
+
+      <button type="submit">📨 Send Question</button>
+    </form>
+
+    <p id="supportMessage"></p>
+  </div>
+
+</section>
+<!-- END HELP & SUPPORT -->
 
 <script>
 "use strict";
@@ -1345,6 +1392,30 @@ function changeBiGGERWINCurrency(code) {
   }
           }
   
+
+// BIGGER WIN SUPPORT NAVIGATION
+
+function openSupportCentre() {
+  document.getElementById("dashboard")
+    .classList.add("hidden");
+
+  document.getElementById("supportCentre")
+    .classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+}
+
+function closeSupportCentre() {
+  document.getElementById("supportCentre")
+    .classList.add("hidden");
+
+  document.getElementById("dashboard")
+    .classList.remove("hidden");
+
+  window.scrollTo(0, 0);
+}
+
+// END SUPPORT NAVIGATION
   
 // START
 restoreSession();

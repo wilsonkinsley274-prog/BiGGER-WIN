@@ -7,802 +7,190 @@
 <title>BiGGER WIN | Play, Create, Connect and Win</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-/* ==================================
-   BiGGER WIN — COMPLETE DESIGN
-================================== */
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f5fff8;
-  color: #183b2b;
- }
-.hidden {
-  display: none !important;
-}
-   
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-/* AUTHENTICATION */
-
-#authArea {
-  min-height: 100vh;
-  padding: 25px 15px;
-  background: linear-gradient(135deg, #e9fff1, #edf4ff, #fff4e8);
-}
-
-.auth-container {
-  width: 100%;
-  max-width: 440px;
-  margin: 35px auto;
-}
-
-.brand {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.brand .logo {
-  font-size: 27px;
-  font-weight: 1000;
-  color: #b88916;
-}
-
-.brand h1 {
-  font-size: 35px;
-  font-weight: 1000;
-  color: #075b35;
-  margin: 10px 0;
-}
-
-.brand h1 span,
-.brand p span {
-  color: #d6a52a;
-}
-
-.brand p {
-  color: #52685b;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 22px;
-  box-shadow: 0 10px 35px #123b2520;
-  border: 1px solid #dcefe2;
-}
-
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.tabs button {
-  flex: 1;
-  padding: 13px;
-  border: 0;
-  border-radius: 12px;
-  background: #eaf5ed;
-  color: #17613b;
-  font-weight: 900;
-}
-
-.tabs button.active {
-  background: linear-gradient(135deg, #08763c, #0caa5b);
-  color: white;
-}
-
-.card h2 {
-  color: #075b35;
-}
-
-.subtitle {
-  color: #66766b;
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.field {
-  margin: 18px 0;
-}
-
-.field label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 700;
-  color: #244a34;
-}
-
-.field input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #cbded0;
-  border-radius: 11px;
-  font-size: 15px;
-  outline: none;
-}
-
-.field input:focus {
-  border-color: #0a9850;
-  box-shadow: 0 0 0 3px #0a985018;
-}
-
-.password-wrap {
-  display: flex;
-  gap: 7px;
-}
-
-.password-wrap input {
-  flex: 1;
-  min-width: 0;
-}
-
-.toggle-password {
-  border: 0;
-  border-radius: 10px;
-  padding: 0 12px;
-  background: #e8f5ec;
-  color: #08763c;
-  font-weight: 800;
-}
-
-.options {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 13px;
-}
-
-.options a,
-#backToLogin {
-  color: #08763c;
-  font-weight: 700;
-}
-
-.main-btn {
-  width: 100%;
-  margin-top: 20px;
-  padding: 15px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #08763c, #0aaa59);
-  color: white;
-  font-size: 15px;
-  font-weight: 900;
-  box-shadow: 0 6px 15px #08763c30;
-}
-
-.main-btn:disabled {
-  opacity: .6;
-}
-
-.message {
-  margin: 10px 0;
-  font-size: 13px;
-}
-
-.message.error {
-  color: #c62828;
-}
-
-.message.success {
-  color: #08763c;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 25px;
-  color: #637568;
-  font-size: 12px;
-}
-
-/* DASHBOARD BACKGROUND */
+/* ===== BiGGER WIN PREMIUM DASHBOARD ===== */
 
 #dashboard {
   min-height: 100vh;
-  padding: 15px;
-  border-radius: 20px;
-  background:
-    radial-gradient(circle at 10% 10%, #e0ffe9, transparent 35%),
-    radial-gradient(circle at 90% 25%, #f0e8ff, transparent 35%),
-    linear-gradient(135deg, #f7fff9, #f1f6ff, #fff9ed);
-  color: #183b2b;
+  background: linear-gradient(
+    135deg,
+    #e7fff1,
+    #edf5ff,
+    #f7edff,
+    #fff4e8
+  );
 }
 
 .dashboard-wrap {
-  max-width: 1150px;
+  max-width: 1250px;
   margin: auto;
+  padding: 24px 16px 55px;
 }
 
-/* TOP NAVIGATION */
-
 .topbar {
-  max-width: 1150px;
-  margin: 0 auto 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 13px 17px;
-  background: white;
-  border: 1px solid #e2eadf;
-  border-radius: 17px;
-  box-shadow: 0 5px 18px #153c2510;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 4px 18px #075b3b12;
+  border-bottom: 2px solid #e5c36a;
 }
 
 .brand-small {
-  font-size: 22px;
+  color: #087443;
+  font-size: 23px;
   font-weight: 1000;
-  color: #075b35;
 }
-
-.brand-small span {
-  color: #d5a126;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.pill {
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 30px;
-  background: #eaf8ef;
-  color: #08763c;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.logout {
-  padding: 10px 15px;
-  border: 0;
-  border-radius: 10px;
-  background: #fff0ed;
-  color: #c33b2e;
-  font-weight: 900;
-}
-
-/* WELCOME HERO */
 
 .hero {
   position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  background: linear-gradient(120deg, #064b2d, #12834a, #07552f);
-  border: 2px solid #e1b53c;
-  border-radius: 26px;
-  padding: 28px 24px;
-  margin-bottom: 25px;
+  border: 2px solid #e2c36c;
+  border-radius: 25px;
+  padding: 30px 24px;
+  background: linear-gradient(
+    120deg,
+    #075b3b,
+    #12834a,
+    #c69a28
+  );
   color: white;
-  box-shadow: 0 12px 30px #00000025;
-}
-
-.hero-copy {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  z-index: 1;
+  box-shadow: 0 12px 30px #075b3b30;
 }
 
 .hero h1 {
-  font-size: clamp(24px, 4vw, 36px);
+  font-size: clamp(25px, 5vw, 36px);
   font-weight: 1000;
-  color: #fff;
-  margin: 0 0 12px;
-  text-shadow: 2px 3px 5px #0008;
+  color: white;
+  text-shadow: 2px 3px 5px #0005;
 }
 
 .hero p {
-  color: #e5f7eb;
-  line-height: 1.7;
-  font-size: 14px;
+  color: #fff8df;
+  margin-top: 10px;
+  max-width: 650px;
 }
 
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 15px;
-}
-
-.hero-meta .pill {
+.hero .pill {
   background: #ffffff20;
-  border: 1px solid #ffffff45;
+  border-color: #ffffff55;
   color: white;
 }
 
-/* MAIN MASCOT */
-
-.hero-mascot {
-  width: 155px;
-  min-width: 125px;
-  height: 155px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff9d9, #e6b83e);
-  border: 5px solid #ffe08a;
-  box-shadow: 0 0 25px #ffdc6c80;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(3deg);
-}
-
-.mascot-crown {
-  font-size: 34px;
-  line-height: 1;
-}
-
-.mascot-face {
-  font-size: 65px;
-  line-height: 1.1;
-}
-
-.mascot-trophy {
-  font-size: 27px;
-}
-
-/* SECTION HEADINGS */
-
 .section-title {
-  font-size: 21px;
-  font-weight: 1000;
-  color: #075b35;
-  border-left: 5px solid #d6a52a;
-  padding-left: 12px;
-  margin: 28px 0 15px;
+  color: #075b3b;
+  font-size: 20px;
+  font-weight: 900;
+  margin-top: 30px;
 }
-
-/* SERVICE CARDS */
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 14px;
+  gap: 15px;
 }
 
 .tile {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(145deg, #ffffff, #edf8f0);
-  border: 1.5px solid #d8e9dc;
+  min-height: 145px;
+  padding: 17px;
+  border: 1px solid #ffffff;
   border-radius: 19px;
-  padding: 18px;
-  min-height: 140px;
-  text-align: left;
-  box-shadow: 0 6px 17px #153c2512;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  background: linear-gradient(145deg,#ffffff,#f0fff5);
+  box-shadow: 0 6px 18px #075b3b12;
   transition: transform .2s, box-shadow .2s;
 }
 
 .tile:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px #153c2520;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #075b3b25;
+  border-color: #d6a52a;
 }
 
 .tile .emoji {
-  width: 47px;
-  height: 47px;
-  border-radius: 14px;
-  background: #e2f8e9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 29px;
+  font-size: 34px;
+  filter: drop-shadow(2px 3px 3px #0002);
 }
 
 .tile strong {
-  color: #075b35;
-  font-size: 14px;
-  font-weight: 1000;
+  color: #075b3b;
+  font-size: 15px;
+  font-weight: 900;
 }
 
 .tile small {
-  color: #637568;
-  font-size: 11px;
-  line-height: 1.5;
+  color: #66756b;
+  font-size: 12px;
 }
-
-/* INDIVIDUAL CARD COLORS */
-
-.tile:nth-child(4n+1) .emoji {
-  background: #e1f7e8;
-}
-
-.tile:nth-child(4n+2) .emoji {
-  background: #fff0d9;
-}
-
-.tile:nth-child(4n+3) .emoji {
-  background: #e8e5ff;
-}
-
-.tile:nth-child(4n+4) .emoji {
-  background: #e1f1ff;
-}
-
-/* SERVICE DETAILS */
 
 .panel {
-  margin-top: 20px;
-  padding: 22px;
-  border: 1px solid #dcece0;
-  border-radius: 19px;
   background: white;
-  box-shadow: 0 6px 20px #153c2510;
+  border: 1px solid #e5d49c;
+  border-radius: 20px;
+  padding: 23px;
+  box-shadow: 0 8px 22px #075b3b10;
 }
 
 .panel h3 {
-  color: #075b35;
-}
-
-.panel p {
-  color: #56695c;
-  line-height: 1.7;
-}
-
-.notice {
-  padding: 14px;
-  border-radius: 12px;
-  background: #fff5dc;
-  border-left: 4px solid #d6a52a;
-  color: #70531a;
-  line-height: 1.6;
-  font-size: 13px;
-}
-
-.status {
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 20px;
-  background: #eee8ff;
-  color: #6941a5;
-  font-size: 11px;
-  font-weight: 900;
+  color: #087443;
+  font-size: 23px;
 }
 
 .back-btn {
-  margin: 20px 0 0;
-  padding: 11px 15px;
-  background: #e8f5ec;
-  color: #08763c;
+  background: #087443;
+  color: white;
   border: 0;
-  border-radius: 10px;
-  font-weight: 800;
-}
-
-/* FLOATING MASCOT ASSISTANT */
-
-.floating-mascot {
-  position: fixed;
-  right: 17px;
-  bottom: 20px;
-  z-index: 1000;
-  width: 76px;
-  height: 76px;
-  border: 3px solid #e5b83e;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #fff5cf, #f4ce65);
-  box-shadow: 0 5px 20px #0003;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-}
-
-.floating-mascot span:first-child {
-  font-size: 14px;
-  line-height: 1;
-}
-
-.floating-mascot span:last-child {
-  font-size: 34px;
-  line-height: 1.1;
-}
-
-.floating-mascot:active {
-  transform: scale(.94);
-}
-
-/* FOOTER */
-
-.mini-footer {
-  padding: 28px 10px 90px;
-  text-align: center;
-  color: #718477;
-  font-size: 12px;
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-  #dashboard {
-    padding: 10px;
-  }
-
-  .hero {
-    padding: 20px 15px;
-    gap: 8px;
-  }
-
-  .hero-mascot {
-    width: 112px;
-    min-width: 112px;
-    height: 112px;
-  }
-
-  .mascot-crown {
-    font-size: 24px;
-  }
-
-  .mascot-face {
-    font-size: 47px;
-  }
-
-  .mascot-trophy {
-    font-size: 20px;
-  }
-
-  .hero h1 {
-    font-size: 23px;
-  }
-
-  .hero p {
-    font-size: 12px;
-  }
-
-  .section-title {
-    font-size: 18px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .tile {
-    min-height: 132px;
-    padding: 13px;
-  }
-
-  .tile strong {
-    font-size: 13px;
-  }
-
-  .topbar {
-    padding: 12px;
-  }
-
-  .brand-small {
-    font-size: 19px;
-  }
-}
-
-@media (max-width: 360px) {
-  .hero-mascot {
-    width: 88px;
-    min-width: 88px;
-    height: 88px;
-  }
-
-  .mascot-face {
-    font-size: 38px;
-  }
-
-  .hero h1 {
-    font-size: 20px;
-  }
-  }
- 
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logout {
-  background: linear-gradient(135deg, #d99c20, #f5cb55);
-  color: #26351d;
-  border: 2px solid #bd8a19;
   border-radius: 12px;
-  padding: 11px 17px;
-  font-weight: 1000;
-  font-size: 12px;
-  box-shadow: 0 4px 10px #0002;
-}
-
-.logout:active {
-  transform: scale(.96);
-}
-
-.logout:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-@media (max-width: 480px) {
-  .topbar {
-    align-items: flex-start;
-  }
-
-  .top-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-     }
-
-/* BIGGER WIN TV */
-
-#bwTVArea {
-  min-height: 100vh;
-  padding: 18px;
-  background: linear-gradient(135deg, #e7fff1, #edf5ff, #fff4e8);
-  color: #173b2c;
-  font-family: Arial, sans-serif;
-}
-
-#bwTVArea * {
-  box-sizing: border-box;
-}
-
-#bwTVArea .tv-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-#bwTVArea .tv-brand {
-  font-size: 23px;
-  font-weight: 900;
-  color: #167b43;
-}
-
-#bwTVArea button {
-  cursor: pointer;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 16px;
+  padding: 12px 17px;
   font-weight: bold;
 }
 
-#bwTVArea .tv-back {
-  background: #173b2c;
-  color: white;
+.back-btn:hover {
+  background: #064d30;
 }
 
-#bwTVArea .tv-hero {
-  background: linear-gradient(120deg, #12683b, #d6a52d);
-  color: white;
-  padding: 27px 20px;
-  border-radius: 18px;
-  margin-bottom: 22px;
+.status {
+  background: #fff3cf;
+  color: #805d08;
+  padding: 8px 12px;
 }
 
-#bwTVArea .tv-hero h1 {
-  font-size: 29px;
-  margin: 0 0 10px;
+.notice {
+  background: #f0fff5;
+  border-color: #b9e7c8;
+  color: #145b35;
 }
 
-#bwTVArea .tv-navigation {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 18px 0;
+.mini-footer {
+  background: #075b3b;
+  color: #ffe29a;
+  padding: 17px;
+  border-radius: 15px;
 }
 
-#bwTVArea .tv-navigation button {
-  background: white;
-  color: #17643a;
-  border: 1px solid #c7dfcf;
-}
+@media(max-width:600px) {
+  .dashboard-wrap {
+    padding: 15px 11px 35px;
+  }
 
-#bwTVArea .tv-navigation button.active {
-  background: #167b43;
-  color: white;
-}
+  .hero {
+    padding: 23px 17px;
+  }
 
-#bwTVArea .tv-search {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #b8d8c3;
+  .tile {
+    min-height: 130px;
+    padding: 14px;
+  }
+
+  .tile .emoji {
+    font-size: 30px;
+  }
+}
+   
+.feature-item {
+  background: linear-gradient(90deg,#e9fff0,#f5f9ff);
+  border: 1px solid #d8eddf;
   border-radius: 12px;
-  margin-bottom: 20px;
-  font-size: 16px;
-}
-
-#bwTVArea .tv-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 14px;
-}
-
-#bwTVArea .tv-card {
-  background: white;
   padding: 14px;
-  border-radius: 15px;
-  box-shadow: 0 4px 14px rgba(0,0,0,.07);
-}
-
-#bwTVArea .tv-card h3 {
-  margin: 10px 0 5px;
-  font-size: 16px;
-}
-
-#bwTVArea .tv-poster {
-  min-height: 105px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #17643a, #d6a52d);
-  display: grid;
-  place-items: center;
-  font-size: 38px;
-}
-
-#bwTVArea .tv-watch {
-  background: #168447;
-  color: white;
-  width: 100%;
-  margin-top: 10px;
-}
-
-#bwTVArea .tv-lock {
-  background: white;
-  border: 2px solid #d6a52d;
-  padding: 22px;
-  border-radius: 16px;
-  text-align: center;
-  margin-top: 20px;
-}
-
-#bwTVArea .tv-lock button {
-  background: #c4931d;
-  color: white;
-}
-
-#bwTVArea .tv-player {
-  background: #10251b;
-  color: white;
-  border-radius: 15px;
-  min-height: 220px;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  text-align: center;
- }
-
- #bwTVArea .tv-hidden {
-  display: none !important;
+  color: #075b3b;
+  font-size: 14px;
+  font-weight: bold;
      }
    
  </style>
@@ -1274,6 +662,302 @@ $("logoutBtn").addEventListener("click", async () => {
     button.textContent = "LOG OUT";
   }
 });
+
+// ============================================
+// BiGGER WIN PREMIUM SERVICE HUB
+// ============================================
+
+const serviceInfo = {
+  tv: {
+    icon: "📺",
+    title: "TV Subscriptions",
+    description: "Explore television packages and entertainment.",
+    features: [
+      "Browse supported TV providers",
+      "Explore channel packages",
+      "Check subscription prices",
+      "Manage your subscriptions"
+    ],
+    status: "PROVIDER CONNECTION REQUIRED"
+  },
+
+  football: {
+    icon: "⚽",
+    title: "Live Football",
+    description: "Discover football matches and authorized broadcasters.",
+    features: [
+      "Football match information",
+      "Official broadcaster information",
+      "Competition updates",
+      "Match schedules"
+    ],
+    status: "BROADCASTER CONNECTION REQUIRED"
+  },
+
+  scores: {
+    icon: "🏆",
+    title: "Live Scores",
+    description: "Follow football results from around the world.",
+    features: [
+      "Live match scores",
+      "Upcoming fixtures",
+      "League standings",
+      "Match statistics"
+    ],
+    status: "LIVE SPORTS DATA REQUIRED"
+  },
+
+  news: {
+    icon: "📰",
+    title: "Latest News",
+    description: "Stay informed with news from around the world.",
+    features: [
+      "World news",
+      "African news",
+      "Business news",
+      "Sports news",
+      "Technology news"
+    ],
+    status: "NEWS FEED CONNECTION REQUIRED"
+  },
+
+  airtime: {
+    icon: "📱",
+    title: "Buy Airtime",
+    description: "Recharge supported mobile networks.",
+    features: [
+      "Select your country",
+      "Choose mobile network",
+      "Enter phone number",
+      "Choose recharge amount"
+    ],
+    status: "AIRTIME PAYMENT PROVIDER REQUIRED"
+  },
+
+  data: {
+    icon: "📶",
+    title: "Buy Mobile Data",
+    description: "Explore internet bundles for supported networks.",
+    features: [
+      "Select your country",
+      "Choose network",
+      "Explore data bundles",
+      "Check bundle prices"
+    ],
+    status: "DATA PROVIDER REQUIRED"
+  },
+
+  transfer: {
+    icon: "💸",
+    title: "Money Transfer",
+    description: "Explore supported local and international transfers.",
+    features: [
+      "Supported sending countries",
+      "Supported receiving countries",
+      "Transfer fee information",
+      "Transfer tracking"
+    ],
+    status: "LICENSED PAYMENT PARTNER REQUIRED"
+  },
+
+  electricity: {
+    icon: "💡",
+    title: "Electricity / NEPA Bills",
+    description: "Explore electricity bill payment services.",
+    features: [
+      "Select country",
+      "Choose electricity provider",
+      "Choose meter type",
+      "Enter meter information"
+    ],
+    status: "UTILITY PROVIDER REQUIRED"
+  },
+
+  subscriptions: {
+    icon: "📦",
+    title: "Other Subscriptions",
+    description: "Discover useful digital subscriptions.",
+    features: [
+      "Internet subscriptions",
+      "Education subscriptions",
+      "Digital services",
+      "Other supported packages"
+    ],
+    status: "SUBSCRIPTION PROVIDERS REQUIRED"
+  },
+
+  games: {
+    icon: "🎮",
+    title: "Games Hub",
+    description: "Enter your world of games, challenges and entertainment.",
+    features: [
+      "Free-to-play games",
+      "Spin Wheel Demo",
+      "Number Guess",
+      "Tap Challenge",
+      "Popular games catalogue"
+    ],
+    status: "GAME CATALOGUE DEVELOPMENT"
+  },
+
+  crypto: {
+    icon: "₿",
+    title: "Crypto Hub",
+    description: "Explore cryptocurrency markets and learning tools.",
+    features: [
+      "Crypto market information",
+      "Price tracking",
+      "Favourite coins",
+      "Demo trading",
+      "Crypto education"
+    ],
+    status: "MARKET DATA CONNECTION REQUIRED"
+  },
+
+  creator: {
+    icon: "🎬",
+    title: "Creator Rewards",
+    description: "Create content and grow your creator community.",
+    features: [
+      "Creator dashboard",
+      "Content management",
+      "Audience information",
+      "Rewards information",
+      "Payout dashboard"
+    ],
+    status: "CREATOR PROGRAMME DEVELOPMENT"
+  },
+
+  ai: {
+    icon: "🤖",
+    title: "WIN AI",
+    description: "Meet your intelligent BiGGER WIN assistant.",
+    features: [
+      "Ask questions",
+      "Get helpful information",
+      "Writing assistance",
+      "Learning assistance",
+      "AI-powered support"
+    ],
+    status: "AI CONNECTION REQUIRED"
+  },
+
+  chat: {
+    icon: "💬",
+    title: "WIN Chat",
+    description: "Connect and communicate with your community.",
+    features: [
+      "Private messaging",
+      "Group conversations",
+      "Voice messages",
+      "Media sharing",
+      "Notifications"
+    ],
+    status: "CHAT SYSTEM DEVELOPMENT"
+  },
+
+  profile: {
+    icon: "👤",
+    title: "My Profile",
+    description: "Manage your BiGGER WIN account.",
+    features: [
+      "Account information",
+      "Personal details",
+      "Account security",
+      "Notification settings",
+      "Account preferences"
+    ],
+    status: "ACCOUNT CONNECTED"
+  }
+};
+
+// Display individual service pages
+function openService(key) {
+
+  const view = $("serviceView");
+  const info = serviceInfo[key];
+
+  if (!view || !info) return;
+
+  const featureHTML = info.features.map(item =>
+    `<div class="feature-item">✦ ${item}</div>`
+  ).join("");
+
+  view.innerHTML = `
+    <button class="back-btn" id="closeService" type="button">
+      ← Back to Dashboard
+    </button>
+
+    <div class="panel service-panel">
+
+      <div style="font-size:48px;margin-bottom:12px">
+        ${info.icon}
+      </div>
+
+      <h3>${info.title}</h3>
+
+      <p>${info.description}</p>
+
+      <div class="status">
+        ${info.status}
+      </div>
+
+      <h4 style="margin-top:22px;color:#087443">
+        Explore Features
+      </h4>
+
+      <div style="
+        display:grid;
+        gap:11px;
+        margin-top:14px;
+      ">
+        ${featureHTML}
+      </div>
+
+      <div class="notice">
+        Features will become fully available as
+        their approved services, providers and
+        technical integrations are completed.
+      </div>
+
+    </div>
+  `;
+
+  view.classList.remove("hidden");
+
+  $("closeService").addEventListener("click", () => {
+    view.classList.add("hidden");
+    view.innerHTML = "";
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  view.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// Handle all dashboard service buttons
+document.addEventListener("click", event => {
+
+  const button = event.target.closest("[data-service]");
+
+  if (!button) return;
+
+  if (!dashboard.contains(button)) return;
+
+  openService(button.dataset.service);
+
+});
+
+// ============================================
+// END BiGGER WIN SERVICE HUB
+// ============================================
+   
   
 // START
 restoreSession();

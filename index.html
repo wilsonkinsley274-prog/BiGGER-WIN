@@ -514,14 +514,30 @@
 <header class="topbar">
   <div class="brand-small">👑 BiGGER <span>WIN</span></div>
 
-  <div class="top-actions">
-    <span class="pill" id="currencyLabel">
-      Local currency: detecting…
-    </span>
-    <button class="logout" id="logoutBtn" type="button">
-      LOG OUT
-    </button>
-  </div>
+  
+<div class="top-actions">
+
+  <span class="pill" id="currencyLabel">
+    Local currency: detecting…
+  </span>
+
+  <!-- WORLDWIDE CURRENCY SELECTOR -->
+  <select id="currencySelector"
+          onchange="changeBiGGERWINCurrency(this.value)">
+    <option value="NGN">🇳🇬 NGN - Naira</option>
+    <option value="GHS">🇬🇭 GHS - Cedi</option>
+    <option value="XOF">🇹🇬 XOF - CFA Franc</option>
+    <option value="USD">🇺🇸 USD - Dollar</option>
+    <option value="GBP">🇬🇧 GBP - Pound</option>
+    <option value="EUR">🇪🇺 EUR - Euro</option>
+  </select>
+
+  <button class="logout" id="logoutBtn" type="button">
+    LOG OUT
+  </button>
+
+</div>
+
 </header>
 
 <main class="dashboard-wrap">
@@ -1211,7 +1227,124 @@ document.addEventListener("click", event => {
 // ============================================
 // END BiGGER WIN SERVICE HUB
 // ============================================
-   
+
+// ======================================
+// BIGGER WIN WORLDWIDE CURRENCY SYSTEM
+// ======================================
+
+const currencyByCountry = {
+  NG: { code: "NGN", symbol: "₦", name: "Nigerian Naira" },
+  GH: { code: "GHS", symbol: "GH₵", name: "Ghana Cedi" },
+  TG: { code: "XOF", symbol: "CFA", name: "West African CFA Franc" },
+  CI: { code: "XOF", symbol: "CFA", name: "West African CFA Franc" },
+  SN: { code: "XOF", symbol: "CFA", name: "West African CFA Franc" },
+  BJ: { code: "XOF", symbol: "CFA", name: "West African CFA Franc" },
+  BF: { code: "XOF", symbol: "CFA", name: "West African CFA Franc" },
+  ML: { code: "XOF", symbol: "CFA", name: "West African CFA Franc" },
+  NE: { code: "XOF", symbol: "CFA", name: "West African CFA Franc" },
+  US: { code: "USD", symbol: "$", name: "US Dollar" },
+  GB: { code: "GBP", symbol: "£", name: "British Pound" },
+  FR: { code: "EUR", symbol: "€", name: "Euro" },
+  DE: { code: "EUR", symbol: "€", name: "Euro" }
+};
+
+let activeCurrency = {
+  code: "USD",
+  symbol: "$",
+  name: "US Dollar"
+};
+
+function updateCurrencyDisplay(currency) {
+  activeCurrency = currency;
+
+  const label = document.getElementById("currencyLabel");
+  const userCurrency = document.getElementById("userCurrency");
+
+  if (label) {
+    label.textContent =
+      "Local currency: " + currency.code +
+      " (" + currency.symbol + ")";
+  }
+
+  if (userCurrency) {
+    userCurrency.textContent =
+      currency.name + " (" + currency.symbol + ")";
+  }
+
+  localStorage.setItem(
+    "biggerWinCurrency",
+    currency.code
+  );
+
+  console.log("BiGGER WIN currency:", currency);
+}
+
+async function detectLocalCurrency() {
+  try {
+    const savedCode = localStorage.getItem(
+      "biggerWinCurrency"
+    );
+
+    // Keep the user's manual selection.
+    if (savedCode) {
+      const savedCurrency = Object.values(
+        currencyByCountry
+      ).find(currency => currency.code === savedCode);
+
+      if (savedCurrency) {
+        updateCurrencyDisplay(savedCurrency);
+        return;
+      }
+    }
+
+    // Detect country using a country-code service.
+    const response = await fetch(
+      "https://ipapi.co/json/"
+    );
+
+    if (!response.ok) throw new Error("Detection failed");
+
+    const data = await response.json();
+
+    const currency =
+      currencyByCountry[data.country_code] ||
+      {
+        code: data.currency || "USD",
+        symbol: data.currency === "EUR" ? "€" : "$",
+        name: data.currency || "US Dollar"
+      };
+
+    updateCurrencyDisplay(currency);
+
+  } catch (error) {
+    console.log("Currency detection unavailable:", error);
+
+    updateCurrencyDisplay({
+      code: "USD",
+      symbol: "$",
+      name: "US Dollar"
+    });
+  }
+}
+
+// Run currency detection.
+detectLocalCurrency();
+ 
+function changeBiGGERWINCurrency(code) {
+  const currencies = {
+    NGN: {code:"NGN",symbol:"₦",name:"Nigerian Naira"},
+    GHS: {code:"GHS",symbol:"GH₵",name:"Ghana Cedi"},
+    XOF: {code:"XOF",symbol:"CFA",name:"West African CFA Franc"},
+    USD: {code:"USD",symbol:"$",name:"US Dollar"},
+    GBP: {code:"GBP",symbol:"£",name:"British Pound"},
+    EUR: {code:"EUR",symbol:"€",name:"Euro"}
+  };
+
+  if (currencies[code]) {
+    updateCurrencyDisplay(currencies[code]);
+  }
+          }
+  
   
 // START
 restoreSession();

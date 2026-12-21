@@ -507,42 +507,47 @@
 
   </div>
 </section>
-    <!-- BIGGER WIN DASHBOARD -->
+    
+<!-- BIGGER WIN DASHBOARD -->
 <section id="dashboard" class="hidden">
 
 <header class="topbar">
-    </section>
-    <h2 class="section-title">Entertainment & information</h2>
-    <div class="grid">
-      <button class="tile" data-service="tv"><span class="emoji">📺</span><strong>TV Subscriptions</strong><small>Explore supported TV packages</small></button>
-      <button class="tile" data-service="football"><span class="emoji">⚽</span><strong>Live Football</strong><small>Licensed match streaming providers</small></button>
-      <button class="tile" data-service="scores"><span class="emoji">🏟️</span><strong>Live Scores</strong><small>Football scores and fixtures</small></button>
-      <button class="tile" data-service="news"><span class="emoji">📰</span><strong>Latest News</strong><small>News from connected publishers</small></button>
-    </div>
-    <h2 class="section-title">Payments & everyday services</h2>
-    <div class="grid">
-      <button class="tile" data-service="airtime"><span class="emoji">📱</span><strong>Buy Airtime</strong><small>Mobile credit top-up</small></button>
-      <button class="tile" data-service="data"><span class="emoji">📶</span><strong>Buy Data</strong><small>Mobile internet bundles</small></button>
-      <button class="tile" data-service="transfer"><span class="emoji">💸</span><strong>Money Transfer</strong><small>Supported local and cross-border transfers</small></button>
-      <button class="tile" data-service="electricity"><span class="emoji">💡</span><strong>Electricity / NEPA</strong><small>Pay supported utility bills</small></button>
-      <button class="tile" data-service="subscriptions"><span class="emoji">🧾</span><strong>Other Subscriptions</strong><small>Internet, education and more</small></button>
-    </div>
-    <h2 class="section-title">BiGGER WIN platform</h2>
-    <div class="grid">
-      <button class="tile" data-service="games"><span class="emoji">🎮</span><strong>Games Hub</strong><small>Free games and demos</small></button>
-      <button class="tile" data-service="crypto"><span class="emoji">₿</span><strong>Crypto Hub</strong><small>Market information and learning</small></button>
-      <button class="tile" data-service="creator"><span class="emoji">🎬</span><strong>Creator Rewards</strong><small>Creator tools and programme details</small></button>
-      <button class="tile" data-service="ai"><span class="emoji">🤖</span><strong>WIN AI</strong><small>AI assistant space</small></button>
-      <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
-      <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
-    </div>
-    
-<section id="serviceView" class="hidden" aria-live="polite"></section>
-     <div class="mini-footer">
-  © 2026 BiGGER WIN · Play, Create, Connect and Win!
-</div>        
+  <div class="brand-small">👑 BiGGER <span>WIN</span></div>
+
+  <div class="top-actions">
+    <span class="pill" id="currencyLabel">
+      Local currency: detecting…
+    </span>
+    <button class="logout" id="logoutBtn" type="button">
+      LOG OUT
+    </button>
+  </div>
+</header>
+
+<main class="dashboard-wrap">
+
+<section class="hero">
+  <div class="welcome-logo">👑</div>
+  <h1 id="welcomeTitle">Welcome to BiGGER WIN!</h1>
+  <p>Play. Create. Connect. Win!</p>
+  <div class="welcome-message">
+    Your world of entertainment, games,
+    creativity and everyday services.
+  </div>
+  <div class="hero-meta">
+    <span class="pill">🌍 Worldwide platform</span>
+    <span class="pill" id="userCurrency">Currency: detecting…</span>
+  </div>
 </section>
- </section>
+
+<section id="serviceView" class="hidden" aria-live="polite"></section>
+
+<div class="mini-footer">
+  © 2026 BiGGER WIN · Play, Create, Connect and Win!
+</div>
+
+</main>
+</section>
 
 <script>
 "use strict";

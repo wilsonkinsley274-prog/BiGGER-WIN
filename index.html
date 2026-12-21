@@ -343,6 +343,47 @@
   }
 }
  
+/* =================================
+   LOGIN PAGE — SEPARATE BACKGROUND
+================================= */
+
+#authArea {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  padding: 25px 16px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #e7fff1,
+    #edf5ff,
+    #fff4e8
+  );
+}
+
+/* =================================
+   DASHBOARD — ITS OWN BACKGROUND
+================================= */
+
+#dashboard {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    #e7fff1,
+    #edf5ff,
+    #f7edff,
+    #fff4e8
+  );
+}
+
+/* Keep the two sections independent */
+#authArea.hidden,
+#dashboard.hidden {
+  display: none !important;
+}
+
  </style>
  </head>
  <body>

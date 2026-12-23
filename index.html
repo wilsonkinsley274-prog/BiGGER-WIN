@@ -770,10 +770,6 @@
 <div class="mini-footer">
   © 2026 BiGGER WIN · Play, Create, Connect and Win!
 </div>
-
-</main>
-</section>
-
 <!-- BIGGER WIN HELP & SUPPORT -->
 <section id="supportCentre" class="hidden">
 
@@ -811,6 +807,123 @@
 
 </section>
 <!-- END HELP & SUPPORT -->
+</main>
+ 
+<!-- BIGGER WIN WALLET MODAL -->
+<div id="bwWalletModal" class="hidden">
+
+  <div class="deposit-card">
+
+    <h2 id="bwWalletTitle">💰 BiGGER WIN Wallet</h2>
+
+    <p id="bwWalletDescription">
+      Manage your worldwide wallet.
+    </p>
+
+    <label for="bwWalletAmount">Transaction Amount</label>
+
+    <input
+      type="number"
+      id="bwWalletAmount"
+      min="0.01"
+      step="0.01"
+      placeholder="Enter amount"
+    >
+
+    <label for="bwWalletCurrency">Currency</label>
+  
+<select id="bwWalletCurrency">
+  <optgroup label="🌍 Africa">
+    <option value="NGN">🇳🇬 NGN - Nigerian Naira</option>
+    <option value="GHS">🇬🇭 GHS - Ghana Cedi</option>
+    <option value="XOF">🌍 XOF - West African CFA</option>
+    <option value="XAF">🌍 XAF - Central African CFA</option>
+    <option value="ZAR">🇿🇦 ZAR - South African Rand</option>
+    <option value="KES">🇰🇪 KES - Kenyan Shilling</option>
+    <option value="UGX">🇺🇬 UGX - Ugandan Shilling</option>
+    <option value="TZS">🇹🇿 TZS - Tanzanian Shilling</option>
+    <option value="RWF">🇷🇼 RWF - Rwandan Franc</option>
+    <option value="EGP">🇪🇬 EGP - Egyptian Pound</option>
+    <option value="MAD">🇲🇦 MAD - Moroccan Dirham</option>
+    <option value="ETB">🇪🇹 ETB - Ethiopian Birr</option>
+    <option value="GMD">🇬🇲 GMD - Gambian Dalasi</option>
+    <option value="GNF">🇬🇳 GNF - Guinean Franc</option>
+    <option value="LRD">🇱🇷 LRD - Liberian Dollar</option>
+    <option value="SLL">🇸🇱 SLE - Sierra Leonean Leone</option>
+    <option value="MUR">🇲🇺 MUR - Mauritian Rupee</option>
+    <option value="AOA">🇦🇴 AOA - Angolan Kwanza</option>
+    <option value="DZD">🇩🇿 DZD - Algerian Dinar</option>
+    <option value="TND">🇹🇳 TND - Tunisian Dinar</option>
+  </optgroup>
+
+  <optgroup label="🌍 Europe">
+    <option value="EUR">🇪🇺 EUR - Euro</option>
+    <option value="GBP">🇬🇧 GBP - British Pound</option>
+    <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+    <option value="SEK">🇸🇪 SEK - Swedish Krona</option>
+    <option value="NOK">🇳🇴 NOK - Norwegian Krone</option>
+    <option value="DKK">🇩🇰 DKK - Danish Krone</option>
+    <option value="PLN">🇵🇱 PLN - Polish Zloty</option>
+    <option value="CZK">🇨🇿 CZK - Czech Koruna</option>
+    <option value="HUF">🇭🇺 HUF - Hungarian Forint</option>
+    <option value="RON">🇷🇴 RON - Romanian Leu</option>
+    <option value="TRY">🇹🇷 TRY - Turkish Lira</option>
+    <option value="UAH">🇺🇦 UAH - Ukrainian Hryvnia</option>
+  </optgroup>
+
+  <optgroup label="🌏 Asia & Middle East">
+    <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+    <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+    <option value="INR">🇮🇳 INR - Indian Rupee</option>
+    <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+    <option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+    <option value="HKD">🇭🇰 HKD - Hong Kong Dollar</option>
+    <option value="PHP">🇵🇭 PHP - Philippine Peso</option>
+    <option value="IDR">🇮🇩 IDR - Indonesian Rupiah</option>
+    <option value="THB">🇹🇭 THB - Thai Baht</option>
+    <option value="PKR">🇵🇰 PKR - Pakistani Rupee</option>
+    <option value="BDT">🇧🇩 BDT - Bangladeshi Taka</option>
+    <option value="AED">🇦🇪 AED - UAE Dirham</option>
+    <option value="SAR">🇸🇦 SAR - Saudi Riyal</option>
+    <option value="QAR">🇶🇦 QAR - Qatari Riyal</option>
+    <option value="ILS">🇮🇱 ILS - Israeli New Shekel</option>
+  </optgroup>
+
+  <optgroup label="🌎 Americas">
+    <option value="USD">🇺🇸 USD - US Dollar</option>
+    <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+    <option value="MXN">🇲🇽 MXN - Mexican Peso</option>
+    <option value="BRL">🇧🇷 BRL - Brazilian Real</option>
+    <option value="ARS">🇦🇷 ARS - Argentine Peso</option>
+    <option value="CLP">🇨🇱 CLP - Chilean Peso</option>
+    <option value="COP">🇨🇴 COP - Colombian Peso</option>
+    <option value="PEN">🇵🇪 PEN - Peruvian Sol</option>
+  </optgroup>
+
+  <optgroup label="🌏 Oceania">
+    <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+    <option value="NZD">🇳🇿 NZD - New Zealand Dollar</option>
+    <option value="FJD">🇫🇯 FJD - Fijian Dollar</option>
+  </optgroup>
+</select>
+
+    <p id="bwWalletMessage"></p>
+
+    <button type="button"
+      onclick="submitBiGGERWINWalletRequest()">
+      Continue
+    </button>
+
+    <button type="button"
+      onclick="closeBiGGERWINWallet()">
+      Cancel
+    </button>
+
+  </div>
+</div>
+<!-- END BIGGER WIN WALLET MODAL -->
+ 
+</section>
 
 <script>
 "use strict";

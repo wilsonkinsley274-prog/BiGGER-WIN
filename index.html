@@ -459,7 +459,29 @@
 }
 
 /* END WORLDWIDE WALLET DESIGN */
+#bwWalletModal.hidden {
+  display: none !important;
+}
 
+#bwWalletModal:not(.hidden) {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,0.55);
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.deposit-card {
+  background: white;
+  color: #075b32;
+  padding: 22px;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 400px;
+}
  </style>
  </head>
  <body>
@@ -1588,6 +1610,83 @@ async function detectBiGGERWINMemberCurrency() {
       currencyLabel.textContent = "Select your currency";
     }
   }
+}
+
+window.BW_WALLET = window.BW_WALLET || {
+  usdBalance: 0,
+  fxRates: { USD: 1 },
+  currentMode: "deposit"
+};
+
+function openBiGGERWINWallet(mode) {
+  const modal = document.getElementById("bwWalletModal");
+  const title = document.getElementById("bwWalletTitle");
+  const description = document.getElementById("bwWalletDescription");
+  const amount = document.getElementById("bwWalletAmount");
+  const message = document.getElementById("bwWalletMessage");
+  const currency = document.getElementById("bwWalletCurrency");
+  const selector = document.getElementById("currencySelector");
+
+  if (!modal) {
+    alert("Wallet window not found. Please check bwWalletModal.");
+    return;
+  }
+
+  window.BW_WALLET.currentMode = mode;
+
+  if (title) {
+    title.textContent = mode === "deposit"
+      ? "💰 Deposit to BiGGER WIN"
+      : "💸 Withdraw from BiGGER WIN";
+  }
+
+  if (description) {
+    description.textContent = mode === "deposit"
+      ? "Enter the amount you want to deposit."
+      : "Enter the amount you want to withdraw.";
+  }
+
+  if (message) message.textContent = "";
+  if (amount) amount.value = "";
+
+  if (currency && selector) {
+    currency.value = selector.value;
+  }
+
+  modal.classList.remove("hidden");
+}
+
+function closeBiGGERWINWallet() {
+  const modal = document.getElementById("bwWalletModal");
+  if (modal) modal.classList.add("hidden");
+}
+
+function submitBiGGERWINWalletRequest() {
+  const amount = Number(
+    document.getElementById("bwWalletAmount")?.value
+  );
+
+  const currency =
+    document.getElementById("bwWalletCurrency")?.value;
+
+  const message =
+    document.getElementById("bwWalletMessage");
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    if (message) message.textContent = "Enter a valid amount.";
+    return;
+  }
+
+  if (message) {
+    message.textContent =
+      "Payment provider connection required. No money has been deposited or withdrawn.";
+  }
+
+  console.log("BiGGER WIN wallet request:", {
+    mode: window.BW_WALLET.currentMode,
+    amount: amount,
+    currency: currency
+  });
 }
 
 

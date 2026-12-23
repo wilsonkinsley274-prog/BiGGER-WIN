@@ -1802,31 +1802,45 @@ function submitBiGGERWINWalletRequest() {
   });
 }
 
-
-// BIGGER WIN SUPPORT NAVIGATION
+// BIGGER WIN HELP & SUPPORT NAVIGATION
 
 function openSupportCentre() {
-  document.getElementById("dashboard")
-    .classList.add("hidden");
+  const dashboard = document.getElementById("dashboard");
+  const support = document.getElementById("supportCentre");
 
-  document.getElementById("supportCentre")
-    .classList.remove("hidden");
+  if (!support) {
+    alert("Help & Support section not found.");
+    return;
+  }
 
-  window.scrollTo(0, 0);
+  // Show dashboard and support centre
+  if (dashboard) {
+    dashboard.classList.remove("hidden");
+  }
+
+  support.classList.remove("hidden");
+
+  support.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 function closeSupportCentre() {
-  document.getElementById("supportCentre")
-    .classList.add("hidden");
+  const support = document.getElementById("supportCentre");
 
-  document.getElementById("dashboard")
-    .classList.remove("hidden");
+  if (support) {
+    support.classList.add("hidden");
+  }
 
-  window.scrollTo(0, 0);
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
-// END SUPPORT NAVIGATION
-  
+// END HELP & SUPPORT NAVIGATION
+
 // START
 restoreSession();
 console.log("BiGGER WIN authentication and dashboard initialized.");

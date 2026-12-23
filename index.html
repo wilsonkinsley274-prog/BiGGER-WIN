@@ -384,6 +384,82 @@
   display: none !important;
 }
 
+/* =================================
+   BIGGER WIN WORLDWIDE WALLET DESIGN
+================================= */
+
+.wallet-top {
+  background: linear-gradient(
+    135deg,
+    #e7fff1,
+    #edf5ff
+  );
+  border: 1px solid #b8ebcc;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 220px;
+  color: #075b32;
+}
+
+.wallet-heading {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.wallet-balance,
+.wallet-local {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wallet-balance small,
+.wallet-local small {
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.wallet-balance strong {
+  font-size: 23px;
+}
+
+.wallet-local strong {
+  font-size: 16px;
+}
+
+.wallet-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.wallet-buttons button {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: #087b42;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wallet-buttons button:hover {
+  background: #056332;
+}
+
+@media(max-width:600px) {
+  .wallet-top {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* END WORLDWIDE WALLET DESIGN */
+
  </style>
  </head>
  <body>
@@ -516,6 +592,40 @@
 
   
 <div class="top-actions">
+
+<!-- BIGGER WIN WORLDWIDE WALLET -->
+<div class="wallet-top">
+
+  <div class="wallet-heading">
+    🌍 WORLDWIDE WALLET
+  </div>
+
+  <div class="wallet-balance">
+    <small>USD PRIMARY BALANCE</small>
+    <strong id="walletUsdBalance">$0.00</strong>
+  </div>
+
+  <div class="wallet-local">
+    <small>LOCAL CURRENCY EQUIVALENT</small>
+    <strong id="walletBalance">Checking exchange rate...</strong>
+  </div>
+
+  <div class="wallet-buttons">
+
+    <button type="button"
+      onclick="openBiGGERWINWallet('deposit')">
+      + DEPOSIT
+    </button>
+
+    <button type="button"
+      onclick="openBiGGERWINWallet('withdraw')">
+      WITHDRAW
+    </button>
+
+  </div>
+
+</div>
+<!-- END WORLDWIDE WALLET -->
 
   <span class="pill" id="currencyLabel">
     Local currency: detecting…

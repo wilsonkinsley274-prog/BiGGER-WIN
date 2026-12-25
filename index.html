@@ -1647,12 +1647,19 @@ const serviceInfo = {
 
 // Display individual service pages
 function openService(key) {
+  if (key === "tv") {
+    if (typeof window.openBiGGERWINTV === "function") {
+      window.openBiGGERWINTV();
+    } else {
+      alert("The TV page is not ready. Please try again.");
+    }
+    return;
+  }
 
   const view = $("serviceView");
   const info = serviceInfo[key];
 
   if (!view || !info) return;
-  
   const featureHTML = info.features.map(item =>
     `<div class="feature-item">✦ ${item}</div>`
   ).join("");

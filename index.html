@@ -809,189 +809,6 @@
 </section>
 <!-- END HELP & SUPPORT -->
   
-<!-- START BIGGER WIN TV -->
-  
-<section id="bwTVArea" class="bwtv-hidden">
-
-<style>
-#bwTVArea {
-  background: linear-gradient(135deg,
-    #e7fff1, #edf5ff, #f7edff, #fff4e8);
-  color: #16452c;
-  padding: 16px;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-}
-#bwTVArea .bwtv-hidden {
-  display: none !important;
-}
-#bwTVArea * {
-  box-sizing: border-box;
-}
-#bwTVArea .tvHero {
-  background: linear-gradient(120deg,#075c35,#16854d);
-  color: white;
-  border: 2px solid #d9ad38;
-  padding: 24px 18px;
-  border-radius: 20px;
-  margin: 16px 0;
-}
-#bwTVArea .tvNav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0;
-}
-#bwTVArea button {
-  cursor: pointer;
-  border: none;
-  background: #087a43;
-  color: white;
-  padding: 11px 15px;
-  border-radius: 12px;
-  font-weight: bold;
-}
-#bwTVArea button:hover {
-  background: #b48619;
-}
-#bwTVArea .tvCard {
-  background: white;
-  border: 1px solid #d9e7dc;
-  border-radius: 16px;
-  padding: 16px;
-  margin: 12px 0;
-  box-shadow: 0 4px 12px #00000012;
-}
-#bwTVArea .tvGrid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit,minmax(220px,1fr));
-  gap: 14px;
-}
-#bwTVArea input,
-#bwTVArea select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #aac8b5;
-  border-radius: 10px;
-  margin: 6px 0 12px;
-  background: white;
-  color: #16452c;
-}
-#bwTVArea video {
-  width: 100%;
-  border-radius: 12px;
-  max-height: 420px;
-}
-#bwTVArea .tvTag {
-  color: #87600b;
-  font-weight: bold;
-}
-#bwTVArea:not(.bwtv-hidden):not(.hidden) {
-  display: block !important;
-  }  
-</style>
-<section id="bwTVArea" class="bwtv-hidden">
-<header>
-  <button id="bwTVBack" type="button">
-    ← Dashboard
-  </button>
-  <h2>👑 BiGGER WIN TV</h2>
-</header>
-
-<div class="tvHero">
-  <h1>📺 Your World of Entertainment</h1>
-  <p>
-    Subscribe, watch live TV, discover videos
-    and create your own worldwide TV channel.
-  </p>
-  <strong>🌍 Global Creator Network</strong>
-</div>
-
-<div class="tvNav">
-  <button data-tvpage="live">🔴 Live TV</button>
-  <button data-tvpage="latest">🎬 Latest</button>
-  <button data-tvpage="popular">🔥 Popular</button>
-  <button data-tvpage="create">📡 Create Channel</button>
-  <button data-tvpage="mine">👤 My Channel</button>
-  <button data-tvpage="earn">💰 Earnings</button>
-</div>
-
-<div class="tvCard">
-  <label for="bwTVSearch">🔎 Search videos and channels</label>
-  <input id="bwTVSearch"
-    placeholder="Search title, country or channel">
-  <button id="bwTVSearchBtn" type="button">Search</button>
-</div>
-
-<div id="bwTVPlayer" class="tvCard bwtv-hidden">
-  <h3 id="bwTVPlaying"></h3>
-  <video id="bwTVVideo" controls playsinline></video>
-  <button id="bwTVStop" type="button">Close player</button>
-</div>
-
-<div id="bwTVResults"></div>
-
-<div id="bwTVCreate" class="tvCard bwtv-hidden">
-  <h2>📡 Create your TV channel</h2>
-  <form id="bwTVCreateForm">
-    <label>Channel name</label>
-    <input id="bwTVChannelName" required
-      maxlength="60" placeholder="My TV Channel">
-    <label>Country</label>
-    <input id="bwTVCountry" required
-      placeholder="Nigeria, Togo, Ghana...">
-    <label>Category</label>
-    <select id="bwTVCategory">
-      <option>Entertainment</option>
-      <option>Sports</option>
-      <option>News</option>
-      <option>Education</option>
-      <option>Music</option>
-      <option>Movies</option>
-      <option>Other</option>
-    </select>
-    <button type="submit">Create Channel</button>
-  </form>
-</div>
-
-<div id="bwTVUpload" class="tvCard bwtv-hidden">
-  <h2>🎬 Publish a video</h2>
-  <form id="bwTVUploadForm">
-    <label>Video title</label>
-    <input id="bwTVTitle" required maxlength="100">
-    <label>Direct video URL (MP4)</label>
-    <input id="bwTVUrl" type="url" required
-      placeholder="https://your-host/video.mp4">
-    <label>
-      <input id="bwTVRights" type="checkbox"
-        required style="width:auto">
-      I own this video or have permission to publish it.
-    </label>
-    <button type="submit">Publish Video</button>
-  </form>
-</div>
-
-<div id="bwTVEarn" class="tvCard bwtv-hidden">
-  <h2>💰 Platform earnings calculator</h2>
-  <p>Simulation only — no real payments are collected.</p>
-  <label>Number of paid downloads</label>
-  <input id="bwTVCount" type="number" min="0" value="100">
-  <label>Price per download (USD)</label>
-  <input id="bwTVPrice" type="number" min="0"
-    step="0.01" value="1">
-  <label>Platform commission (%)</label>
-  <input id="bwTVRate" type="number" min="0"
-    max="100" value="20">
-  <button id="bwTVCalc" type="button">Calculate</button>
-  <p id="bwTVIncome"></p>
-</div>
-
-<p id="bwTVMessage" role="status"></p>
-
-</section>
-<!-- END BIGGER WIN TV -->
-  
 <!-- BIGGER WIN WALLET MODAL -->
 <div id="bwWalletModal" class="hidden">
 
@@ -1107,7 +924,185 @@
 <!-- END BIGGER WIN WALLET MODAL -->
  
 </section>
+<!-- START BIGGER WIN TV -->
+  
+<section id="bwTVArea" class="bwtv-hidden">
 
+<style>
+#bwTVArea {
+  background: linear-gradient(135deg,
+    #e7fff1, #edf5ff, #f7edff, #fff4e8);
+  color: #16452c;
+  padding: 16px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+#bwTVArea .bwtv-hidden {
+  display: none !important;
+}
+#bwTVArea * {
+  box-sizing: border-box;
+}
+#bwTVArea .tvHero {
+  background: linear-gradient(120deg,#075c35,#16854d);
+  color: white;
+  border: 2px solid #d9ad38;
+  padding: 24px 18px;
+  border-radius: 20px;
+  margin: 16px 0;
+}
+#bwTVArea .tvNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+#bwTVArea button {
+  cursor: pointer;
+  border: none;
+  background: #087a43;
+  color: white;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+#bwTVArea button:hover {
+  background: #b48619;
+}
+#bwTVArea .tvCard {
+  background: white;
+  border: 1px solid #d9e7dc;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 4px 12px #00000012;
+}
+#bwTVArea .tvGrid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+  gap: 14px;
+}
+#bwTVArea input,
+#bwTVArea select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #aac8b5;
+  border-radius: 10px;
+  margin: 6px 0 12px;
+  background: white;
+  color: #16452c; 
+}
+#bwTVArea video {
+  width: 100%;
+  border-radius: 12px;
+  max-height: 420px;
+}
+#bwTVArea .tvTag {
+  color: #87600b;
+  font-weight: bold;
+}
+#bwTVArea:not(.bwtv-hidden):not(.hidden) {
+  display: block !important;
+  }  
+</style>
+<header>
+  <button id="bwTVBack" type="button">
+    ← Dashboard
+  </button>
+  <h2>👑 BiGGER WIN TV</h2>
+</header>
+
+<div class="tvHero">
+  <h1>📺 Your World of Entertainment</h1>
+  <p>
+    Subscribe, watch live TV, discover videos
+    and create your own worldwide TV channel.
+  </p>
+  <strong>🌍 Global Creator Network</strong>
+</div>
+ <div class="tvNav">
+  <button data-tvpage="live">🔴 Live TV</button>
+  <button data-tvpage="latest">🎬 Latest</button>
+  <button data-tvpage="popular">🔥 Popular</button>
+  <button data-tvpage="create">📡 Create Channel</button>
+  <button data-tvpage="mine">👤 My Channel</button>
+  <button data-tvpage="earn">💰 Earnings</button>
+</div>
+
+<div class="tvCard">
+  <label for="bwTVSearch">🔎 Search videos and channels</label>
+  <input id="bwTVSearch"
+    placeholder="Search title, country or channel">
+  <button id="bwTVSearchBtn" type="button">Search</button>
+</div>
+
+<div id="bwTVPlayer" class="tvCard bwtv-hidden">
+  <h3 id="bwTVPlaying"></h3>
+  <video id="bwTVVideo" controls playsinline></video>
+  <button id="bwTVStop" type="button">Close player</button>
+</div>
+
+<div id="bwTVResults"></div>
+
+<div id="bwTVCreate" class="tvCard bwtv-hidden">
+  <h2>📡 Create your TV channel</h2>
+  <form id="bwTVCreateForm">
+    <label>Channel name</label>
+    <input id="bwTVChannelName" required
+      maxlength="60" placeholder="My TV Channel">
+    <label>Country</label>
+    <input id="bwTVCountry" required
+      placeholder="Nigeria, Togo, Ghana...">
+    <label>Category</label>
+    <select id="bwTVCategory">
+      <option>Entertainment</option>
+      <option>Sports</option>
+      <option>News</option>
+      <option>Education</option>
+      <option>Music</option>
+      <option>Movies</option>
+      <option>Other</option>
+    </select>
+    <button type="submit">Create Channel</button>
+  </form>
+</div> 
+<div id="bwTVUpload" class="tvCard bwtv-hidden">
+  <h2>🎬 Publish a video</h2>
+  <form id="bwTVUploadForm">
+    <label>Video title</label>
+    <input id="bwTVTitle" required maxlength="100">
+    <label>Direct video URL (MP4)</label>
+    <input id="bwTVUrl" type="url" required
+      placeholder="https://your-host/video.mp4">
+    <label>
+      <input id="bwTVRights" type="checkbox"
+        required style="width:auto">
+      I own this video or have permission to publish it.
+    </label>
+    <button type="submit">Publish Video</button>
+  </form>
+</div>
+
+<div id="bwTVEarn" class="tvCard bwtv-hidden">
+  <h2>💰 Platform earnings calculator</h2>
+  <p>Simulation only — no real payments are collected.</p>
+  <label>Number of paid downloads</label>
+  <input id="bwTVCount" type="number" min="0" value="100">
+  <label>Price per download (USD)</label>
+  <input id="bwTVPrice" type="number" min="0"
+    step="0.01" value="1">
+  <label>Platform commission (%)</label>
+  <input id="bwTVRate" type="number" min="0"
+    max="100" value="20">
+  <button id="bwTVCalc" type="button">Calculate</button>
+  <p id="bwTVIncome"></p>
+</div>
+
+<p id="bwTVMessage" role="status"></p>
+
+</section>
+<!-- END BIGGER WIN TV -->  
 <script>
 "use strict";
 

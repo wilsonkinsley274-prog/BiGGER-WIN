@@ -1002,9 +1002,10 @@
   color: #87600b;
   font-weight: bold;
 }
-#bwTVArea:not(.bwtv-hidden):not(.hidden) {
-  display: block !important;
-  }  
+#bwTVArea.bwtv-hidden,
+#bwTVArea.hidden {
+  display: none !important;
+}
 </style>
 <header>
   <button id="bwTVBack" type="button">

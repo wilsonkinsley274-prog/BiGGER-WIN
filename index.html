@@ -1843,7 +1843,6 @@ async function detectLocalCurrency() {
 // Run currency detection.
 detectLocalCurrency();
  
-
 function changeBiGGERWINCurrency(code) {
   if (!/^[A-Z]{3}$/.test(code)) return;
 
@@ -2030,7 +2029,27 @@ function closeSupportCentre() {
 // START
 restoreSession();
 console.log("BiGGER WIN authentication and dashboard initialized.");
+<script>
+window.openBiGGERWINTV = function () {
+  const tv = document.getElementById("bwTVArea");
+  const dashboard = document.getElementById("dashboard");
 
+  if (!tv || !dashboard) {
+    alert("TV section or dashboard not found.");
+    return;
+  }
+
+  dashboard.classList.add("hidden");
+  tv.classList.remove("hidden", "bwtv-hidden");
+  window.scrollTo(0, 0);
+};
+
+document.getElementById("bwTVBack")?.addEventListener("click", () => {
+  document.getElementById("bwTVVideo")?.pause();
+  document.getElementById("bwTVArea")?.classList.add("bwtv-hidden");
+  document.getElementById("dashboard")?.classList.remove("hidden");
+  window.scrollTo(0, 0);
+});
 </script>
 </body>
 </html>

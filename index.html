@@ -1652,10 +1652,7 @@ function openService(key) {
   const info = serviceInfo[key];
 
   if (!view || !info) return;
-  if (service === "tv") {
-  window.openBiGGERWINTV();
-  return;
-  }
+  
   const featureHTML = info.features.map(item =>
     `<div class="feature-item">✦ ${item}</div>`
   ).join("");

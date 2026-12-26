@@ -1044,9 +1044,19 @@
   <option value="month">Monthly</option>
   <option value="year">Yearly</option>
 </select>
-  <button type="button" disabled>
-    Subscribe — Coming Soon
+  <button type="button" id="bwTVReviewPlan">
+  Review Subscription (Demo)
+</button>
+
+<div id="bwTVPlanReview" hidden>
+  <p id="bwTVReviewDetails"></p>
+  <button type="button" id="bwTVConfirmPlan">
+    Confirm Demo
   </button>
+  <button type="button" id="bwTVCloseReview">
+    Back
+  </button>
+  <p id="bwTVReviewStatus" role="status"></p>
 </div>
   
   <div class="tvCard">
@@ -2220,7 +2230,39 @@ bwTVPriceCountry?.addEventListener("change", updateBWTVLocalPrice);
 updateBWTVLocalPrice();
 document.getElementById("bwTVBillingPeriod")
 ?.addEventListener("change", updateBWTVLocalPrice);
-  
+const bwTVReview = document.getElementById("bwTVPlanReview");
+const bwTVReviewDetails = document.getElementById("bwTVReviewDetails");
+const bwTVReviewStatus = document.getElementById("bwTVReviewStatus");
+const bwTVReviewButton = document.getElementById("bwTVReviewPlan");
+
+bwTVReviewButton?.addEventListener("click", () => {
+  const country = bwTVPriceCountry?.selectedOptions[0];
+  if (!country?.value) {
+    bwTVPlanCountry?.focus();
+    bwTVPlanCurrency.textContent = "Choose a country first.";
+    return;
+  }
+
+  const period = document.getElementById("bwTVBillingPeriod").value;
+  bwTVReviewDetails.textContent =
+    `${country.textContent} · ${period === "year" ? "Yearly" : "Monthly"} · ${bwTVLocalPrice.textContent}`;
+  bwTVReviewStatus.textContent = "";
+  bwTVReview.hidden = false;
+});
+
+document.getElementById("bwTVCloseReview")?.addEventListener("click", () => {
+  bwTVReview.hidden = true;
+});
+
+document.getElementById("bwTVConfirmPlan")?.addEventListener("click", () => {
+  bwTVReviewStatus.textContent = "Demo confirmed. No payment was taken.";
+});
+
+[bwTVPriceCountry, document.getElementById("bwTVBillingPeriod")]
+  .forEach(el => el?.addEventListener("change", () => {
+    bwTVReview.hidden = true;
+    bwTVReviewStatus.textContent = "";
+  }));  
 </script>
 </body>
 </html>

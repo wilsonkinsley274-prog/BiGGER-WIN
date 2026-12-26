@@ -1006,11 +1006,46 @@
     <button type="button" data-tvpage="earn">💰 Earnings</button>
   </nav>
 
-  <div class="tvCard" data-tvpanel="live">
-    <h2>🔴 Live TV</h2>
-    <p>No live channels are connected yet.</p>
+    <button type="button" data-tvpage="subscription">
+    💳 Subscription
+  </button>
+</nav>
+
+<div class="tvCard" data-tvpanel="live" hidden>
+  <h2>🔴 Live TV</h2>
+  <p>No live channels are connected yet.</p>
+</div>
+
+<div class="tvCard" data-tvpanel="subscription" hidden>
+  <h2>💳 BiGGER WIN TV Subscription</h2>
+  <p>Choose a plan to enjoy BiGGER WIN TV.</p>
+
+  <div class="tvCard">
+    <h3>🎬 Free Preview</h3>
+    <p>Explore available previews and TV channels.</p>
+    <strong>Free</strong>
   </div>
 
+  <div class="tvCard">
+    <h3>👑 Premium TV</h3>
+    <p>Live TV, shows, movies and sports.</p>
+    <strong>Price coming soon</strong>
+    <button type="button" disabled>
+      Subscribe — Coming Soon
+    </button>
+  </div>
+
+  <div class="tvCard">
+    <h3>📋 My Subscription</h3>
+    <p>Status: No active subscription</p>
+    <p>Manage your subscription here when plans launch.</p>
+  </div>
+</div>
+
+<div class="tvCard" data-tvpanel="latest" hidden>
+  <h2>🎬 Latest videos</h2>
+  <p>New uploads will appear here when the catalogue is connected.</p>
+</div>
   <div class="tvCard" data-tvpanel="latest" hidden>
     <h2>🎬 Latest videos</h2>
     <p>New uploads will appear here when the catalogue is connected.</p>

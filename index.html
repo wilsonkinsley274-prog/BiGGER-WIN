@@ -2286,7 +2286,12 @@ const bwChannelOpen = document.getElementById("bwOpenDemoChannel");
 const bwChannelPage = document.getElementById("bwChannelPage");
 const bwChannelBack = document.getElementById("bwChannelBack");
 const bwChannelVideo = document.getElementById("bwChannelVideo");
-
+bwChannelVideo?.addEventListener("timeupdate", () => {
+  if (bwChannelVideo.currentTime >= 45) {
+    bwChannelVideo.pause();
+    bwChannelVideo.currentTime = 0;
+  }
+});
 bwChannelOpen?.addEventListener("click", () => {
   bwChannelOpen.hidden = true;
   bwChannelPage.hidden = false;

@@ -1039,6 +1039,11 @@
     Select a country to see its currency.
   </p>
   <p><strong id="bwTVLocalPrice">Demo price: $5.00 USD / month</strong></p>
+    <label for="bwTVBillingPeriod">Billing period</label>
+<select id="bwTVBillingPeriod">
+  <option value="month">Monthly</option>
+  <option value="year">Yearly</option>
+</select>
   <button type="button" disabled>
     Subscribe — Coming Soon
   </button>
@@ -2183,40 +2188,38 @@ PR USD GU USD GL DKK FO DKK PF XPF NC XPF AW AWG CW XCG
       : "Select a country to see its currency.";
   });
 }
+  
 const bwTVLocalPrice = document.getElementById("bwTVLocalPrice");
 const bwTVPriceCountry = document.getElementById("bwTVPlanCountry");
-
 function updateBWTVLocalPrice() {
   if (!bwTVLocalPrice || !bwTVPriceCountry) return;
 
+  const period = document.getElementById("bwTVBillingPeriod")?.value || "month";
+  const usdPrice = period === "year" ? 60 : 5;
   const currency =
     bwTVPriceCountry.selectedOptions[0]?.dataset.currency;
 
-  // Sample rates only: local currency units per 1 USD.
   const demoRates = {
-    USD: 1,
-    NGN: 1500,
-    XOF: 600,
-    GHS: 15,
-    GBP: 0.8,
-    EUR: 0.9,
-    JPY: 150
+    USD: 1, NGN: 1500, XOF: 600, GHS: 15,
+    GBP: 0.8, EUR: 0.9, JPY: 150
   };
 
-  if (!currency) {
-    bwTVLocalPrice.textContent = "Demo price: $5.00 USD / month";
-  } else if (demoRates[currency] !== undefined) {
-    const amount = (5 * demoRates[currency]).toFixed(2);
+  if (!currency || demoRates[currency] === undefined) {
     bwTVLocalPrice.textContent =
-      `Demo price: ${amount} ${currency} / month`;
-  } else {
-    bwTVLocalPrice.textContent =
-      `Demo price: $5.00 USD / month — ${currency} price pending`;
+      `Demo price: $${usdPrice.toFixed(2)} USD / ${period}` +
+      (currency ? ` — ${currency} price pending` : "");
+    return;
   }
+
+  const amount = (usdPrice * demoRates[currency]).toFixed(2);
+  bwTVLocalPrice.textContent =
+    `Demo price: ${amount} ${currency} / ${period}`;
 }
 
 bwTVPriceCountry?.addEventListener("change", updateBWTVLocalPrice);
 updateBWTVLocalPrice();
+document.getElementById("bwTVBillingPeriod")
+?.addEventListener("change", updateBWTVLocalPrice);
   
 </script>
 </body>

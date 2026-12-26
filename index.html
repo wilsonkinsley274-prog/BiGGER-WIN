@@ -1036,14 +1036,22 @@
   </div>
 
   <div class="tvCard">
-    <h3>📋 My Subscription</h3>
-<p id="bwTVSubscriptionStatus" role="status">
-  Status: No active subscription
-</p>
-<button type="button" id="bwTVDemoSubscription">
-  Test Premium status
-</button>
+  <h3>📋 My Subscription</h3>
 
+  <p id="bwTVSubscriptionStatus" role="status">
+    Status: No active subscription
+  </p>
+
+  <button type="button" id="bwTVDemoSubscription">
+    Test Premium status
+  </button>
+
+  <!-- New Cancel button goes here -->
+  <button type="button" id="bwTVCancelSubscription" hidden>
+    Cancel Subscription (Demo)
+  </button>
+  </div>
+  
 <div class="tvCard" data-tvpanel="latest" hidden>
   <h2>🎬 Latest videos</h2>
   <p>New uploads will appear here when the catalogue is connected.</p>
@@ -2108,19 +2116,26 @@ document.getElementById("bwTVBack")?.addEventListener("click", () => {
 });
 const bwTVDemoButton = document.getElementById("bwTVDemoSubscription");
 const bwTVStatus = document.getElementById("bwTVSubscriptionStatus");
+const bwTVCancel = document.getElementById("bwTVCancelSubscription");
 
-bwTVDemoButton?.addEventListener("click", () => {
-  if (!bwTVStatus) return;
+function setTVDemoActive(active) {
+  if (!bwTVDemoButton || !bwTVStatus || !bwTVCancel) return;
 
-  const active = bwTVDemoButton.dataset.active !== "true";
   bwTVDemoButton.dataset.active = String(active);
   bwTVStatus.textContent = active
     ? "Status: Premium active (demo)"
     : "Status: No active subscription";
-  bwTVDemoButton.textContent = active
-    ? "Reset demo status"
-    : "Test Premium status";
-});  
+  bwTVDemoButton.hidden = active;
+  bwTVCancel.hidden = !active;
+}
+
+bwTVDemoButton?.addEventListener("click", () => {
+  setTVDemoActive(true);
+});
+
+bwTVCancel?.addEventListener("click", () => {
+  setTVDemoActive(false);
+});
   
 </script>
 </body>

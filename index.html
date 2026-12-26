@@ -1038,7 +1038,7 @@
   <p id="bwTVPlanCurrency" role="status">
     Select a country to see its currency.
   </p>
-  <p><strong>Demo price: $5.00 USD / month</strong></p>
+  <p><strong id="bwTVLocalPrice">Demo price: $5.00 USD / month</strong></p>
   <button type="button" disabled>
     Subscribe — Coming Soon
   </button>
@@ -2183,6 +2183,40 @@ PR USD GU USD GL DKK FO DKK PF XPF NC XPF AW AWG CW XCG
       : "Select a country to see its currency.";
   });
 }
+const bwTVLocalPrice = document.getElementById("bwTVLocalPrice");
+const bwTVPriceCountry = document.getElementById("bwTVPlanCountry");
+
+function updateBWTVLocalPrice() {
+  if (!bwTVLocalPrice || !bwTVPriceCountry) return;
+
+  const currency =
+    bwTVPriceCountry.selectedOptions[0]?.dataset.currency;
+
+  // Sample rates only: local currency units per 1 USD.
+  const demoRates = {
+    USD: 1,
+    NGN: 1500,
+    XOF: 600,
+    GHS: 15,
+    GBP: 0.8,
+    EUR: 0.9,
+    JPY: 150
+  };
+
+  if (!currency) {
+    bwTVLocalPrice.textContent = "Demo price: $5.00 USD / month";
+  } else if (demoRates[currency] !== undefined) {
+    const amount = (5 * demoRates[currency]).toFixed(2);
+    bwTVLocalPrice.textContent =
+      `Demo price: ${amount} ${currency} / month`;
+  } else {
+    bwTVLocalPrice.textContent =
+      `Demo price: $5.00 USD / month — ${currency} price pending`;
+  }
+}
+
+bwTVPriceCountry?.addEventListener("change", updateBWTVLocalPrice);
+updateBWTVLocalPrice();
   
 </script>
 </body>

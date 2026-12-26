@@ -1063,7 +1063,25 @@
   <h2>🔥 Popular videos</h2>
   <p>Popular videos will appear here when viewing data is available.</p>
 </div>
+<button type="button" id="bwOpenDemoChannel"
+  style="width:100%;padding:16px;border:1px solid #d4af37;
+  border-radius:16px;background:#e7fff1;color:#14532d;
+  text-align:left;cursor:pointer;">
+  <strong>📺 BiGGER WIN Studios</strong><br>
+  <small>Entertainment • Open channel →</small>
+</button>
 
+<div id="bwChannelPage" hidden>
+  <h2>📺 BiGGER WIN Studios</h2>
+  <p>Official demo channel for shows and entertainment.</p>
+  <button type="button" id="bwChannelBack">← Back to channels</button>
+  <h3>🎬 Channel videos</h3>
+  <video id="bwChannelVideo" controls playsinline
+    preload="none" style="width:100%;border-radius:12px;">
+    <source src="videos/premium-preview.mp4" type="video/mp4">
+  </video>
+</div>
+  
 <div class="tvCard" data-tvpanel="create" hidden>
   <h2>📡 Create Channel</h2>
   <form id="bwTVChannelForm">
@@ -2263,5 +2281,22 @@ bwTVDemoButton?.addEventListener("click", updateBWTVPremiumPreview);
 bwTVCancel?.addEventListener("click", updateBWTVPremiumPreview);
 updateBWTVPremiumPreview();
 </script>
+<script>
+const bwChannelOpen = document.getElementById("bwOpenDemoChannel");
+const bwChannelPage = document.getElementById("bwChannelPage");
+const bwChannelBack = document.getElementById("bwChannelBack");
+const bwChannelVideo = document.getElementById("bwChannelVideo");
+
+bwChannelOpen?.addEventListener("click", () => {
+  bwChannelOpen.hidden = true;
+  bwChannelPage.hidden = false;
+});
+
+bwChannelBack?.addEventListener("click", () => {
+  bwChannelVideo?.pause();
+  bwChannelPage.hidden = true;
+  bwChannelOpen.hidden = false;
+});
+</script>   
 </body>
 </html>

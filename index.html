@@ -1010,7 +1010,6 @@
     💳 Subscription
   </button>
 </nav>
-
 <div class="tvCard" data-tvpanel="live" hidden>
   <h2>🔴 Live TV</h2>
   <p>No live channels are connected yet.</p>
@@ -1025,85 +1024,93 @@
     <p>Explore available previews and TV channels.</p>
     <strong>Free</strong>
   </div>
-  
+
   <div class="tvCard">
-  <h3>👑 Premium TV</h3>
-  <p>Live TV, shows, movies and sports.</p>
+    <h3>👑 Premium TV</h3>
+    <p>Live TV, shows, movies and sports.</p>
 
-  <label for="bwTVPlanCountry">Country or territory</label>
-  <select id="bwTVPlanCountry">
-    <option value="">Choose a country</option>
-  </select>
+    <label for="bwTVPlanCountry">Country or territory</label>
+    <select id="bwTVPlanCountry">
+      <option value="">Choose a country</option>
+    </select>
 
-  <p id="bwTVPlanCurrency" role="status">
-    Select a country to see its currency.
-  </p>
-  <p><strong id="bwTVLocalPrice">Demo price: $5.00 USD / month</strong></p>
+    <p id="bwTVPlanCurrency" role="status">
+      Select a country to see its currency.
+    </p>
+
     <label for="bwTVBillingPeriod">Billing period</label>
-<select id="bwTVBillingPeriod">
-  <option value="month">Monthly</option>
-  <option value="year">Yearly</option>
-</select>
-  <button type="button" id="bwTVReviewPlan">
-  Review Subscription (Demo)
-</button>
+    <select id="bwTVBillingPeriod">
+      <option value="month">Monthly</option>
+      <option value="year">Yearly</option>
+    </select>
 
-<div id="bwTVPlanReview" hidden>
-  <p id="bwTVReviewDetails"></p>
-  <button type="button" id="bwTVConfirmPlan">
-    Confirm Demo
-  </button>
-  <button type="button" id="bwTVCloseReview">
-    Back
-  </button>
-  <p id="bwTVReviewStatus" role="status"></p>
-</div>
-</div> <!-- Closes Premium TV card -->
-  
+    <p>
+      <strong id="bwTVLocalPrice">
+        Demo price: $5.00 USD / month
+      </strong>
+    </p>
+
+    <button type="button" id="bwTVReviewPlan">
+      Review Subscription (Demo)
+    </button>
+
+    <div id="bwTVPlanReview" hidden>
+      <p id="bwTVReviewDetails"></p>
+      <button type="button" id="bwTVConfirmPlan">
+        Confirm Demo
+      </button>
+      <button type="button" id="bwTVCloseReview">
+        Back
+      </button>
+      <p id="bwTVReviewStatus" role="status"></p>
+    </div>
+  </div>
+
   <div class="tvCard">
-  <h3>📋 My Subscription</h3>
-  <p id="bwTVSubscriptionStatus" role="status">
-    Status: No active subscription
-  </p>
-
-  <button type="button" id="bwTVDemoSubscription">
-    Test Premium status
-  </button>
-  <!-- New Cancel button goes here -->
-  <button type="button" id="bwTVCancelSubscription" hidden>
-    Cancel Subscription (Demo)
-  </button>
+    <h3>📋 My Subscription</h3>
+    <p id="bwTVSubscriptionStatus" role="status">
+      Status: No active subscription
+    </p>
+    <button type="button" id="bwTVDemoSubscription">
+      Test Premium status
+    </button>
+    <button type="button" id="bwTVCancelSubscription" hidden>
+      Cancel Subscription (Demo)
+    </button>
+  </div>
+</div> <!-- End Subscription panel -->
 
 <div class="tvCard" data-tvpanel="latest" hidden>
   <h2>🎬 Latest videos</h2>
   <p>New uploads will appear here when the catalogue is connected.</p>
 </div>
- </div> <!-- Closes the entire Subscription panel --> 
-  
-  <div class="tvCard" data-tvpanel="popular" hidden>
-    <h2>🔥 Popular videos</h2>
-    <p>Popular videos will appear here when viewing data is available.</p>
-  </div>
 
-  <div class="tvCard" data-tvpanel="create" hidden>
-    <h2>📡 Create Channel</h2>
-    <form id="bwTVChannelForm">
-      <label for="bwTVChannelName">Channel name</label>
-      <input id="bwTVChannelName" required maxlength="80"
-        placeholder="Enter channel name">
-      <label for="bwTVChannelCountry">Country</label>
-      <input id="bwTVChannelCountry" required maxlength="80"
-        placeholder="Enter country">
-      <button type="submit">Save channel</button>
-    </form>
-    <p id="bwTVChannelStatus" role="status"></p>
-  </div>
+<div class="tvCard" data-tvpanel="popular" hidden>
+  <h2>🔥 Popular videos</h2>
+  <p>Popular videos will appear here when viewing data is available.</p>
+</div>
 
-  <div class="tvCard" data-tvpanel="mine" hidden>
-    <h2>👤 My Channel</h2>
-    <p id="bwTVChannelDetails">No channel saved on this device.</p>
-  </div>
+<div class="tvCard" data-tvpanel="create" hidden>
+  <h2>📡 Create Channel</h2>
+  <form id="bwTVChannelForm">
+    <label for="bwTVChannelName">Channel name</label>
+    <input id="bwTVChannelName" required maxlength="80"
+      placeholder="Enter channel name">
 
+    <label for="bwTVChannelCountry">Country</label>
+    <input id="bwTVChannelCountry" required maxlength="80"
+      placeholder="Enter country">
+
+    <button type="submit">Save channel</button>
+  </form>
+  <p id="bwTVChannelStatus" role="status"></p>
+</div>
+
+<div class="tvCard" data-tvpanel="mine" hidden>
+  <h2>👤 My Channel</h2>
+  <p id="bwTVChannelDetails">No channel saved on this device.</p>
+</div>
+    
   <div class="tvCard" data-tvpanel="earn" hidden>
     <h2>💰 Platform earnings calculator</h2>
     <p>Simulation only — no real payments are collected.</p>

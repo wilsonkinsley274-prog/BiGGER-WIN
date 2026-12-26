@@ -1024,48 +1024,22 @@
     <p>Explore available previews and TV channels.</p>
     <strong>Free</strong>
   </div>
+<div class="tvCard" data-tvpanel="live" hidden>
+  <h2>🔴 Live TV</h2>
+  <p>No live channels are connected yet.</p>
 
   <div class="tvCard">
-    <h3>👑 Premium TV</h3>
-    <p>Live TV, shows, movies and sports.</p>
-
-    <label for="bwTVPlanCountry">Country or territory</label>
-    <select id="bwTVPlanCountry">
-      <option value="">Choose a country</option>
-    </select>
-
-    <p id="bwTVPlanCurrency" role="status">
-      Select a country to see its currency.
+    <h3>👑 Premium TV Preview</h3>
+    <p id="bwTVPremiumMessage" role="status">
+      🔒 Locked — activate the demo in Subscription.
     </p>
-
-    <label for="bwTVBillingPeriod">Billing period</label>
-    <select id="bwTVBillingPeriod">
-      <option value="month">Monthly</option>
-      <option value="year">Yearly</option>
-    </select>
-
-    <p>
-      <strong id="bwTVLocalPrice">
-        Demo price: $5.00 USD / month
-      </strong>
-    </p>
-
-    <button type="button" id="bwTVReviewPlan">
-      Review Subscription (Demo)
-    </button>
-
-    <div id="bwTVPlanReview" hidden>
-      <p id="bwTVReviewDetails"></p>
-      <button type="button" id="bwTVConfirmPlan">
-        Confirm Demo
-      </button>
-      <button type="button" id="bwTVCloseReview">
-        Back
-      </button>
-      <p id="bwTVReviewStatus" role="status"></p>
-    </div>
+    <video id="bwTVPremiumVideo" controls playsinline
+      preload="none" hidden>
+      <source src="videos/premium-preview.mp4" type="video/mp4">
+    </video>
   </div>
-
+</div>
+  
   <div class="tvCard">
     <h3>📋 My Subscription</h3>
     <p id="bwTVSubscriptionStatus" role="status">
@@ -2270,6 +2244,24 @@ document.getElementById("bwTVConfirmPlan")?.addEventListener("click", () => {
     bwTVReview.hidden = true;
     bwTVReviewStatus.textContent = "";
   }));  
+  const bwTVPremiumVideo = document.getElementById("bwTVPremiumVideo");
+const bwTVPremiumMessage = document.getElementById("bwTVPremiumMessage");
+
+function updateBWTVPremiumPreview() {
+  if (!bwTVPremiumVideo || !bwTVPremiumMessage) return;
+
+  const active = bwTVDemoButton?.dataset.active === "true";
+  bwTVPremiumVideo.hidden = !active;
+  bwTVPremiumMessage.textContent = active
+    ? "🔓 Premium preview unlocked (demo)."
+    : "🔒 Locked — activate the demo in Subscription.";
+
+  if (!active) bwTVPremiumVideo.pause();
+}
+
+bwTVDemoButton?.addEventListener("click", updateBWTVPremiumPreview);
+bwTVCancel?.addEventListener("click", updateBWTVPremiumPreview);
+updateBWTVPremiumPreview();
 </script>
 </body>
 </html>

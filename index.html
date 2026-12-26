@@ -1037,10 +1037,12 @@
 
   <div class="tvCard">
     <h3>📋 My Subscription</h3>
-    <p>Status: No active subscription</p>
-    <p>Manage your subscription here when plans launch.</p>
-  </div>
-</div>
+<p id="bwTVSubscriptionStatus" role="status">
+  Status: No active subscription
+</p>
+<button type="button" id="bwTVDemoSubscription">
+  Test Premium status
+</button>
 
 <div class="tvCard" data-tvpanel="latest" hidden>
   <h2>🎬 Latest videos</h2>
@@ -2104,6 +2106,21 @@ document.getElementById("bwTVBack")?.addEventListener("click", () => {
   document.getElementById("dashboard")?.classList.remove("hidden");
   window.scrollTo(0, 0);
 });
+const bwTVDemoButton = document.getElementById("bwTVDemoSubscription");
+const bwTVStatus = document.getElementById("bwTVSubscriptionStatus");
+
+bwTVDemoButton?.addEventListener("click", () => {
+  if (!bwTVStatus) return;
+
+  const active = bwTVDemoButton.dataset.active !== "true";
+  bwTVDemoButton.dataset.active = String(active);
+  bwTVStatus.textContent = active
+    ? "Status: Premium active (demo)"
+    : "Status: No active subscription";
+  bwTVDemoButton.textContent = active
+    ? "Reset demo status"
+    : "Test Premium status";
+});  
   
 </script>
 </body>

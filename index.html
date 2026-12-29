@@ -755,6 +755,12 @@
   <button class="tile" data-service="chat"><span class="emoji">💬</span><strong>WIN Chat</strong><small>Community messaging</small></button>
   <button class="tile" data-service="profile"><span class="emoji">👤</span><strong>My Profile</strong><small>Your account details</small></button>
 </div>
+  <!-- BIGGER WIN ADS MANAGER -->
+<button class="tile" data-service="ads">
+  <span class="emoji">📢</span>
+  <strong>Ads Manager</strong>
+  <small>Advertise your products and services</small>
+</button>
 <button class="tile"
   onclick="openSupportCentre()">
 
@@ -808,6 +814,64 @@
 
 </section>
 <!-- END HELP & SUPPORT -->
+
+<!-- BIGGER WIN ADS MANAGER -->
+<section id="bwAdsArea" class="hidden">
+
+  <header class="topbar">
+    <div class="brand-small">👑 BiGGER <span>WIN</span></div>
+    <button class="tile" onclick="closeBiGGERWINAds()">
+      ← Back to Dashboard
+    </button>
+  </header>
+
+  <div style="padding:20px;">
+
+    <h1>📢 BiGGER WIN Ads Manager</h1>
+    <p>Promote your products, services and businesses worldwide.</p>
+
+    <div class="grid">
+
+      <div class="tile">
+        <span class="emoji">📢</span>
+        <strong>My Advertisements</strong>
+        <small>Manage your campaigns</small>
+      </div>
+
+      <div class="tile">
+        <span class="emoji">➕</span>
+        <strong>Create Advertisement</strong>
+        <small>Promote your business</small>
+      </div>
+
+      <div class="tile">
+        <span class="emoji">🌍</span>
+        <strong>Target Countries</strong>
+        <small>Reach people worldwide</small>
+      </div>
+
+      <div class="tile">
+        <span class="emoji">📊</span>
+        <strong>Campaign Analytics</strong>
+        <small>Monitor your performance</small>
+      </div>
+
+    </div>
+
+    <div class="tile" style="margin-top:20px;">
+      <h2>💰 Advertising Wallet</h2>
+      <p>Manage your advertising budget and payments.</p>
+      <p>Balance: $0.00</p>
+    </div>
+
+    <div class="tile" style="margin-top:20px;">
+      <h2>📋 Campaign Status</h2>
+      <p>No advertising campaigns yet.</p>
+    </div>
+
+  </div>
+</section>
+<!-- END BIGGER WIN ADS MANAGER -->
   
 <!-- BIGGER WIN WALLET MODAL -->
 <div id="bwWalletModal" class="hidden">
@@ -2302,6 +2366,36 @@ bwChannelBack?.addEventListener("click", () => {
   bwChannelPage.hidden = true;
   bwChannelOpen.hidden = false;
 });
-</script>   
+</script>
+
+<!-- BIGGER WIN ADS MANAGER NAVIGATION -->
+<script>
+(function () {
+
+  const adsTile = document.querySelector('[data-service="ads"]');
+  const adsArea = document.getElementById("bwAdsArea");
+  const dashboard = document.getElementById("dashboard");
+
+  if (!adsTile || !adsArea || !dashboard) {
+    console.error("BiGGER WIN Ads Manager elements not found.");
+    return;
+  }
+
+  adsTile.addEventListener("click", function () {
+    dashboard.classList.add("hidden");
+    adsArea.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  });
+
+  window.closeBiGGERWINAds = function () {
+    adsArea.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  };
+
+})();
+</script>
+<!-- END ADS MANAGER NAVIGATION -->
+   
 </body>
 </html>
